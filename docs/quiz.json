@@ -1,0 +1,111 @@
+{
+  "id": "module01-03-single-layer-edge-pair",
+  "title": "Lab 03 quiz (en)",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "On the canonical chip, what is the horizontal gap between A and B on M1?",
+      "choices": [
+        "1",
+        "2",
+        "0",
+        "8"
+      ],
+      "answer": 0,
+      "explain": "A.x1 = 10 and B.x0 = 11 with strictly overlapping y-projections, so the gap is 11 - 10 = 1 (checker: gap/gap_ab)."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "What is min_space for layer M1 on the canonical chip?",
+      "choices": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": 0,
+      "explain": "The rules block of tiny_patterns.json sets min_space M1 = 2 (checker: quiz/q2 recomputes it from the JSON)."
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "prompt": "How many space markers does match_space return for M1 on the canonical chip?",
+      "choices": [
+        "1",
+        "0",
+        "3",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "Only A-B violates (gap 1 < 2); B-D gap 3 and A-D gap 8 pass, so exactly 1 marker: {A,B} value 1 limit 2 (checker: match/canonical_m1)."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "What is the horizontal gap between B and D on M1 (canonical chip)?",
+      "choices": [
+        "3",
+        "1",
+        "8",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "B.x1 = 15 and D.x0 = 18, so the gap is 18 - 15 = 3; 3 >= min_space 2 passes, so this pair produces no marker (checker: gap/gap_bd)."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "prompt": "ex_touching.json: two M1 shapes touch in x (gap 0) with overlapping y-projections, and min_space is 2. What does match_space return?",
+      "choices": [
+        "One marker with value 0",
+        "No marker: touching is allowed",
+        "One marker with value 2",
+        "No marker: no y-overlap"
+      ],
+      "answer": 0,
+      "explain": "horiz_gap returns 0 for x-touching (not None); the marker test is gap < limit and 0 < 2, so touching VIOLATES: one marker, value 0, limit 2 (checker: match/p1_touching, match/ex_touching_m1)."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "prompt": "ex_ytouch.json: Q's bottom edge touches P's top edge (Q.y0 == P.y1) and the x-gap would be 1; min_space is 2. How many markers does match_space return on M1?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explain": "The y-overlap test is strict (a.y0 < b.y1 and b.y0 < a.y1); Q.y0 == P.y1 fails it, so the shapes are not neighbors and no gap is measured: 0 markers (checker: match/p2_ytouch, match/ex_ytouch_m1)."
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "prompt": "ex_equal_limit.json: the gap is exactly 2 and min_space is 2. How many markers does match_space return on M1?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explain": "A marker is produced only when gap < limit (strict); gap 2 == limit 2 passes, so 0 markers (checker: match/p3_equal_limit, match/ex_equal_limit_m1)."
+    },
+    {
+      "id": "q8",
+      "type": "multiple_choice",
+      "prompt": "Your code receives a violating pair in input order [R, L] (R is right of L). In the marker, what is the shapes list?",
+      "choices": [
+        "L then R (left first by x0)",
+        "R then L (input order)",
+        "R then R",
+        "no marker"
+      ],
+      "answer": 0,
+      "explain": "Marker shapes are ordered [left, right] by x0 whatever the input order, so the marker reads [L, R] (checker: match/p4_reversed, match/canonical_m1_reversed)."
+    }
+  ]
+}

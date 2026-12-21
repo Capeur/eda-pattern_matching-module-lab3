@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 03 — Paire de bords sur une couche (espace) · Pattern matching pour l'EDA</title>
+  <meta name="description" content="Lab 03 du cours Pattern matching pour l'EDA : la règle min_space entre deux formes d'une même couche, racontée en cinq courtes leçons animées, avec un lab interactif dans le navigateur, un vérificateur Python et un quiz.">
+  <link rel="alternate" hreflang="en" href="../index.html">
+  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../page.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="crumb">Pattern matching pour l'EDA · <strong>Lab 03</strong></span>
+      <nav class="toc" aria-label="Sur cette page">
+        <a href="#lessons">Leçons</a>
+        <a href="#lab">Lab interactif</a>
+        <a href="#implement">Implémentation</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#transcript">Transcription</a>
+        <a class="lang-switch" href="../index.html" hreflang="en" lang="en" title="Read this page in English">English</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" data-dark="Sombre" data-light="Clair" aria-label="Changer de thème clair / sombre" title="Thème clair / sombre (mémorisé ; s'applique aussi aux leçons et au lab)">Sombre</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="hero">
+        <p class="eyebrow">Lab 03 · Pattern matching</p>
+        <h1>Paire de bords sur une couche (espace)</h1>
+        <p class="lead">Cinq rectangles sont posés sur une petite puce, sur trois couches. La règle d'espace dit à quelle distance deux formes d'une même couche peuvent se trouver : mesurez l'écart entre leurs bords face à face, comparez-le à la limite de la couche, et enregistrez un marqueur quand l'écart est dessous. Ce lab raconte l'histoire en cinq courtes leçons, puis vous laisse mesurer, enregistrer et vérifier vous-même.</p>
+      </div>
+    </div>
+
+    <section id="lessons">
+    <div class="wrap wrap-wide">
+      <div class="card lessons-head">
+        <h2>Leçons animées</h2>
+        <p>Cinq courtes leçons, dessinées en direct dans le navigateur et racontées par une voix. La première se charge toute seule et la suivante démarre toute seule ; faites une pause et devinez quand une question apparaît. La voix suit la langue de cette page, et le menu des sous-titres sous chaque leçon propose aussi l'autre langue et le chinois.</p>
+      </div>
+      <div class="card lessons-card">
+        <iframe class="lesson-player" src="lessons/index.html" title="Leçon animée" allow="autoplay" style="width:100%;border:0;min-height:700px"></iframe>
+      </div>
+      <script>
+addEventListener("message", (e) => { const f = document.querySelector(".lesson-player");
+  if (f && e.source === f.contentWindow && e.data && e.data.lessonPlayer && e.data.ev === "height") f.style.height = e.data.h + 16 + "px"; });
+      </script>
+    </div>
+  </section>
+
+    <div class="wrap">
+    <section id="lab">
+      <h2>Lab interactif</h2>
+      <div class="card lab-grid">
+        <a href="tools/single-layer-edge-pair/index.html"><img src="img/lab-starter.webp" loading="lazy" alt="Le lab de paire de bords sur une couche : la puce avec ses cinq formes, le mesureur d&#x27;écart et le panneau des défis"></a>
+        <div>
+          <p>Lancez-le et jouez avec, directement dans le navigateur :</p>
+          <ul>
+            <li>Sélectionnez deux formes sur la puce (ou utilisez leurs boutons) : le mesureur affiche l&#x27;écart entre leurs bords face à face et un badge de verdict — conforme ou violation.</li>
+<li>Enregistrez les marqueurs vous-même : les dix défis vérifient votre liste enregistrée, jamais un bouton qui exécute la correspondance à votre place.</li>
+<li>Faites glisser le curseur min_space et regardez les verdicts basculer ; lisez la table de trace des paires, le rejoueur de correspondance pas à pas et la liste de contrôle des règles en direct.</li>
+<li>Rien ne passe au chargement, depuis un préréglage ou depuis la révélation d&#x27;étude — et les bandes hachurées d&#x27;exclusion sur le canevas montrent la règle.</li>
+          </ul>
+          <p>Dix défis, de l'initiation à l'approfondissement, vérifient ce que vous avez construit, pas le bouton sur lequel vous avez cliqué. Chaque marqueur vient de votre propre mesure, et modifier après une action annule le crédit de cette action.</p>
+          <div class="btns"><a class="btn primary" href="tools/single-layer-edge-pair/index.html">Ouvrir le lab</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="implement">
+      <h2>Implémentation (parcours A)</h2>
+      <p>Écrivez vous-même <code>projects_overlap</code>, <code>horiz_gap</code> et <code>match_space</code>, à partir des règles écrites, et vérifiez-les avec les résultats de référence. Les commandes ci-dessous se lancent dans le <a href="https://github.com/yongfu-li/eda-learning">dépôt du cours</a>, depuis <code>courses/learn_pattern_matching/module01-03-single-layer-edge-pair/</code>.</p>
+      <div class="files">
+        <a href="../examples/tiny_patterns.json" download><code>tiny_patterns.json</code><small>La puce canonique : cinq formes sur trois couches, avec les règles min_space</small></a>
+<a href="../examples/single_layer_edge_pair_check.py" download><code>single_layer_edge_pair_check.py</code><small>Vérificateur ; --impl contrôle votre code, --vs-node compare avec JavaScript, --json alimente les leçons</small></a>
+<a href="../examples/ex_touching.json" download><code>ex_touching.json</code><small>Le contact viole : l&#x27;écart 0 est sous la limite</small></a>
+<a href="../examples/ex_ytouch.json" download><code>ex_ytouch.json</code><small>Le contact en y n&#x27;est pas un voisinage : pas de chevauchement strict, pas d&#x27;écart</small></a>
+<a href="../examples/ex_equal_limit.json" download><code>ex_equal_limit.json</code><small>Un écart exactement égal à la limite passe</small></a>
+<a href="../examples/ex_multi_pair.json" download><code>ex_multi_pair.json</code><small>L&#x27;ordre des paires et les formes [gauche, droite] du marqueur</small></a>
+<a href="../examples/ex_cross_layer.json" download><code>ex_cross_layer.json</code><small>Le filtre de couche s&#x27;applique d&#x27;abord : les paires inter-couches ne se forment jamais</small></a>
+<a href="../examples/ex_limit_flip.json" download><code>ex_limit_flip.json</code><small>La limite fait basculer les verdicts : min_space 4 donne deux marqueurs</small></a>
+      </div>
+      <div class="card md">
+        <h1>Exemples — Lab 03 : paire de bords sur une couche (espace)</h1>
+<p><strong>Objectif.</strong> Étant donnés des rectangles sur des couches nommées et une règle <code>min_space</code> par couche, trouver
+chaque paire de <strong>formes voisines d'une même couche dont les bords verticaux face à face sont plus proches que la
+limite</strong>, et produire un <strong>marqueur d'espace</strong> par paire en infraction. Sur la puce canonique
+(<code>examples/tiny_patterns.json</code>, introduite dans le Lab 02 — comme vous l'y avez vu, chaque rectangle a quatre
+bords), la réponse est exactement <strong>un</strong> marqueur : <code>{A, B}</code>, écart <strong>1</strong>, limite <strong>2</strong>.</p>
+<p>Tout ce qui suit est produit par le vérificateur ; lancez-le vous-même :</p>
+<pre><code class="language-bash">python3 examples/single_layer_edge_pair_check.py --show        # chaque table, avec le détail complet
+python3 examples/single_layer_edge_pair_check.py --vs-node     # + parité 0-DELTA avec le cœur JavaScript
+</code></pre>
+<h2>API (ce qu'il faut implémenter)</h2>
+<pre><code class="language-python">def projects_overlap(a, b) -&gt; bool:
+    &quot;&quot;&quot;Chevauchement strict des intervalles en y : a['y0'] &lt; b['y1'] and b['y0'] &lt; a['y1'].
+    Le contact en y (b['y0'] == a['y1']) N'EST PAS un chevauchement.&quot;&quot;&quot;
+
+def horiz_gap(a, b) -&gt; int | None:
+    &quot;&quot;&quot;Écart entre les bords verticaux face à face ; None quand les projections en y se manquent.
+    b.x0 - a.x1 quand a est à gauche de b (a.x1 &lt;= b.x0) ; le miroir quand b est à gauche de a ;
+    0 en cas de contact en x ou de chevauchement en x.&quot;&quot;&quot;
+
+def match_space(shapes, min_space, layer=&quot;M1&quot;) -&gt; list[dict]:
+    &quot;&quot;&quot;Tous les marqueurs d'espace sur `layer` (voir les règles exactes ci-dessous).&quot;&quot;&quot;
+</code></pre>
+<p>Les formes sont des dicts <code>{"id", "layer", "x0", "y0", "x1", "y1"}</code> (coordonnées entières — le vérificateur
+refuse toute entrée non entière). <code>min_space</code> associe un nom de couche à sa limite, par exemple <code>{"M1": 2, "M2": 2}</code>.
+Vérifiez votre fichier avec <code>python3 examples/single_layer_edge_pair_check.py --impl mon_impl.py</code> ;
+les fonctions manquantes sont signalées <code>SKIP</code>.</p>
+<h2>Les règles exactes</h2>
+<ol>
+<li><strong>Le filtre de couche d'abord.</strong> Seules les formes avec <code>layer ==</code> la couche demandée sont appariées ; les
+   paires inter-couches ne se forment jamais. Une couche sans règle <code>min_space</code> donne <code>[]</code> (ignorée).</li>
+<li><strong>L'ordre des paires.</strong> Les paires sont parcourues dans l'ordre d'entrée (<code>i &lt; j</code>) sur les formes de la couche
+   dans l'ordre d'entrée.</li>
+<li><strong>Paire candidate.</strong> Les projections en y doivent se chevaucher <strong>strictement</strong> : <code>a.y0 &lt; b.y1 and b.y0 &lt; a.y1</code>.
+   Le contact en y n'est pas un chevauchement, donc les formes qui se touchent en y ne sont <strong>pas voisines</strong>.</li>
+<li><strong>Écart.</strong> <code>horiz_gap</code> renvoie <code>None</code> sans chevauchement en y ; <code>b.x0 - a.x1</code> quand <code>a</code> est à gauche de <code>b</code>
+   (<code>a.x1 &lt;= b.x0</code>) ; le miroir sinon ; <strong>0 en cas de contact en x ou de chevauchement en x</strong>.</li>
+<li><strong>Verdict.</strong> Un marqueur n'est produit que quand <code>gap &lt; min_space[layer]</code> — <strong>strict</strong> : un écart exactement
+   égal à la limite <strong>passe</strong>. Comme le contact donne un écart 0 et que <code>0 &lt; limit</code>, <strong>le contact viole</strong>.</li>
+<li><strong>Formes du marqueur.</strong> Ordonnées <code>[gauche, droite]</code> selon <code>x0</code> (égalité : ordre d'entrée), quel que soit
+   l'ordre d'entrée.</li>
+<li><strong>Schéma du marqueur.</strong> <code>{"type": "space", "layer": layer, "shapes": [gauche, droite],
+   "value": gap, "limit": min_space[layer]}</code> ; la <strong>liste</strong> des marqueurs suit l'ordre des paires d'entrée (<code>i &lt; j</code>).</li>
+</ol>
+<h2>Pseudo-code</h2>
+<pre><code class="language-text">match_space(shapes, min_space, layer):
+    limit = min_space[layer]                      # pas de règle pour cette couche -&gt; []
+    if limit is missing: return []
+    layer_shapes = formes sur `layer`, dans l'ordre d'entrée
+    markers = []
+    for i, a in enumerate(layer_shapes):
+        for b in layer_shapes[i+1:]:              # ordre des paires d'entrée (i &lt; j)
+            if not (a.y0 &lt; b.y1 and b.y0 &lt; a.y1): # chevauchement strict en y ; le contact en y est exclu
+                continue
+            gap = b.x0 - a.x1  si a.x1 &lt;= b.x0
+                sinon a.x0 - b.x1  si b.x1 &lt;= a.x0
+                sinon 0                            # contact en x / chevauchement en x -&gt; 0 (viole)
+            if gap &lt; limit:                        # strict : gap == limit passe
+                left, right = par x0 (égalité : ordre d'entrée)
+                markers.append({type: &quot;space&quot;, layer, shapes: [left, right],
+                                value: gap, limit: limit})
+    return markers
+</code></pre>
+<h2>Tables de référence (collées depuis <code>python3 examples/single_layer_edge_pair_check.py --show</code>)</h2>
+<p>Puce canonique (<code>tiny_patterns.json</code>) : A M1 (2,2)-(10,6) · B M1 (11,2)-(15,5) · D M1 (18,2)-(19,8) ·
+C M2 (4,8)-(14,12) · V VIA (5,3)-(7,5) ; <code>min_space</code> {M1: 2, M2: 2}.</p>
+<table>
+<thead>
+<tr>
+<th>Paire (M1)</th>
+<th>chevauchement en y</th>
+<th>Écart</th>
+<th>Limite</th>
+<th>Verdict</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A–B</td>
+<td>strict oui</td>
+<td>1</td>
+<td>2</td>
+<td><strong>marqueur</strong> valeur 1</td>
+<td>1 &lt; 2 (vérificateur <code>gap/gap_ab</code>, <code>match/canonical_m1</code>)</td>
+</tr>
+<tr>
+<td>A–D</td>
+<td>strict oui</td>
+<td>8</td>
+<td>2</td>
+<td>passe</td>
+<td>8 ≥ 2 (<code>gap/gap_ad</code>)</td>
+</tr>
+<tr>
+<td>B–D</td>
+<td>strict oui</td>
+<td>3</td>
+<td>2</td>
+<td>passe</td>
+<td>3 ≥ 2 (<code>gap/gap_bd</code>)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Attendu</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>match/canonical_m1</code></td>
+<td>exactement 1 marqueur <code>{type: space, layer: M1, shapes: [A, B], value: 1, limit: 2}</code></td>
+<td>seule A–B viole</td>
+</tr>
+<tr>
+<td><code>match/canonical_m2</code></td>
+<td><code>[]</code></td>
+<td>une seule forme M2 (C) : aucune paire</td>
+</tr>
+<tr>
+<td><code>match/canonical_via</code></td>
+<td><code>[]</code></td>
+<td>VIA n'a pas de règle <code>min_space</code> : ignorée</td>
+</tr>
+<tr>
+<td><code>match/canonical_m1_reversed</code></td>
+<td>le même marqueur unique <code>[A, B]</code></td>
+<td>l'entrée inversée ne change rien ([gauche,droite] selon x0)</td>
+</tr>
+<tr>
+<td><code>match/p1_touching</code></td>
+<td>1 marqueur <code>[P, Q]</code> valeur <strong>0</strong> limite 2</td>
+<td>contact en x → écart 0 → 0 &lt; 2 viole</td>
+</tr>
+<tr>
+<td><code>match/p2_ytouch</code></td>
+<td><code>[]</code></td>
+<td>le contact en y (Q.y0 == P.y1) n'est pas un chevauchement strict ; l'écart en x 1 n'est jamais mesuré</td>
+</tr>
+<tr>
+<td><code>match/p3_equal_limit</code></td>
+<td><code>[]</code></td>
+<td>écart 2 == limite 2 passe (<code>&lt;</code> strict)</td>
+</tr>
+<tr>
+<td><code>match/p4_reversed</code></td>
+<td>1 marqueur <code>[L, R]</code> valeur 1</td>
+<td>l'ordre d'entrée [R, L] donne quand même [gauche, droite]</td>
+</tr>
+<tr>
+<td><code>match/p5_multi_pair</code></td>
+<td>2 marqueurs <code>[S1,S2]</code> v1 puis <code>[S2,S3]</code> v1</td>
+<td>l'ordre de la liste = ordre des paires d'entrée (i&lt;j)</td>
+</tr>
+<tr>
+<td><code>match/p6_cross_m1</code> / <code>p6_cross_m2</code></td>
+<td><code>[]</code> / <code>[]</code></td>
+<td>A (M1) et C (M2) qui se chevauchent ne s'apparient jamais entre couches</td>
+</tr>
+<tr>
+<td><code>match/p7_no_rule</code></td>
+<td><code>[]</code></td>
+<td>une couche sans règle est ignorée</td>
+</tr>
+<tr>
+<td><code>match/p8_x_overlap</code></td>
+<td>1 marqueur <code>[A, X]</code> valeur 0</td>
+<td>le chevauchement en x donne aussi un écart 0 → viole</td>
+</tr>
+<tr>
+<td><code>match/p9_disjoint_y</code></td>
+<td><code>[]</code></td>
+<td>projections en y disjointes → aucune paire de bords face à face</td>
+</tr>
+</tbody>
+</table>
+<p>Fichiers d'exemples supplémentaires (chacun ne fait basculer qu'une idée ; tous dans <code>examples/</code>) :</p>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Idée</th>
+<th>Résultat du vérificateur (M1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ex_touching.json</code></td>
+<td>le contact viole</td>
+<td>1 marqueur <code>[P,Q]</code> valeur 0 limite 2</td>
+</tr>
+<tr>
+<td><code>ex_ytouch.json</code></td>
+<td>le contact en y n'est pas un voisinage</td>
+<td><code>[]</code> (l'écart en x 1 aurait violé)</td>
+</tr>
+<tr>
+<td><code>ex_equal_limit.json</code></td>
+<td>l'égalité passe</td>
+<td><code>[]</code> (écart 2 == limite 2)</td>
+</tr>
+<tr>
+<td><code>ex_multi_pair.json</code></td>
+<td>ordre des paires + [gauche,droite]</td>
+<td>2 marqueurs <code>[S1,S2]</code> v1, <code>[S2,S3]</code> v1</td>
+</tr>
+<tr>
+<td><code>ex_cross_layer.json</code></td>
+<td>le filtre de couche d'abord</td>
+<td>M1 <code>[]</code> (A–B écart 4 passe), M2 <code>[]</code>, VIA <code>[]</code> (pas de règle)</td>
+</tr>
+<tr>
+<td><code>ex_limit_flip.json</code></td>
+<td>la limite fait basculer les verdicts</td>
+<td>min_space 4 → 2 marqueurs <code>[A,B]</code> v1, <code>[B,D]</code> v3</td>
+</tr>
+</tbody>
+</table>
+<p>Le compromis min_space (l'idée du curseur), formes M1 canoniques, depuis <code>sweep/limit_sweep</code> :</p>
+<table>
+<thead>
+<tr>
+<th>min_space</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>marqueurs</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>(les écarts sont 1, 8, 3 : une paire viole exactement quand son écart &lt; la limite.)</p>
+<h2>Essayez ceci</h2>
+<pre><code class="language-bash"># auto-vérification complète avec chaque table en détail
+python3 examples/single_layer_edge_pair_check.py --show
+
+# vérifier votre propre implémentation (SKIP = fonction pas encore écrite)
+python3 examples/single_layer_edge_pair_check.py --impl mon_impl.py
+
+# parité 0-DELTA avec le cœur JavaScript du lab dans le navigateur (node requis)
+python3 examples/single_layer_edge_pair_check.py --vs-node
+
+# le fichier de données de la scène pattern du lesson-animator (entrée --data de l'étape 5b)
+python3 examples/single_layer_edge_pair_check.py --json &gt; /tmp/pattern-data.json
+python3 examples/single_layer_edge_pair_check.py --json --data examples/ex_touching.json
+
+# preuve que les tables mordent : chaque fichier wrong/ doit ÉCHOUER (code de sortie 1)
+python3 examples/single_layer_edge_pair_check.py --impl examples/wrong/wrong_ytouch_counts.py
+python3 examples/single_layer_edge_pair_check.py --impl examples/wrong/wrong_constant_answer.py
+</code></pre>
+<p>La galerie <code>examples/wrong/</code> — chaque fichier casse exactement une règle et le vérificateur l'attrape :</p>
+<table>
+<thead>
+<tr>
+<th>Fichier faux</th>
+<th>Défaut</th>
+<th>Attrapé par</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wrong_ytouch_counts.py</code></td>
+<td>chevauchement en y non strict (<code>&lt;=</code>)</td>
+<td><code>p2_ytouch</code>, <code>ex_ytouch_m1</code>, <code>gap_ytouch</code>, <code>ov_ytouch</code>, quiz q6</td>
+</tr>
+<tr>
+<td><code>wrong_touching_passes.py</code></td>
+<td>paires à écart 0 ignorées</td>
+<td><code>p1_touching</code>, <code>p8_x_overlap</code>, <code>ex_touching_m1</code>, quiz q5</td>
+</tr>
+<tr>
+<td><code>wrong_equal_fails.py</code></td>
+<td><code>gap &lt;= limit</code> produit</td>
+<td><code>p3_equal_limit</code>, <code>ex_equal_limit_m1</code>, <code>limit_sweep</code>, quiz q7</td>
+</tr>
+<tr>
+<td><code>wrong_input_order.py</code></td>
+<td>formes dans l'ordre d'entrée</td>
+<td><code>p4_reversed</code>, <code>canonical_m1_reversed</code>, quiz q8</td>
+</tr>
+<tr>
+<td><code>wrong_cross_layer.py</code></td>
+<td>pas de filtre de couche</td>
+<td><code>canonical_m1</code>/<code>canonical_m2</code> (marqueur A–V parasite), <code>p6_cross_*</code>, <code>ex_cross_*</code>, quiz q3</td>
+</tr>
+<tr>
+<td><code>wrong_constant_answer.py</code></td>
+<td>référence mémorisée, entrées ignorées</td>
+<td>20 tables match + <code>limit_sweep</code> + quiz q5–q8</td>
+</tr>
+</tbody>
+</table>
+<h2>Questions de départ (demandez <em>pourquoi</em>)</h2>
+<ul>
+<li>Expliquez en une phrase pourquoi B–D (écart 3) ne produit aucun marqueur alors que A–B (écart 1) en produit un.</li>
+<li>Pourquoi <code>ex_ytouch.json</code> ne produit-il aucun marqueur alors que son écart en x est 1 ?</li>
+<li>Pourquoi le contact (écart 0) viole-t-il, alors qu'un écart exactement à la limite passe ?</li>
+<li>Qu'est-ce qui change dans la liste des marqueurs quand les formes d'entrée sont inversées — et qu'est-ce qui ne change pas ?</li>
+<li>Sur <code>ex_limit_flip.json</code>, quelles paires violent à min_space 2, à 4 et à 9 ? Pourquoi ?</li>
+</ul>
+<h2>Lab suivant</h2>
+<p>Les règles d'espace comparent <strong>deux</strong> formes. Mais une seule forme peut enfreindre une règle à elle seule — à
+partir de quand est-ce trop mince ? Le Lab 04 mesure la plus petite étendue de chaque région.</p>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2>Quiz</h2>
+      <p>8 questions rapides sur ce lab. Choisissez une réponse pour chacune, puis vérifiez.</p>
+      <div class="card quiz" id="quiz-root"
+           data-check="Vérifier mes réponses" data-reset="Recommencer" data-pass="réussi"
+           data-fail="réessayez" data-true="Vrai" data-false="Faux"></div>
+      <script type="application/json" id="quiz-data">{"id": "module01-03-single-layer-edge-pair", "title": "Lab 03 quiz (fr)", "passing_score": 0.67, "items": [{"id": "q1", "type": "multiple_choice", "prompt": "Sur la puce canonique, quel est l'écart horizontal entre A et B sur M1 ?", "choices": ["1", "2", "0", "8"], "answer": 0, "explain": "A.x1 = 10 et B.x0 = 11 avec des projections en y qui se chevauchent strictement, donc l'écart vaut 11 - 10 = 1 (vérificateur : gap/gap_ab)."}, {"id": "q2", "type": "multiple_choice", "prompt": "Quelle est la valeur de min_space pour la couche M1 sur la puce canonique ?", "choices": ["2", "1", "3", "0"], "answer": 0, "explain": "Le bloc rules de tiny_patterns.json fixe min_space M1 = 2 (vérificateur : quiz/q2 la recalcule depuis le JSON)."}, {"id": "q3", "type": "multiple_choice", "prompt": "Combien de marqueurs d'espace match_space renvoie-t-il pour M1 sur la puce canonique ?", "choices": ["1", "0", "3", "2"], "answer": 0, "explain": "Seule A-B viole (écart 1 < 2) ; B-D écart 3 et A-D écart 8 passent, donc exactement 1 marqueur : {A,B} valeur 1 limite 2 (vérificateur : match/canonical_m1)."}, {"id": "q4", "type": "multiple_choice", "prompt": "Quel est l'écart horizontal entre B et D sur M1 (puce canonique) ?", "choices": ["3", "1", "8", "2"], "answer": 0, "explain": "B.x1 = 15 et D.x0 = 18, donc l'écart vaut 18 - 15 = 3 ; 3 >= min_space 2 passe, donc cette paire ne produit aucun marqueur (vérificateur : gap/gap_bd)."}, {"id": "q5", "type": "multiple_choice", "prompt": "ex_touching.json : deux formes M1 se touchent en x (écart 0) avec des projections en y qui se chevauchent, et min_space vaut 2. Que renvoie match_space ?", "choices": ["Un marqueur avec la valeur 0", "Aucun marqueur : le contact est autorisé", "Un marqueur avec la valeur 2", "Aucun marqueur : pas de chevauchement en y"], "answer": 0, "explain": "horiz_gap renvoie 0 pour un contact en x (pas None) ; le test du marqueur est gap < limit et 0 < 2, donc le contact VIOLE : un marqueur, valeur 0, limite 2 (vérificateur : match/p1_touching, match/ex_touching_m1)."}, {"id": "q6", "type": "multiple_choice", "prompt": "ex_ytouch.json : le bord inférieur de Q touche le bord supérieur de P (Q.y0 == P.y1) et l'écart en x vaudrait 1 ; min_space vaut 2. Combien de marqueurs match_space renvoie-t-il sur M1 ?", "choices": ["0", "1", "2", "3"], "answer": 0, "explain": "Le test de chevauchement en y est strict (a.y0 < b.y1 et b.y0 < a.y1) ; Q.y0 == P.y1 l'échoue, donc les formes ne sont pas voisines et aucun écart n'est mesuré : 0 marqueur (vérificateur : match/p2_ytouch, match/ex_ytouch_m1)."}, {"id": "q7", "type": "multiple_choice", "prompt": "ex_equal_limit.json : l'écart vaut exactement 2 et min_space vaut 2. Combien de marqueurs match_space renvoie-t-il sur M1 ?", "choices": ["0", "1", "2", "3"], "answer": 0, "explain": "Un marqueur n'est produit que quand gap < limit (strict) ; gap 2 == limit 2 passe, donc 0 marqueur (vérificateur : match/p3_equal_limit, match/ex_equal_limit_m1)."}, {"id": "q8", "type": "multiple_choice", "prompt": "Votre code reçoit une paire en infraction dans l'ordre d'entrée [R, L] (R est à droite de L). Dans le marqueur, quelle est la liste shapes ?", "choices": ["L puis R (la gauche d'abord, selon x0)", "R puis L (l'ordre d'entrée)", "R puis R", "aucun marqueur"], "answer": 0, "explain": "Les formes du marqueur sont ordonnées [gauche, droite] selon x0 quel que soit l'ordre d'entrée, donc le marqueur lit [L, R] (vérificateur : match/p4_reversed, match/canonical_m1_reversed)."}]}</script>
+    </section>
+
+    <section id="transcript">
+      <details class="card transcript">
+        <summary>Transcription complète de la narration</summary>
+        <h3>À quelle distance est-ce trop proche ?</h3><p>À quelle distance est-ce trop proche ? C&#x27;est la question à laquelle ce lab répond. Le Lab 02 vous a donné chaque bord de chaque forme. Maintenant nous comparons les bords face à face de deux formes. Une seule paire en infraction peut faire échouer toute une puce. À la fin, vous mesurerez les écarts et lirez les marqueurs vous-même.</p>
+<h3>La puce du Lab 02</h3><p>C&#x27;est la même puce que dans le Lab 02. Cinq rectangles sont posés sur trois couches. A, B et D sont sur M1, C est sur M2, et V est un via. Chaque couche garde sa propre couleur, donc les couches sont faciles à distinguer. Nous comparerons les formes de M1, deux par deux.</p>
+<h3>La règle d&#x27;espace</h3><p>Les formes d&#x27;une même couche doivent garder leur distance. La règle s&#x27;appelle min space. Elle fixe un écart minimum pour chaque couche. Sur M1, l&#x27;espace minimum est deux. Sur M2, il est aussi de deux. Une paire qui se rapproche enfreint la règle.</p>
+<h3>Les bords face à face</h3><p>Regardez A et B sur M1. Elles sont côte à côte. Le bord droit de A fait face au bord gauche de B. Ce sont les bords face à face de la paire. La distance entre eux s&#x27;appelle l&#x27;écart. Cet écart est ce que nous mesurons.</p>
+<h3>Pause et devinez</h3><p>A finit à dix. B commence à onze. L&#x27;écart est petit, mais à quel point ? Pause et devinez : l&#x27;écart est-il plus petit que deux, ou plus grand ?</p>
+<h3>Plus petit : l&#x27;écart est de un</h3><p>Plus petit. L&#x27;écart entre A et B est de un. Mais avant de juger une paire, nous devons nous demander qui compte comme voisin. Deux conditions décident si une paire existe ou non. Nous prendrons les deux conditions une par une.</p>
+<h3>D&#x27;abord la même couche</h3><p>La première condition est la couche. Les deux formes doivent être sur la même couche. C est sur M2, donc C ne s&#x27;apparie jamais avec A ou B. Les paires ne se forment qu&#x27;à l&#x27;intérieur d&#x27;une seule couche. Le filtre de couche vient d&#x27;abord, avant toute mesure.</p>
+<h3>Une hauteur partagée</h3><p>La deuxième condition est la hauteur. Laissez tomber une ombre bien droite depuis chaque forme. Les deux ombres doivent partager une hauteur. A couvre les hauteurs de deux à six. B couvre les hauteurs de deux à cinq. Leurs ombres partagent la bande de deux à cinq, appelée le chevauchement de projection.</p>
+<h3>Des hauteurs qui se touchent ne comptent pas</h3><p>Se toucher n&#x27;est pas partager. Si une forme finissait exactement là où l&#x27;autre commençait, les ombres ne feraient que se toucher. Une telle paire n&#x27;est pas une paire voisine. Il n&#x27;y a pas de hauteur partagée, donc pas d&#x27;écart à mesurer.</p>
+<h3>Mesurer l&#x27;écart</h3><p>L&#x27;écart est une distance horizontale. Prenez le bord gauche de B et soustrayez le bord droit de A. Onze moins dix donne un. Cette différence est l&#x27;écart entre A et B. La même soustraction marche pour toute paire face à face. Si B était à gauche de A, nous soustrairions dans l&#x27;autre sens.</p>
+<h3>Pause et devinez</h3><p>Regardez maintenant B et D sur M1. Elles sont aussi côte à côte. Leurs hauteurs se chevauchent aussi. Pause et devinez : l&#x27;écart entre B et D est-il plus petit que deux ?</p>
+<h3>Non : l&#x27;écart est de trois</h3><p>Non. L&#x27;écart entre B et D est de trois. B finit à quinze, et D commence à dix-huit. Trois est plus que deux, donc cette paire passe. D est plus à droite que B, donc ses écarts sont plus larges. L&#x27;écart entre A et D est de huit. Cette paire passe aussi.</p>
+<h3>La comparaison</h3><p>Voici la comparaison qui décide de tout. Une paire enfreint la règle seulement quand son écart est plus petit que la limite. Si l&#x27;écart est plus grand, la paire passe. La limite vient de la couche de la paire.</p>
+<h3>Les paires qui passent ne laissent rien</h3><p>Une paire qui passe ne laisse rien derrière elle. Pas de marqueur et pas d&#x27;enregistrement. Seule une paire en infraction produit un marqueur. Donc la plupart des paires sont vite oubliées.</p>
+<h3>Le marqueur</h3><p>Quand une paire enfreint la règle, le matcher enregistre un marqueur. Le marqueur nomme la couche de la paire. Il nomme les deux formes, la forme de gauche d&#x27;abord. Il enregistre l&#x27;écart qu&#x27;il a mesuré. Il enregistre la limite qui a été enfreinte.</p>
+<h3>Un marqueur sur cette puce</h3><p>Les paires sont vérifiées dans l&#x27;ordre où les formes sont listées. Sur notre puce, exactement une paire enfreint la règle. Donc exactement un marqueur apparaît. Il nomme A et B, avec un écart de un et une limite de deux. Ce marqueur unique est le résultat que notre vérificateur attend.</p>
+<h3>Pause et devinez</h3><p>Le via V est sur la même puce que A. Pensez à la couche de chaque forme. Pause et devinez : la paire A et V est-elle vérifiée ?</p>
+<h3>Non : des couches différentes ne s&#x27;apparient jamais</h3><p>Non. V est sur la couche via, et A est sur M1. Des couches différentes ne s&#x27;apparient jamais. La couche via n&#x27;a aucune règle d&#x27;espace. Une couche sans règle est totalement ignorée.</p>
+<h3>Piège un : le contact</h3><p>Maintenant trois pièges, et le premier est le contact. Deux formes peuvent se toucher exactement, bord à bord. Le contact est le plus près qu&#x27;elles puissent être. Leur écart est zéro. Zéro est plus petit que deux, donc le contact enfreint la règle. Une paire en contact reçoit un marqueur avec un écart zéro.</p>
+<h3>Piège deux : l&#x27;égalité</h3><p>Le deuxième piège est l&#x27;égalité. Un écart exactement égal à la limite passe. La comparaison est stricte. Seul un écart plus petit enfreint la règle. Un écart de deux contre une limite de deux passe.</p>
+<h3>Piège trois : les mauvais bords</h3><p>Le troisième piège est de mesurer les mauvais bords. L&#x27;écart court entre les bords verticaux face à face. Pas entre les coins, et pas en diagonale. Des distances de coin donneraient la mauvaise réponse.</p>
+<h3>Le compromis</h3><p>La limite est un compromis. Augmentez-la, et plus de paires cassent. À une limite de quatre, A et B cassent toujours. B et D cassent aussi maintenant, parce que trois est sous quatre. Cela fait deux marqueurs. Baissez-la, et certaines paires recommencent à passer.</p>
+<h3>Pause et devinez</h3><p>Pensez aux trois écarts de M1. Pause et devinez : à une limite de neuf, combien de marqueurs M1 reçoit-elle ?</p>
+<h3>Trois marqueurs</h3><p>Trois. Les écarts de M1 sont un, trois et huit. Les trois sont sous neuf, donc les trois paires cassent. Baissez plutôt la limite à un, et aucune paire ne casse du tout. La limite décide à quel point la vérification est stricte.</p>
+<h3>À vous : le lab du navigateur</h3><p>À vous dans le lab du navigateur. Choisissez deux bords face à face et lisez l&#x27;écart. Le badge de verdict vous dit conforme ou violation. La mesure apparaît dès que la paire est complète. Essayez A et B d&#x27;abord, puis B et D.</p>
+<h3>À vous : le curseur et la table</h3><p>Faites glisser le curseur de limite et regardez les marqueurs basculer. La table de trace liste chaque paire candidate, une par ligne. Chaque ligne montre l&#x27;écart, la limite et le verdict.</p>
+<h3>À vous : le parcours Python</h3><p>Sur le parcours Python, appelez la fonction match space sur la couche M1. Vérifiez qu&#x27;exactement un marqueur revient. Il doit nommer A et B, avec un écart de un et une limite de deux. Le vérificateur recalcule chaque réponse à partir des formes. Les mêmes règles s&#x27;appliquent dans les deux parcours. Ensuite essayez l&#x27;exemple du contact et attendez un marqueur avec un écart zéro.</p>
+<h3>Retenez</h3><p>Retenez. Les voisins partagent une couche et une bande de hauteur. Des hauteurs qui se touchent ne comptent pas. L&#x27;écart se mesure entre les bords face à face. Un marqueur n&#x27;apparaît que quand l&#x27;écart est sous la limite. Les formes en contact enfreignent la règle, et l&#x27;égalité passe.</p>
+<h3>La suite</h3><p>Les règles d&#x27;espace comparent deux formes. Mais une seule forme peut enfreindre une règle à elle seule. À partir de quand est-ce trop mince ? Le Lab 04 mesure la plus petite étendue de chaque région.</p>
+      </details>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">Lab 03 du cours Pattern matching pour l'EDA, issu de l'<a href="https://github.com/yongfu-li/eda-learning">EDA Algorithms Platform</a> (CC BY 4.0). Version de relecture, pas encore intégrée au dépôt du cours.</div>
+  </footer>
+  <script>
+    // Keep the reader's place (#section) when switching language.
+    document.querySelectorAll("a.lang-switch").forEach((a) =>
+      a.addEventListener("click", () => { a.href = a.getAttribute("href").split("#")[0] + location.hash; })
+    );
+    // Light/Dark theme: persisted in localStorage ("site-theme") and synced live into the same-origin
+    // lesson player, the lesson pages and the lab via the "storage" event (they carry the same bootstrap).
+    (function () {
+      var KEY = "site-theme", root = document.documentElement, btn = document.getElementById("theme-toggle");
+      function sysDark() { return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches; }
+      function apply(t) {
+        root.dataset.theme = t;
+        if (btn) btn.textContent = t === "dark" ? btn.dataset.light : btn.dataset.dark;
+      }
+      var t = null; try { t = localStorage.getItem(KEY); } catch (e) {}
+      apply(t === "dark" || t === "light" ? t : (sysDark() ? "dark" : "light"));
+      if (btn) btn.addEventListener("click", function () {
+        var next = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);   // the storage event flips the iframes; this page flips here
+      });
+      window.addEventListener("storage", function (e) {
+        if (e.key !== KEY) return;
+        var v = e.newValue;
+        apply(v === "dark" || v === "light" ? v : (sysDark() ? "dark" : "light"));
+      });
+    })();
+  </script>
+  <script src="../quiz.js"></script>
+</body>
+</html>

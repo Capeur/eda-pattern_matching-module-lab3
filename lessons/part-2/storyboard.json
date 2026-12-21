@@ -1,0 +1,164 @@
+{
+ "scene": "pattern",
+ "pageTitle": {
+  "en": "Lab 03 · Part 2 · Who is a neighbor?",
+  "fr": "Lab 03 · Partie 2 · Qui est un voisin ?"
+ },
+ "eyebrow": {
+  "en": "learn_pattern_matching · Lab 03 · animated lesson",
+  "fr": "learn_pattern_matching · Lab 03 · leçon animée"
+ },
+ "title": {
+  "en": "Who is a neighbor?",
+  "fr": "Qui est un voisin ?"
+ },
+ "lede": {
+  "en": "Part 2 of 5 (slides 6-11). Part 1 asked whether the A-B gap was smaller than two; this part answers it, then teaches the two neighbor conditions — same layer first, then shared height — and measures the gap as a horizontal subtraction. Two mid-part Pause & Predict checkpoints, then the closing guess on the B-D gap (answered in Part 3).",
+  "fr": "Partie 2 sur 5 (diapositives 6-11). La partie 1 demandait si l'écart A-B était plus petit que deux ; cette partie y répond, puis enseigne les deux conditions de voisin — d'abord la même couche, ensuite la hauteur partagée — et mesure l'écart comme une soustraction horizontale. Deux points « Pause et prédis » en milieu de partie, puis le devinement final sur l'écart B-D (répondu en partie 3)."
+ },
+ "anchors": {
+  "gap":        { "slide": 6,  "en": "gap",        "fr": "écart" },
+  "first":      { "slide": 7,  "en": "first",      "fr": "première" },
+  "layerEnd":   { "slide": 7,  "en": "layer#1",    "fr": "couche#1", "edge": "end" },
+  "m2":         { "slide": 7,  "en": "M2",         "fr": "M2" },
+  "shadow":     { "slide": 8,  "en": "shadow",     "fr": "ombre" },
+  "shapeEnd":   { "slide": 8,  "en": "shape",      "fr": "forme", "edge": "end" },
+  "coversA":    { "slide": 8,  "en": "covers#0",   "fr": "couvre#0" },
+  "coversB":    { "slide": 8,  "en": "covers#1",   "fr": "couvre#1" },
+  "band":       { "slide": 8,  "en": "band",       "fr": "bande" },
+  "projection": { "slide": 8,  "en": "projection", "fr": "projection" },
+  "touching":   { "slide": 9,  "en": "Touching",   "fr": "toucher#0" },
+  "horizontal": { "slide": 10, "en": "horizontal", "fr": "horizontale" },
+  "eleven":     { "slide": 10, "en": "Eleven",     "fr": "Onze" },
+  "ten":        { "slide": 10, "en": "ten",        "fr": "dix" },
+  "one":        { "slide": 10, "en": "one",        "fr": "un#1" },
+  "look":       { "slide": 11, "en": "look",       "fr": "Regardez" },
+  "overlap":    { "slide": 11, "en": "overlap",    "fr": "chevauchent" }
+ },
+ "initial": { "camera": "A,B", "focus": "M1", "markers": 0, "gap": ["A", "B"] },
+ "timeline": [
+  { "at": "@gap",           "camera": "A,B", "gap": ["A", "B"] },
+  { "at": "@first",         "camera": "chip", "focus": "M1", "gap": "none" },
+  { "at": "@layerEnd-0.2",  "dim": 0.25 },
+  { "at": "@m2",            "dim": 1 },
+  { "at": "@shadow",        "edges": ["A:left", "A:right", "B:left", "B:right"] },
+  { "at": "@shapeEnd-0.2",  "dim": 0.25 },
+  { "at": "@coversA",       "dim": 1 },
+  { "at": "@touching",      "edges": [] },
+  { "at": "@horizontal",    "camera": "A,B", "gap": ["A", "B"] },
+  { "at": "@look",          "camera": "B,D", "hl": ["B", "D"], "gap": "none" },
+  { "at": "slide:11:end-0.4", "dim": 0.25 }
+ ],
+ "show": [
+  { "show": "highlight", "from": "@look", "to": "end", "ids": ["B", "D"] }
+ ],
+ "widgets": { "counter": { "x": 3, "y": 78 } },
+ "overlays": [
+  { "from": "start", "to": "slide:7", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "Smaller: the gap is **one**", "fr": "Plus petit : l'écart est de **un**" } },
+  { "from": "slide:7", "to": "slide:8", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "Same **layer** first", "fr": "La **couche** d'abord" } },
+  { "from": "@m2", "to": "slide:8", "x": 62, "y": 10, "type": "tag",
+   "text": { "en": "C sits on M2: never pairs", "fr": "C est sur M2 : jamais avec A ou B" } },
+  { "from": "@layerEnd+0.5", "to": "@m2", "type": "question", "q": 0 },
+  { "from": "slide:8", "to": "@projection", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "Shared **height**", "fr": "La hauteur **partagée**" } },
+  { "from": "@shapeEnd+0.5", "to": "@coversA", "type": "question", "q": 1 },
+  { "from": "@coversA", "to": "slide:9", "x": 62, "y": 10, "type": "tags",
+   "items": [
+    { "text": { "en": "A: heights two to six", "fr": "A : hauteurs deux à six" }, "at": "@coversA" },
+    { "text": { "en": "B: heights two to five", "fr": "B : hauteurs deux à cinq" }, "at": "@coversB" },
+    { "text": { "en": "shared band: two to five", "fr": "bande partagée : deux à cinq" }, "at": "@band" }
+   ] },
+  { "from": "@projection", "to": "slide:9", "x": 3, "y": 4, "type": "term",
+   "text": { "en": "Projection overlap", "fr": "Chevauchement de projection" },
+   "sub": { "en": "the shared band of height", "fr": "la bande de hauteur partagée" } },
+  { "from": "slide:9", "to": "slide:10", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "Touching does **not** count", "fr": "Se toucher ne compte **pas**" } },
+  { "from": "@touching", "to": "slide:10", "x": 3, "y": 22, "type": "stamp",
+   "text": { "en": "not neighbors", "fr": "pas voisins" } },
+  { "from": "slide:10", "to": "slide:11", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "Measuring the **gap**", "fr": "Mesurer l'**écart**" } },
+  { "from": "@eleven", "to": "slide:11", "x": 50, "y": 10, "type": "eq",
+   "text": { "en": "{Eleven@eleven} {− ten@ten} {= one@one}", "fr": "{Onze@eleven} {− dix@ten} {= un@one}" } },
+  { "from": "slide:11", "to": "end", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "B and **D**", "fr": "B et **D**" },
+   "sub": { "en": "{heights overlap too@overlap}", "fr": "{leurs hauteurs se chevauchent aussi@overlap}" } },
+  { "from": "slide:11:end+0.3", "to": "end", "type": "question" }
+ ],
+ "questions": [
+  { "at": "@layerEnd+0.5",
+   "text": { "en": "Condition one: the layer. Can C and A form a pair?", "fr": "Condition une : la couche. C et A peuvent-ils former une paire ?" },
+   "hint": { "en": "Look at the chip: which layer is C on?", "fr": "Regardez la puce : sur quelle couche est C ?" },
+   "options": [
+    { "label": { "en": "No: C is on M2, A is on M1", "fr": "Non : C est sur M2, A sur M1" },
+     "reply": { "en": "Right. Different layers never pair.", "fr": "Exact. Des couches différentes ne s'apparient jamais." },
+     "correct": true,
+     "reaction": { "anim": { "kind": "pulse", "target": "C" } } },
+    { "label": { "en": "Yes: they sit close on the chip", "fr": "Oui : elles sont proches sur la puce" },
+     "reply": { "en": "No. Close is not enough: the layers differ.", "fr": "Non. Proche ne suffit pas : les couches diffèrent." },
+     "correct": false,
+     "reaction": { "anim": { "kind": "flash", "target": "C" } } },
+    { "label": { "en": "Yes: their heights overlap", "fr": "Oui : leurs hauteurs se chevauchent" },
+     "reply": { "en": "No. C is not on A's layer.", "fr": "Non. C n'est pas sur la couche de A." },
+     "correct": false,
+     "reaction": { "anim": { "kind": "flash", "target": "A" } } }
+   ] },
+  { "at": "@shapeEnd+0.5",
+   "text": { "en": "Do the shadows of A and B share any height?", "fr": "Les ombres de A et B partagent-elles une hauteur ?" },
+   "hint": { "en": "Look at where A and B sit, top to bottom.", "fr": "Regardez où se situent A et B, de haut en bas." },
+   "options": [
+    { "label": { "en": "Yes, a band from two to five", "fr": "Oui, une bande de deux à cinq" },
+     "reply": { "en": "Right. That shared band is the projection overlap.", "fr": "Exact. Cette bande partagée est le chevauchement de projection." },
+     "correct": true,
+     "reaction": { "anim": { "kind": "pulse", "target": "A" } } },
+    { "label": { "en": "No, they miss each other", "fr": "Non, elles se manquent" },
+     "reply": { "en": "No. Look at their heights again.", "fr": "Non. Regardez leurs hauteurs à nouveau." },
+     "correct": false,
+     "reaction": { "anim": { "kind": "shake", "target": "B" } } },
+    { "label": { "en": "They only touch", "fr": "Elles ne font que se toucher" },
+     "reply": { "en": "No. They share a real band, not just a touch.", "fr": "Non. Elles partagent une vraie bande, pas un simple contact." },
+     "correct": false,
+     "reaction": { "anim": { "kind": "shake", "target": "A" } } }
+   ] }
+ ],
+ "question": {
+  "at": "slide:11:end+0.3",
+  "text": { "en": "Is the gap between B and D **smaller than two**?", "fr": "L'écart entre B et D est-il **plus petit que deux** ?" },
+  "hint": { "en": "B ends at fifteen. D starts at eighteen.", "fr": "B finit à quinze. D commence à dix-huit." },
+  "options": [
+   { "label": { "en": "Smaller", "fr": "Plus petit" },
+    "reply": { "en": "No. The gap is three. Part 3 compares it.", "fr": "Non. L'écart est de trois. La partie 3 le compare." },
+    "correct": false,
+    "reaction": { "anim": { "kind": "shake", "target": "D" } } },
+   { "label": { "en": "Larger", "fr": "Plus grand" },
+    "reply": { "en": "Right. Three is more than two. Part 3 shows the comparison.", "fr": "Exact. Trois est plus que deux. La partie 3 montre la comparaison." },
+    "correct": true,
+    "reaction": { "anim": { "kind": "pulse", "target": "D" } } },
+   { "label": { "en": "Exactly two", "fr": "Exactement deux" },
+    "reply": { "en": "No. It is three. Part 3 shows it.", "fr": "Non. Il est de trois. La partie 3 le montre." },
+    "correct": false,
+    "reaction": { "anim": { "kind": "shake", "target": "B" } } }
+  ]
+ },
+ "chapters": [
+  { "at": "start",    "title": { "en": "The answer", "fr": "La réponse" } },
+  { "at": "slide:7",  "title": { "en": "Same layer", "fr": "La même couche" } },
+  { "at": "slide:8",  "title": { "en": "Shared height", "fr": "La hauteur partagée" } },
+  { "at": "slide:10", "title": { "en": "Measuring", "fr": "La mesure" } }
+ ],
+ "claims": [
+  { "space": ["A", "B"], "value": 1, "limit": 2 },
+  { "space": ["B", "D"], "value": 3, "limit": 2 }
+ ],
+ "pausing": { "between": 0.55, "scene": 0.9, "question": 1.3, "tail": 3.0 },
+ "pauses": [
+  { "after": "@gap", "sec": 1.2 },
+  { "after": "@layerEnd", "sec": 3.0 },
+  { "after": "@shapeEnd", "sec": 3.0 }
+ ],
+ "note": {
+  "en": "Data: lessons/part-2/data/tiny-patterns.json, the Lab 03 checker's --json with rules scoped to min_space only (N+1 ban: no min_width/min_enclosure, no width key, no width claim, markers stay 0 all part). Claims: A-B gap 1 < limit 2 and B-D gap 3 vs limit 2, recomputed by the engine from the shapes. Two mid-part checkpoints sit in designed 3 s pauses: q0 after slide 7 sentence 2 ('Both shapes must sit on the same layer.'), BEFORE sentence 3 reveals C's layer; q1 after slide 8 sentence 2 ('Drop a shadow straight down from each shape.'), BEFORE sentences 3-6 reveal the shared band. The scene dims to 0.25 under every card so no card covers a shape.",
+  "fr": "Données : lessons/part-2/data/tiny-patterns.json, le --json du vérificateur du Lab 03 avec rules limité à min_space (interdiction N+1 : pas de min_width/min_enclosure, aucune clé width, aucun claim de largeur, marqueurs à 0 toute la partie). Claims : écart A-B 1 < limite 2 et écart B-D 3 face à limite 2, recalculés par le moteur à partir des formes. Deux points de mi-parcours dans des pauses conçues de 3 s : q0 après la phrase 2 de la diapositive 7 (« Les deux formes doivent être sur la même couche. »), AVANT que la phrase 3 ne révèle la couche de C ; q1 après la phrase 2 de la diapositive 8 (« Laissez tomber une ombre bien droite depuis chaque forme. »), AVANT que les phrases 3-6 ne révèlent la bande partagée. La scène descend à 0,25 sous chaque carte pour qu'aucune carte ne couvre une forme."
+ }
+}

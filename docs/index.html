@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 03 — Single-layer edge-pair (space) · Pattern matching for EDA</title>
+  <meta name="description" content="Lab 03 of the Pattern matching for EDA course: the min_space rule between two shapes on the same layer, told in five short animated lessons, with an interactive browser lab, a Python checker and a quiz.">
+  <link rel="alternate" hreflang="fr" href="fr/index.html">
+  <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="crumb">Pattern matching for EDA · <strong>Lab 03</strong></span>
+      <nav class="toc" aria-label="On this page">
+        <a href="#lessons">Lessons</a>
+        <a href="#lab">Interactive lab</a>
+        <a href="#implement">Implement</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#transcript">Transcript</a>
+        <a class="lang-switch" href="fr/index.html" hreflang="fr" lang="fr" title="Lire cette page en français">Français</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" data-dark="Dark" data-light="Light" aria-label="Switch the light / dark theme" title="Light / dark theme (remembered; also applies to the lessons and the lab)">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="hero">
+        <p class="eyebrow">Lab 03 · Pattern matching</p>
+        <h1>Single-layer edge-pair (space)</h1>
+        <p class="lead">Five rectangles sit on a small chip, on three layers. The space rule says how close two shapes on the same layer may come: measure the gap between their facing edges, compare it with the layer's limit, and record a marker when the gap is under it. This lab tells the story in five short lessons, then lets you measure, record and check yourself.</p>
+      </div>
+    </div>
+
+    <section id="lessons">
+    <div class="wrap wrap-wide">
+      <div class="card lessons-head">
+        <h2>Animated lessons</h2>
+        <p>Five short lessons, drawn live in the browser and told by a voice. The first one loads by itself and the next one starts by itself; pause and guess when a question appears. The voice follows the language of this page, and the subtitles menu under each lesson also offers the other language and Chinese.</p>
+      </div>
+      <div class="card lessons-card">
+        <iframe class="lesson-player" src="lessons/index.html" title="Animated lesson" allow="autoplay" style="width:100%;border:0;min-height:700px"></iframe>
+      </div>
+      <script>
+addEventListener("message", (e) => { const f = document.querySelector(".lesson-player");
+  if (f && e.source === f.contentWindow && e.data && e.data.lessonPlayer && e.data.ev === "height") f.style.height = e.data.h + 16 + "px"; });
+      </script>
+    </div>
+  </section>
+
+    <div class="wrap">
+    <section id="lab">
+      <h2>Interactive lab</h2>
+      <div class="card lab-grid">
+        <a href="tools/single-layer-edge-pair/index.html"><img src="img/lab-starter.webp" loading="lazy" alt="The single-layer edge-pair browser lab: the chip with its five shapes, the gap measurer and the challenge panel"></a>
+        <div>
+          <p>Run it and play with it, right in the browser:</p>
+          <ul>
+            <li>Pick two shapes on the chip (or use their buttons): the measurer shows the gap between their facing edges and a verdict badge — pass or violation.</li>
+<li>Record the markers yourself: the ten challenges check your recorded list, never a button that runs the match for you.</li>
+<li>Drag the min_space slider and watch the verdicts flip; read the pair trace table, the match replay stepper and the live rule checklist.</li>
+<li>Nothing passes on load, from a preset or from the study reveal — and the hatched keep-out bands on the canvas show the rule.</li>
+          </ul>
+          <p>Ten challenges, from Intro to Stretch, check what you built, not the button you pressed. Every marker comes from your own measurement, and editing after an action cancels that action's credit.</p>
+          <div class="btns"><a class="btn primary" href="tools/single-layer-edge-pair/index.html">Open the lab</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="implement">
+      <h2>Implement (Track A)</h2>
+      <p>Write <code>projects_overlap</code>, <code>horiz_gap</code> and <code>match_space</code> yourself, from the written rules, and check them against the goldens. The commands below run inside the <a href="https://github.com/yongfu-li/eda-learning">course repository</a>, from <code>courses/learn_pattern_matching/module01-03-single-layer-edge-pair/</code>.</p>
+      <div class="files">
+        <a href="examples/tiny_patterns.json" download><code>tiny_patterns.json</code><small>The canonical chip: five shapes on three layers, with the min_space rules</small></a>
+<a href="examples/single_layer_edge_pair_check.py" download><code>single_layer_edge_pair_check.py</code><small>Golden self-check; --impl checks your code, --vs-node compares with JavaScript, --json feeds the lessons</small></a>
+<a href="examples/ex_touching.json" download><code>ex_touching.json</code><small>Touching violates: gap 0 is under the limit</small></a>
+<a href="examples/ex_ytouch.json" download><code>ex_ytouch.json</code><small>Y-touching is not a neighbor: no strict overlap, no gap</small></a>
+<a href="examples/ex_equal_limit.json" download><code>ex_equal_limit.json</code><small>A gap exactly equal to the limit passes</small></a>
+<a href="examples/ex_multi_pair.json" download><code>ex_multi_pair.json</code><small>Pair order and the [left, right] marker shapes</small></a>
+<a href="examples/ex_cross_layer.json" download><code>ex_cross_layer.json</code><small>The layer filter runs first: cross-layer pairs never form</small></a>
+<a href="examples/ex_limit_flip.json" download><code>ex_limit_flip.json</code><small>The limit flips verdicts: min_space 4 gives two markers</small></a>
+      </div>
+      <div class="card md">
+        <h1>Examples — Lab 03: single-layer edge-pair (space)</h1>
+<p><strong>Goal.</strong> Given rectangles on named layers and a <code>min_space</code> rule per layer, find every pair of
+<strong>neighboring same-layer shapes whose facing vertical edges are closer than the limit</strong>, and produce
+one <strong>space marker</strong> per violating pair. On the canonical chip (<code>examples/tiny_patterns.json</code>,
+introduced in Lab 02 — as you saw there, every rectangle has four edges) the answer is exactly
+<strong>one</strong> marker: <code>{A, B}</code>, gap <strong>1</strong>, limit <strong>2</strong>.</p>
+<p>Everything below is produced by the checker; run it yourself:</p>
+<pre><code class="language-bash">python3 examples/single_layer_edge_pair_check.py --show        # every table, with full detail
+python3 examples/single_layer_edge_pair_check.py --vs-node     # + 0-DELTA parity vs the JS core
+</code></pre>
+<h2>API (what to implement)</h2>
+<pre><code class="language-python">def projects_overlap(a, b) -&gt; bool:
+    &quot;&quot;&quot;Strict y-interval overlap: a['y0'] &lt; b['y1'] and b['y0'] &lt; a['y1'].
+    Y-touching (b['y0'] == a['y1']) is NOT overlap.&quot;&quot;&quot;
+
+def horiz_gap(a, b) -&gt; int | None:
+    &quot;&quot;&quot;Gap between the facing vertical edges; None when the y-projections miss.
+    b.x0 - a.x1 when a is left of b (a.x1 &lt;= b.x0); the mirror when b is left of a;
+    0 when x-touching or x-overlapping.&quot;&quot;&quot;
+
+def match_space(shapes, min_space, layer=&quot;M1&quot;) -&gt; list[dict]:
+    &quot;&quot;&quot;All space markers on `layer` (see the exact rules below).&quot;&quot;&quot;
+</code></pre>
+<p>Shapes are <code>{"id", "layer", "x0", "y0", "x1", "y1"}</code> dicts (integer coordinates — the checker
+rejects non-integer input). <code>min_space</code> maps layer name to limit, e.g. <code>{"M1": 2, "M2": 2}</code>.
+Check your file with <code>python3 examples/single_layer_edge_pair_check.py --impl my_impl.py</code>;
+missing functions are reported <code>SKIP</code>.</p>
+<h2>The exact rules</h2>
+<ol>
+<li><strong>Layer filter first.</strong> Only shapes with <code>layer ==</code> the asked layer are paired; cross-layer
+   pairs never form. A layer with no <code>min_space</code> rule yields <code>[]</code> (skipped).</li>
+<li><strong>Pair order.</strong> Pairs are iterated in input order (<code>i &lt; j</code>) over the layer's shapes in input order.</li>
+<li><strong>Candidate pair.</strong> The y-projections must overlap <strong>strictly</strong>: <code>a.y0 &lt; b.y1 and b.y0 &lt; a.y1</code>.
+   Y-touching is not overlap, so y-touching shapes are <strong>not neighbors</strong>.</li>
+<li><strong>Gap.</strong> <code>horiz_gap</code> returns <code>None</code> without y-overlap; <code>b.x0 - a.x1</code> when <code>a</code> is left of <code>b</code>
+   (<code>a.x1 &lt;= b.x0</code>); the mirror otherwise; <strong>0 when x-touching or x-overlapping</strong>.</li>
+<li><strong>Verdict.</strong> A marker is produced only when <code>gap &lt; min_space[layer]</code> — <strong>strict</strong>: a gap exactly
+   equal to the limit <strong>passes</strong>. Since touching gives gap 0 and <code>0 &lt; limit</code>, <strong>touching violates</strong>.</li>
+<li><strong>Marker shapes.</strong> Ordered <code>[left, right]</code> by <code>x0</code> (tie: input order), whatever the input order.</li>
+<li><strong>Marker schema.</strong> <code>{"type": "space", "layer": layer, "shapes": [left, right],
+   "value": gap, "limit": min_space[layer]}</code>; the marker <strong>list</strong> follows input pair order (<code>i &lt; j</code>).</li>
+</ol>
+<h2>Pseudocode</h2>
+<pre><code class="language-text">match_space(shapes, min_space, layer):
+    limit = min_space[layer]                      # no rule for this layer -&gt; []
+    if limit is missing: return []
+    layer_shapes = shapes on `layer`, in input order
+    markers = []
+    for i, a in enumerate(layer_shapes):
+        for b in layer_shapes[i+1:]:              # input pair order (i &lt; j)
+            if not (a.y0 &lt; b.y1 and b.y0 &lt; a.y1): # strict y-overlap; y-touching is out
+                continue
+            gap = b.x0 - a.x1  if a.x1 &lt;= b.x0
+                else a.x0 - b.x1  if b.x1 &lt;= a.x0
+                else 0                            # x-touching / x-overlap -&gt; 0 (violates)
+            if gap &lt; limit:                        # strict: gap == limit passes
+                left, right = by x0 (tie: input order)
+                markers.append({type: &quot;space&quot;, layer, shapes: [left, right],
+                                value: gap, limit: limit})
+    return markers
+</code></pre>
+<h2>Golden tables (pasted from <code>python3 examples/single_layer_edge_pair_check.py --show</code>)</h2>
+<p>Canonical chip (<code>tiny_patterns.json</code>): A M1 (2,2)-(10,6) · B M1 (11,2)-(15,5) · D M1 (18,2)-(19,8) ·
+C M2 (4,8)-(14,12) · V VIA (5,3)-(7,5); <code>min_space</code> {M1: 2, M2: 2}.</p>
+<table>
+<thead>
+<tr>
+<th>Pair (M1)</th>
+<th>y-overlap</th>
+<th>Gap</th>
+<th>Limit</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A–B</td>
+<td>strict yes</td>
+<td>1</td>
+<td>2</td>
+<td><strong>marker</strong> value 1</td>
+<td>1 &lt; 2 (checker <code>gap/gap_ab</code>, <code>match/canonical_m1</code>)</td>
+</tr>
+<tr>
+<td>A–D</td>
+<td>strict yes</td>
+<td>8</td>
+<td>2</td>
+<td>pass</td>
+<td>8 ≥ 2 (<code>gap/gap_ad</code>)</td>
+</tr>
+<tr>
+<td>B–D</td>
+<td>strict yes</td>
+<td>3</td>
+<td>2</td>
+<td>pass</td>
+<td>3 ≥ 2 (<code>gap/gap_bd</code>)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Expected</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>match/canonical_m1</code></td>
+<td>exactly 1 marker <code>{type: space, layer: M1, shapes: [A, B], value: 1, limit: 2}</code></td>
+<td>only A–B violates</td>
+</tr>
+<tr>
+<td><code>match/canonical_m2</code></td>
+<td><code>[]</code></td>
+<td>one M2 shape (C): no pairs</td>
+</tr>
+<tr>
+<td><code>match/canonical_via</code></td>
+<td><code>[]</code></td>
+<td>VIA has no <code>min_space</code> rule: skipped</td>
+</tr>
+<tr>
+<td><code>match/canonical_m1_reversed</code></td>
+<td>same single marker <code>[A, B]</code></td>
+<td>reversed input changes nothing ([left,right] by x0)</td>
+</tr>
+<tr>
+<td><code>match/p1_touching</code></td>
+<td>1 marker <code>[P, Q]</code> value <strong>0</strong> limit 2</td>
+<td>x-touching → gap 0 → 0 &lt; 2 violates</td>
+</tr>
+<tr>
+<td><code>match/p2_ytouch</code></td>
+<td><code>[]</code></td>
+<td>y-touching (Q.y0 == P.y1) is not strict overlap; x-gap 1 never measured</td>
+</tr>
+<tr>
+<td><code>match/p3_equal_limit</code></td>
+<td><code>[]</code></td>
+<td>gap 2 == limit 2 passes (strict <code>&lt;</code>)</td>
+</tr>
+<tr>
+<td><code>match/p4_reversed</code></td>
+<td>1 marker <code>[L, R]</code> value 1</td>
+<td>input order [R, L] still yields [left, right]</td>
+</tr>
+<tr>
+<td><code>match/p5_multi_pair</code></td>
+<td>2 markers <code>[S1,S2]</code> v1 then <code>[S2,S3]</code> v1</td>
+<td>list order = input pair order (i&lt;j)</td>
+</tr>
+<tr>
+<td><code>match/p6_cross_m1</code> / <code>p6_cross_m2</code></td>
+<td><code>[]</code> / <code>[]</code></td>
+<td>overlapping A (M1) × C (M2) never pair across layers</td>
+</tr>
+<tr>
+<td><code>match/p7_no_rule</code></td>
+<td><code>[]</code></td>
+<td>layer without a rule is skipped</td>
+</tr>
+<tr>
+<td><code>match/p8_x_overlap</code></td>
+<td>1 marker <code>[A, X]</code> value 0</td>
+<td>x-overlap also gives gap 0 → violates</td>
+</tr>
+<tr>
+<td><code>match/p9_disjoint_y</code></td>
+<td><code>[]</code></td>
+<td>disjoint y-projections → no facing edge pair</td>
+</tr>
+</tbody>
+</table>
+<p>Extra example files (each flips exactly one idea; all in <code>examples/</code>):</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Idea</th>
+<th>Checker result (M1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ex_touching.json</code></td>
+<td>touching violates</td>
+<td>1 marker <code>[P,Q]</code> value 0 limit 2</td>
+</tr>
+<tr>
+<td><code>ex_ytouch.json</code></td>
+<td>y-touching is not a neighbor</td>
+<td><code>[]</code> (x-gap 1 would have violated)</td>
+</tr>
+<tr>
+<td><code>ex_equal_limit.json</code></td>
+<td>equality passes</td>
+<td><code>[]</code> (gap 2 == limit 2)</td>
+</tr>
+<tr>
+<td><code>ex_multi_pair.json</code></td>
+<td>pair order + [left,right]</td>
+<td>2 markers <code>[S1,S2]</code> v1, <code>[S2,S3]</code> v1</td>
+</tr>
+<tr>
+<td><code>ex_cross_layer.json</code></td>
+<td>layer filter first</td>
+<td>M1 <code>[]</code> (A–B gap 4 passes), M2 <code>[]</code>, VIA <code>[]</code> (no rule)</td>
+</tr>
+<tr>
+<td><code>ex_limit_flip.json</code></td>
+<td>the limit flips verdicts</td>
+<td>min_space 4 → 2 markers <code>[A,B]</code> v1, <code>[B,D]</code> v3</td>
+</tr>
+</tbody>
+</table>
+<p>The min_space trade-off (the slider idea), canonical M1 shapes, from <code>sweep/limit_sweep</code>:</p>
+<table>
+<thead>
+<tr>
+<th>min_space</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>markers</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>(gaps are 1, 8, 3: a pair violates exactly when its gap &lt; the limit.)</p>
+<h2>Try these</h2>
+<pre><code class="language-bash"># full self-check with every table in detail
+python3 examples/single_layer_edge_pair_check.py --show
+
+# check your own implementation (SKIP = function not written yet)
+python3 examples/single_layer_edge_pair_check.py --impl my_impl.py
+
+# 0-DELTA parity with the browser lab's JavaScript core (node required)
+python3 examples/single_layer_edge_pair_check.py --vs-node
+
+# the lesson-animator pattern-scene data file (Stage 5b --data input)
+python3 examples/single_layer_edge_pair_check.py --json &gt; /tmp/pattern-data.json
+python3 examples/single_layer_edge_pair_check.py --json --data examples/ex_touching.json
+
+# proof the tables bite: each wrong/ file must FAIL (exit code 1)
+python3 examples/single_layer_edge_pair_check.py --impl examples/wrong/wrong_ytouch_counts.py
+python3 examples/single_layer_edge_pair_check.py --impl examples/wrong/wrong_constant_answer.py
+</code></pre>
+<p>The <code>examples/wrong/</code> gallery — each file breaks exactly one rule and the checker catches it:</p>
+<table>
+<thead>
+<tr>
+<th>Wrong file</th>
+<th>Defect</th>
+<th>Caught by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wrong_ytouch_counts.py</code></td>
+<td>non-strict y-overlap (<code>&lt;=</code>)</td>
+<td><code>p2_ytouch</code>, <code>ex_ytouch_m1</code>, <code>gap_ytouch</code>, <code>ov_ytouch</code>, quiz q6</td>
+</tr>
+<tr>
+<td><code>wrong_touching_passes.py</code></td>
+<td>gap-0 pairs skipped</td>
+<td><code>p1_touching</code>, <code>p8_x_overlap</code>, <code>ex_touching_m1</code>, quiz q5</td>
+</tr>
+<tr>
+<td><code>wrong_equal_fails.py</code></td>
+<td><code>gap &lt;= limit</code> produces</td>
+<td><code>p3_equal_limit</code>, <code>ex_equal_limit_m1</code>, <code>limit_sweep</code>, quiz q7</td>
+</tr>
+<tr>
+<td><code>wrong_input_order.py</code></td>
+<td>shapes in input order</td>
+<td><code>p4_reversed</code>, <code>canonical_m1_reversed</code>, quiz q8</td>
+</tr>
+<tr>
+<td><code>wrong_cross_layer.py</code></td>
+<td>no layer filter</td>
+<td><code>canonical_m1</code>/<code>canonical_m2</code> (spurious A–V marker), <code>p6_cross_*</code>, <code>ex_cross_*</code>, quiz q3</td>
+</tr>
+<tr>
+<td><code>wrong_constant_answer.py</code></td>
+<td>memorized golden, inputs ignored</td>
+<td>20 match tables + <code>limit_sweep</code> + quiz q5–q8</td>
+</tr>
+</tbody>
+</table>
+<h2>Starter prompts (ask <em>why</em>)</h2>
+<ul>
+<li>Explain in one sentence why B–D (gap 3) produces no marker while A–B (gap 1) does.</li>
+<li>Why does <code>ex_ytouch.json</code> produce no marker even though its x-gap is 1?</li>
+<li>Why does touching (gap 0) violate, while a gap exactly at the limit passes?</li>
+<li>What changes in the marker list when the input shapes are reversed — and what does not change?</li>
+<li>On <code>ex_limit_flip.json</code>, which pairs violate at min_space 2, at 4, and at 9? Why?</li>
+</ul>
+<h2>Next lab</h2>
+<p>Space rules compare <strong>two</strong> shapes. But a single shape can break a rule all by itself — how thin
+is too thin? Lab 04 measures each region's smallest extent.</p>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2>Quiz</h2>
+      <p>8 quick questions on this lab. Pick an answer for each, then check.</p>
+      <div class="card quiz" id="quiz-root"
+           data-check="Check my answers" data-reset="Reset" data-pass="passed"
+           data-fail="try again" data-true="True" data-false="False"></div>
+      <script type="application/json" id="quiz-data">{"id": "module01-03-single-layer-edge-pair", "title": "Lab 03 quiz (en)", "passing_score": 0.67, "items": [{"id": "q1", "type": "multiple_choice", "prompt": "On the canonical chip, what is the horizontal gap between A and B on M1?", "choices": ["1", "2", "0", "8"], "answer": 0, "explain": "A.x1 = 10 and B.x0 = 11 with strictly overlapping y-projections, so the gap is 11 - 10 = 1 (checker: gap/gap_ab)."}, {"id": "q2", "type": "multiple_choice", "prompt": "What is min_space for layer M1 on the canonical chip?", "choices": ["2", "1", "3", "0"], "answer": 0, "explain": "The rules block of tiny_patterns.json sets min_space M1 = 2 (checker: quiz/q2 recomputes it from the JSON)."}, {"id": "q3", "type": "multiple_choice", "prompt": "How many space markers does match_space return for M1 on the canonical chip?", "choices": ["1", "0", "3", "2"], "answer": 0, "explain": "Only A-B violates (gap 1 < 2); B-D gap 3 and A-D gap 8 pass, so exactly 1 marker: {A,B} value 1 limit 2 (checker: match/canonical_m1)."}, {"id": "q4", "type": "multiple_choice", "prompt": "What is the horizontal gap between B and D on M1 (canonical chip)?", "choices": ["3", "1", "8", "2"], "answer": 0, "explain": "B.x1 = 15 and D.x0 = 18, so the gap is 18 - 15 = 3; 3 >= min_space 2 passes, so this pair produces no marker (checker: gap/gap_bd)."}, {"id": "q5", "type": "multiple_choice", "prompt": "ex_touching.json: two M1 shapes touch in x (gap 0) with overlapping y-projections, and min_space is 2. What does match_space return?", "choices": ["One marker with value 0", "No marker: touching is allowed", "One marker with value 2", "No marker: no y-overlap"], "answer": 0, "explain": "horiz_gap returns 0 for x-touching (not None); the marker test is gap < limit and 0 < 2, so touching VIOLATES: one marker, value 0, limit 2 (checker: match/p1_touching, match/ex_touching_m1)."}, {"id": "q6", "type": "multiple_choice", "prompt": "ex_ytouch.json: Q's bottom edge touches P's top edge (Q.y0 == P.y1) and the x-gap would be 1; min_space is 2. How many markers does match_space return on M1?", "choices": ["0", "1", "2", "3"], "answer": 0, "explain": "The y-overlap test is strict (a.y0 < b.y1 and b.y0 < a.y1); Q.y0 == P.y1 fails it, so the shapes are not neighbors and no gap is measured: 0 markers (checker: match/p2_ytouch, match/ex_ytouch_m1)."}, {"id": "q7", "type": "multiple_choice", "prompt": "ex_equal_limit.json: the gap is exactly 2 and min_space is 2. How many markers does match_space return on M1?", "choices": ["0", "1", "2", "3"], "answer": 0, "explain": "A marker is produced only when gap < limit (strict); gap 2 == limit 2 passes, so 0 markers (checker: match/p3_equal_limit, match/ex_equal_limit_m1)."}, {"id": "q8", "type": "multiple_choice", "prompt": "Your code receives a violating pair in input order [R, L] (R is right of L). In the marker, what is the shapes list?", "choices": ["L then R (left first by x0)", "R then L (input order)", "R then R", "no marker"], "answer": 0, "explain": "Marker shapes are ordered [left, right] by x0 whatever the input order, so the marker reads [L, R] (checker: match/p4_reversed, match/canonical_m1_reversed)."}]}</script>
+    </section>
+
+    <section id="transcript">
+      <details class="card transcript">
+        <summary>Full narration transcript</summary>
+        <h3>How close is too close?</h3><p>How close is too close? That is the question this lab answers. Lab 02 gave you every edge of every shape. Now we compare the facing edges of two shapes. One breaking pair can fail a whole chip. By the end, you will measure gaps and read markers yourself.</p>
+<h3>The chip from Lab 02</h3><p>This is the same chip as in Lab 02. Five rectangles sit on three layers. A, B and D sit on M1, C sits on M2, and V is a via. Each layer keeps its own colour, so the layers are easy to tell apart. We will compare the shapes on M1, two at a time.</p>
+<h3>The space rule</h3><p>Shapes on the same layer must keep their distance. The rule is called min space. It sets a minimum gap for each layer. On M1, the minimum space is two. On M2, it is also two. A pair that comes closer breaks the rule.</p>
+<h3>Facing edges</h3><p>Look at A and B on M1. They sit side by side. The right edge of A faces the left edge of B. These are the facing edges of the pair. The distance between them is called the gap. That gap is what we measure.</p>
+<h3>Pause and guess</h3><p>A ends at ten. B starts at eleven. The gap is small, but how small? Pause and guess: is the gap smaller than two, or larger?</p>
+<h3>Smaller: the gap is one</h3><p>Smaller. The gap between A and B is one. But before we judge any pair, we must ask who counts as a neighbor. Two conditions decide whether a pair exists at all. We will take the two conditions one at a time.</p>
+<h3>Same layer first</h3><p>The first condition is the layer. Both shapes must sit on the same layer. C sits on M2, so C never pairs with A or B. Pairs only form inside one layer. The layer filter comes first, before any measuring.</p>
+<h3>Shared height</h3><p>The second condition is height. Drop a shadow straight down from each shape. The two shadows must share some height. A covers heights two to six. B covers heights two to five. Their shadows share the band from two to five, called the projection overlap.</p>
+<h3>Touching heights do not count</h3><p>Touching is not sharing. If one shape ended exactly where the other began, the shadows would only touch. Such a pair is not a neighbor pair. There is no shared height, so there is no gap to measure.</p>
+<h3>Measuring the gap</h3><p>The gap is a horizontal distance. Take the left edge of B and subtract the right edge of A. Eleven minus ten gives one. That difference is the gap between A and B. The same subtraction works for any facing pair. If B sat left of A, we would subtract the other way.</p>
+<h3>Pause and guess</h3><p>Now look at B and D on M1. They also sit side by side. Their heights overlap too. Pause and guess: is the gap between B and D smaller than two?</p>
+<h3>No: the gap is three</h3><p>No. The gap between B and D is three. B ends at fifteen, and D starts at eighteen. Three is more than two, so this pair passes. D sits further right than B, so its gaps are wider. The gap between A and D is eight. That pair passes as well.</p>
+<h3>The comparison</h3><p>Here is the comparison that decides everything. A pair breaks the rule only when its gap is smaller than the limit. If the gap is larger, the pair passes. The limit comes from the layer of the pair.</p>
+<h3>Passing pairs leave nothing</h3><p>A pair that passes leaves nothing behind. No marker and no record. Only a breaking pair produces a marker. So most pairs are quickly forgotten.</p>
+<h3>The marker</h3><p>When a pair breaks the rule, the matcher records a marker. The marker names the layer of the pair. It names the two shapes, with the left shape first. It records the gap it measured. It records the limit that was broken.</p>
+<h3>One marker on this chip</h3><p>Pairs are checked in the order the shapes are listed. On our chip, exactly one pair breaks the rule. So exactly one marker appears. It names A and B, with gap one and limit two. That single marker is the result our checker expects.</p>
+<h3>Pause and guess</h3><p>The via V sits on the same chip as A. Think about the layer of each shape. Pause and guess: does the pair A and V get checked?</p>
+<h3>No: different layers never pair</h3><p>No. V sits on the via layer, and A sits on M1. Different layers never pair. The via layer has no space rule at all. A layer without a rule is skipped entirely.</p>
+<h3>Trap one: touching</h3><p>Now three traps, and the first is touching. Two shapes can touch exactly, edge to edge. Touching is the closest they can get. Their gap is zero. Zero is less than two, so touching breaks the rule. A touching pair gets a marker with gap zero.</p>
+<h3>Trap two: equality</h3><p>The second trap is equality. A gap exactly equal to the limit passes. The comparison is strict. Only a smaller gap breaks the rule. A gap of two against a limit of two passes.</p>
+<h3>Trap three: the wrong edges</h3><p>The third trap is measuring the wrong edges. The gap runs between the facing vertical edges. Not between the corners, and not diagonally. Corner distances would give the wrong answer.</p>
+<h3>The trade-off</h3><p>The limit is a trade-off. Raise it, and more pairs break. At a limit of four, A and B still break. B and D now break too, because three is under four. That makes two markers. Lower it, and some pairs start passing again.</p>
+<h3>Pause and guess</h3><p>Think about all three gaps on M1. Pause and guess: at a limit of nine, how many markers does M1 get?</p>
+<h3>Three markers</h3><p>Three. The gaps on M1 are one, three and eight. All three are under nine, so all three pairs break. Lower the limit to one instead, and no pair breaks at all. The limit decides how strict the check is.</p>
+<h3>Your turn: the browser lab</h3><p>Your turn in the browser lab. Pick two facing edges and read the gap. The verdict badge tells you pass or violation. The measurement appears as soon as the pair is complete. Try A and B first, then B and D.</p>
+<h3>Your turn: the slider and the table</h3><p>Drag the limit slider and watch the markers flip. The trace table lists every candidate pair, one per row. Each row shows the gap, the limit, and the verdict.</p>
+<h3>Your turn: the Python track</h3><p>On the Python track, call the match space function on layer M1. Check that exactly one marker comes back. It should name A and B, with gap one and limit two. The checker recomputes every answer from the shapes. The same rules apply in both tracks. Then try the touching example and expect a marker with gap zero.</p>
+<h3>Remember</h3><p>Remember. Neighbors share a layer and a band of height. Touching heights do not count. The gap is measured between facing edges. A marker appears only when the gap is under the limit. Touching shapes break the rule, and equality passes.</p>
+<h3>What comes next</h3><p>Space rules compare two shapes. But a single shape can break a rule all by itself. How thin is too thin? Lab 04 measures each region&#x27;s smallest extent.</p>
+      </details>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">Lab 03 of the Pattern matching for EDA course, from the <a href="https://github.com/yongfu-li/eda-learning">EDA Algorithms Platform</a> (CC BY 4.0). Review build, not yet merged into the course repository.</div>
+  </footer>
+  <script>
+    // Keep the reader's place (#section) when switching language.
+    document.querySelectorAll("a.lang-switch").forEach((a) =>
+      a.addEventListener("click", () => { a.href = a.getAttribute("href").split("#")[0] + location.hash; })
+    );
+    // Light/Dark theme: persisted in localStorage ("site-theme") and synced live into the same-origin
+    // lesson player, the lesson pages and the lab via the "storage" event (they carry the same bootstrap).
+    (function () {
+      var KEY = "site-theme", root = document.documentElement, btn = document.getElementById("theme-toggle");
+      function sysDark() { return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches; }
+      function apply(t) {
+        root.dataset.theme = t;
+        if (btn) btn.textContent = t === "dark" ? btn.dataset.light : btn.dataset.dark;
+      }
+      var t = null; try { t = localStorage.getItem(KEY); } catch (e) {}
+      apply(t === "dark" || t === "light" ? t : (sysDark() ? "dark" : "light"));
+      if (btn) btn.addEventListener("click", function () {
+        var next = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);   // the storage event flips the iframes; this page flips here
+      });
+      window.addEventListener("storage", function (e) {
+        if (e.key !== KEY) return;
+        var v = e.newValue;
+        apply(v === "dark" || v === "light" ? v : (sysDark() ? "dark" : "light"));
+      });
+    })();
+  </script>
+  <script src="quiz.js"></script>
+</body>
+</html>

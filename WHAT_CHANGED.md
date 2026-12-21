@@ -1,0 +1,170 @@
+# What changed: Lab 03, single-layer edge-pair (space) — pattern matching
+
+Module `courses/learn_pattern_matching/module01-03-single-layer-edge-pair` and tool
+`platform/tools/single-layer-edge-pair` of [yongfu-li/eda-learning](https://github.com/yongfu-li/eda-learning),
+upgraded in the teacher clone `eda-learning-lab03` (uncommitted, on `main`) and published by this site repo in
+English and French. Lab number: **Lab 03** (verified from the lab page crumb; module01-03 = Lab 03 because Lab 01
+is the intro). The site is **lessons only**: no slide video and no deck — five animated lessons, the browser lab,
+Track A, the quiz and the transcript. Every number below was printed by running code on 2026-12-21 (checker, node,
+Playwright, the site tests, ffprobe on the built audio); the stage-by-stage record is in
+`../../tools/lab03-notes/UPGRADE_NOTES.md`.
+
+## Before and after
+
+| | Before | After |
+|---|---|---|
+| Transcript | 11 sections, 204 words (~1.4 min), lint 1 problem (a `/` read as "or"), slide 11 leaked Lab 07 ("enclosure"), slide 8 promised the auto-pass button | 29 slides in **5 parts**, 142 sentences (EN = FR = ZH in every slide), 1,144 spoken words, lint 0 problems; each part opens with a hook answering the previous part's card and ends with a "Pause and guess"; Part 1 opens on the Lab 02 bridge, Part 5 closes on the Lab 04 handoff hook |
+| EXAMPLES.md | 19 words, one vague pseudocode block (no strictness, no touching rule, no ordering) | The 8 exact written rules (layer filter first; input pair order i<j; strict y-overlap; gap 0 for touching/overlap and **touching violates**; `gap < limit` strict; `[left,right]` by x0; marker schema; integer-only coordinates), golden tables pasted from `--show`, limit-sweep table, wrong-gallery table |
+| Quiz | 3 questions | 8 questions, every answer recomputed by the checker on every run |
+| Golden checker | none (`examples/` held only `tiny_patterns.json`) | `examples/single_layer_edge_pair_check.py`: **69 PASS, 0 FAIL, 0 DELTA, 0 SKIP**; `--vs-node` **87 PASS, 0 DELTA** (15 match probes identical JS-vs-Python + hardcoded STARTER/RULES/CHIP diffed against the JSON); 6 deliberately wrong implementations in `examples/wrong/` all FAIL with exit 1 |
+| Example instances | 1 (`tiny_patterns.json`) | + 6 trap instances `examples/ex_*.json`, each flipping exactly one idea (touching violates · y-touching is not a neighbor · equality passes · pair order + [left,right] · layer filter/no-rule layer · the limit flips verdicts), all carrying **min_space only** (N+1 ban) |
+| Browser lab | 24 lines, 8 challenges, **8/8 auto-pass with zero learner edits** (Gate 0, empirical); N+1 widgets for Labs 04–10 injected by the shared framework | Rewritten as pure model + strings + UI on `createChallengeLab` (deliberately **not** `createInteractivePatternLab`): **10 challenges**, learner build artifact = the recorded marker list (pick → measure → record), every check behind a `userActed` gate, **0 pass on load / Start / Reset / reveal**; 5 pedagogy widgets as pure views (min_space slider + flip badge, pair trace table, match replay stepper, live rule checklist, hatched keep-out zones) |
+| Site | none | EN + FR GitHub Pages site, lessons only: 5 animated lessons (EN/FR voices, EN/FR/ZH subtitles, one player per language), the browser lab, Track A (checker + example files), the 8-item quiz, the full transcript, Light/Dark theme toggle synced into the lab and the lesson player |
+
+## Concepts taught
+
+1. **Neighbor pair = same layer + strict y-projection overlap + facing vertical edges.** Y-touching is NOT a
+   neighbor; x-touching/x-overlap gives gap 0 — and touching **violates** because 0 < min_space.
+2. **Gap vs `min_space[layer]`:** a marker only when `gap < limit`; passing gaps (B–D 3, A–D 8) produce nothing;
+   layers without a min_space rule are skipped; cross-layer pairs are never formed.
+3. **The space marker schema** `{type, layer, shapes:[left,right] by x0, value, limit}` — introduced here and
+   reused by all later labs; pairs iterated in input order (i<j).
+4. **The golden + the handoff:** exactly ONE M1 space marker `{A,B}` value 1 limit 2 on the canonical instance;
+   space rules compare TWO shapes, but a single shape can break a rule all by itself (Lab 04 hook: min extent).
+
+## Files changed
+
+### Teacher clone (only the two allowed folders; uncommitted on `main`, `git status` shows nothing else)
+
+`courses/learn_pattern_matching/module01-03-single-layer-edge-pair/`
+- Rewritten: `transcript.md` (29 slides, 5 parts), `EXAMPLES.md`, `quiz.json` (8 items), `CHECKLIST.md`,
+  `README.md`.
+- New: `assets/_demo.sh`, `examples/single_layer_edge_pair_check.py`, `examples/ex_touching.json`,
+  `ex_ytouch.json`, `ex_equal_limit.json`, `ex_multi_pair.json`, `ex_cross_layer.json`, `ex_limit_flip.json`,
+  `examples/wrong/` (6 wrong implementations).
+- Media left untouched (teacher-owned, rule 4): `slides.md`, `slides.pptx`, `slides.pdf`, `outline.yaml`,
+  `video.mp4`, `audio/`, `frames/`, `assets/steps/*.png`; `examples/tiny_patterns.json` unchanged.
+- `UPGRADE_NOTES.md` was removed from the module at Stage 6; it now lives at
+  `../../tools/lab03-notes/UPGRADE_NOTES.md`.
+
+`platform/tools/single-layer-edge-pair/`
+- Rewritten: `index.html`, `single-layer-edge-pair.js` (UI).
+- New: `single-layer-edge-pair-lab-model.js` (pure, no DOM), `single-layer-edge-pair-strings.js` (every UI word,
+  EN + FR same-shape), `tests/{test_model_vs_checker.py, test_lab_playwright.py}`.
+
+Not touched: `common/`, `platform/assets/*`, other modules, `courses/learn_pattern_matching/scripts/`,
+`.cursor/skills/*`.
+
+### This site repo
+
+`build_site.py`, `site_src/` (page template, CSS, quiz script, self-hosted fonts, lab screenshots),
+`i18n/strings.py`, `i18n/fr/` (French transcript, EXAMPLES.md, quiz.json, `lab_strings.py`),
+`i18n/zh/module01-03-single-layer-edge-pair/transcript.md` (subtitles only),
+`tools/{test_site.py, test_lab_site.py, check_sentences.py, strings_shape.mjs, capture_lab.py}`,
+`lessons/part-1..5/` (one `storyboard.json` + `README.md` + checker `--json` data per part), `build/lessons/`
+(voice-build artifacts), `docs/` (the built site, EN + `docs/fr/`), `ai-workflow/README.md` (this record's
+companion). Outside every repo: `../../tools/lab03-notes/` (Gate 0 audit + probes, `LESSON_PLANS.md`,
+`stage3_facts.py`, logs, `UPGRADE_NOTES.md`).
+
+## The five animated lessons
+
+One interactive page per part (`docs/lessons/part-N/`, `docs/fr/lessons/part-N/`) plus one player listing all
+five (`docs/lessons/index.html`, `docs/fr/lessons/index.html`), built with the `lesson-animator` skill v5.9
+**`pattern` scene**: layered rectangles on the chip floor, gap-measurement overlays with verdict badges, marker
+badges + counter, pair try-it bench, word-timed text, mid-part Pause & Predict cards and a part-end "Pause and
+guess" card. One storyboard per part (`lessons/part-N/storyboard.json`) drives EN and FR; ZH is subtitles-only
+(`subs-zh.json` against the EN timing). Every part replays the checker's `--json` data (`--data`, `rules` scoped
+to **min_space only** — space-only keys, no `width` key, no Width bench mode, per the N+1 ban) and the engine's
+both-ways marker check passes (`window.__lesson.pattern.dataDiffer = 0` on every built page).
+
+- Voices: **`en-US-AndrewMultilingualNeural`** (EN) and **`fr-FR-RemyMultilingualNeural`** (FR), both
+  `--rate=-4%` (edge-tts, word-exact WordBoundary timings — `"words": "exact"` in the timing file of every part,
+  both languages). ZH has no voice: subtitles only.
+
+## Part lengths (ffprobe on the built audio, Stage 6, 2026-12-21)
+
+| Part | Title | Sentences | Slides | EN | FR |
+|---|---|---|---|---|---|
+| 1 | How close is too close? | 27 | 1–5 | 107.3 s | 114.9 s |
+| 2 | Who is a neighbor? | 30 | 6–11 | 120.2 s | 132.2 s |
+| 3 | The verdict and the marker | 28 | 12–17 | 113.7 s | 123.5 s |
+| 4 | Traps and the trade-off | 28 | 18–23 | 111.9 s | 122.2 s |
+| 5 | Your turn, and what comes next | 29 | 24–29 | 124.6 s | 136.0 s |
+| | **Total** | **142** | 29 | **577.7 s (~9.6 min)** | **628.8 s (~10.5 min)** |
+
+## Challenges and how they were solved (Gate 0 findings, all closed)
+
+- **Anti-gaming (upstream 8/8 auto-pass):** `setup()` never measures or records (reset only); no check reads a
+  constant — challenges deep-equal the **learner-produced ordered** marker list against the model-computed
+  golden; every check requires the `userActed` gate AND `noStudy`; checks are pure and never mutate; no check
+  indexes marker lists unguarded (the old crash sequence is a Playwright negative case); 0/N on load, Start,
+  Reset and reveal asserted in both suites.
+- **N+1 ban:** the tool does not import `interactive-pattern-lab.js` (the shared injector of Lab 04–10 buttons);
+  its own UI exposes only Lab-03-owned widgets; lesson data and storyboards are space-only; grep evidence
+  asserted in the model test.
+- **Parity:** the lab model re-implements the checker's rules; the test proves 0 DELTA on all match/gap/overlap
+  tables + sweep + traces, recomputed in Python; 5 tampered models all caught. The checker never trusts the
+  shared GOLDENS constants (two are wrong — see Findings) and diffs the JS hardcoded constants against the JSON
+  on every `--vs-node` run.
+- **Float policy:** integer-only validation at checker input (rule 8); non-integer coordinates rejected with a
+  clear error.
+
+## Tests
+
+Stage 6 runs (2026-12-21; site served with `serve.py docs 8090` on 127.0.0.1, server stopped after):
+
+| Test | Command | Result |
+|---|---|---|
+| Sentences EN / FR / ZH | `tools/check_sentences.py` (runs first in the build) | 29 slides; EN 142, FR 142, ZH 142; clean |
+| Site build | `~/eda-venv/bin/python build_site.py --repo ../eda-learning-lab03` | built `docs/` (13.3 MB); lesson player yes, lab screenshot yes, both languages |
+| Site | `tools/test_site.py` | **197 checks, 0 failed** (en 92, fr 92, static 13) — includes the player (5 of 5 parts) and, per lesson page × language: no console error, `errors` empty, `pattern.dataDiffer = 0`, subtitles menu (other language + 中文), Sounds button, audio 200, 0 external requests |
+| Lab on the built site | `tools/test_lab_site.py` | **174 ok, 0 FAIL** (en 87, fr 87: 10 positive, 43 negative anti-gaming each, plus page/metrics/widget checks; widget purity; 0 console errors) |
+| Module checker (clone, re-run at Stage 6) | `~/eda-venv/bin/python -B examples/single_layer_edge_pair_check.py` | **69 PASS, 0 FAIL, 0 DELTA, 0 SKIP** |
+
+Earlier stages (recorded in UPGRADE_NOTES.md): checker `--vs-node` 87 PASS 0 DELTA; 6 wrong implementations all
+exit 1; `stage3_facts.py` 57 PASS (every spoken number recomputed); `lint_transcript.py` 0 problems; lab
+`test_model_vs_checker.py` 161 PASS (incl. 5/5 tampers caught); clone `test_lab_playwright.py` 85 PASS.
+
+**Still to do by the user:** play a part in Firefox/Chrome, switch voice and subtitles mid-part, let the next
+part start by itself, and have a native reader review the ZH subtitles before publishing.
+
+## Findings for the teacher
+
+1. **`common/solvers.py` GOLDENS constants are wrong:** `scan_events_m1: 12` (both the Python and JS functions
+   return 6; JS GOLDENS says 6) and `interaction_pairs: 2` (both twins return exactly 1 pair `[A,V]`).
+   `test_scanline`/`test_interactions` bypass the GOLDENS values, so the wrong constants pass unnoticed.
+2. **Key-set misalignment:** `region_enclosure_ok_m1`, `region_enclosure_fail_m2`, `interaction_pairs` exist in
+   PY GOLDENS but not JS; `geometryStats` lacks areas/widths/heights in JS.
+3. **CURRICULUM_MAP Lab 08 row repeats "interaction_pairs 2"** — fix the map before the Lab 08 build.
+4. **`common/patternutil.py`:** `projects_overlap_x` tests Y-interval overlap (misleading name); `horiz_gap`
+   docstring says "else None" but returns 0 (touching conflated with overlapping — and touching violates);
+   `int()` truncation of float coordinates undocumented.
+5. **Enclosure latent divergences (Lab 07 Gate 1 must lock):** PY `match_enclosure` rule-key logic convoluted,
+   detail keeps the first non-passing outer; JS `matchEnclosure` hardcodes `VIA_in_<outerLayer>` and keeps the
+   last — divergent verdicts for any non-VIA inner.
+6. **`platform/assets/pattern-matching-core.js`** hardcodes STARTER/RULES/CHIP/GOLDENS and never reads
+   `tiny_patterns.json`; any future JSON edit silently diverges the JS twin.
+7. **`platform/assets/interactive-pattern-lab.js`** injects Lab 04–10 widgets and the engine GOLDENS metrics
+   line into every page that uses it. Shared-file fix belongs to the teacher; Lab 03 works around it by not
+   importing it.
+8. **Never run `courses/learn_pattern_matching/scripts/scaffold_course.py`** on an upgraded module: it
+   regenerates README.md, transcript.md, outline.yaml, slides.md, quiz.json, CHECKLIST.md, EXAMPLES.md and
+   re-copies `examples/tiny_patterns.json` (and hardcodes WSL paths).
+9. **The module's old slides/audio/video/frames/steps no longer match the rebuilt transcript** (lessons-only
+   decision); they are left untouched in the clone per rule 4 and are not copied to the site.
+10. **The ZH transcript is machine translation**; a native reader must review it before publishing.
+11. Skill-script mismatch (folded into the Step 7 skill list): `audit_lab.py` reads quiz.json's `items` key
+    while the course generator writes `questions`.
+
+## Rebuild and verify
+
+```bash
+# from this repo
+P=/home/capeur/eda-venv/bin/python
+$P build_site.py --repo ../eda-learning-lab03          # sentence check runs first; stops on a mismatch
+$P /home/capeur/.vibe/skills/lesson-animator/scripts/serve.py docs 8090 &   # Range-capable server, 127.0.0.1
+$P tools/test_site.py && $P tools/test_lab_site.py     # read BOTH language lines of each
+kill %1                                                # stop serve.py
+```
+
+GitHub Pages (when the user commits and pushes): branch `main`, folder `/docs`.

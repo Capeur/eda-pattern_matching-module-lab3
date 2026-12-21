@@ -1,0 +1,168 @@
+{
+ "scene": "pattern",
+ "pageTitle": {
+  "en": "Lab 03 · Part 5 · Your turn, and what comes next",
+  "fr": "Lab 03 · Partie 5 · À vous, et la suite"
+ },
+ "eyebrow": {
+  "en": "learn_pattern_matching · Lab 03 · animated lesson",
+  "fr": "learn_pattern_matching · Lab 03 · leçon animée"
+ },
+ "title": {
+  "en": "Your turn, and what comes next",
+  "fr": "À vous, et la suite"
+ },
+ "lede": {
+  "en": "Part 5 of 5 (slides 24-29). Part 4 asked how many markers a limit of nine gives; this part answers it (three), then walks the browser lab and the Python track, recaps the rules, and closes with the handoff to Lab 04. Two mid-part Pause & Predict checkpoints, then the closing card that answers its own question.",
+  "fr": "Partie 5 sur 5 (diapositives 24-29). La partie 4 demandait combien de marqueurs donne une limite de neuf ; cette partie y répond (trois), puis parcourt le lab du navigateur et le parcours Python, rappelle les règles et se termine par le relais vers le Lab 04. Deux points « Pause et devinez » en milieu de partie, puis la carte finale qui répond à sa propre question."
+ },
+ "anchors": {
+  "three":       { "slide": 24, "en": "three#0",    "fr": "trois#0" },
+  "gaps":        { "slide": 24, "en": "gaps",       "fr": "écarts" },
+  "s3End":       { "slide": 24, "en": "break#0",    "fr": "casse#0", "edge": "end" },
+  "lower":       { "slide": 24, "en": "lower",      "fr": "baissez" },
+  "strict24":    { "slide": 24, "en": "strict",     "fr": "stricte" },
+  "browser":     { "slide": 25, "en": "browser",    "fr": "navigateur" },
+  "pick":        { "slide": 25, "en": "pick",       "fr": "choisissez" },
+  "drag":        { "slide": 26, "en": "drag",       "fr": "glisser" },
+  "trace":       { "slide": 26, "en": "trace",      "fr": "trace" },
+  "python":      { "slide": 27, "en": "python",     "fr": "python" },
+  "should":      { "slide": 27, "en": "should",     "fr": "doit" },
+  "remember":    { "slide": 28, "en": "remember",   "fr": "retenez" },
+  "rememberEnd": { "slide": 28, "en": "remember",   "fr": "retenez", "edge": "end" },
+  "neighbors":   { "slide": 28, "en": "neighbors",  "fr": "voisins" },
+  "measured":    { "slide": 28, "en": "measured",   "fr": "mesure" },
+  "appears":     { "slide": 28, "en": "appears",    "fr": "apparaît" },
+  "touching25":  { "slide": 28, "en": "touching#1", "fr": "contact" },
+  "equality":    { "slide": 28, "en": "equality",   "fr": "égalité" },
+  "single":      { "slide": 29, "en": "single",     "fr": "seule#0" }
+ },
+ "initial": { "camera": "chip", "focus": "M1", "markers": 0 },
+ "timeline": [
+  { "at": "@three+0.5",      "hl": ["A", "B", "D"] },
+  { "at": "@s3End-0.2",      "dim": 0.25 },
+  { "at": "@lower",          "dim": 1 },
+  { "at": "@browser",        "camera": "A,B", "gap": ["A", "B"], "hl": [] },
+  { "at": "@drag",           "gap": "none", "camera": "chip" },
+  { "at": "@python",         "camera": "A,B", "markers": 1 },
+  { "at": "@remember",       "camera": "chip", "focus": "all" },
+  { "at": "@rememberEnd-0.2", "dim": 0.25 },
+  { "at": "@neighbors",      "dim": 1 },
+  { "at": "slide:29",        "dim": 0.25 }
+ ],
+ "widgets": { "counter": { "x": 3, "y": 78 } },
+ "overlays": [
+  { "from": "start", "to": "@s3End+0.4", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "**Three** markers at nine", "fr": "**Trois** marqueurs à neuf" } },
+  { "from": "@gaps", "to": "slide:25", "x": 62, "y": 4, "type": "tag",
+   "text": { "en": "gaps: one, three, eight", "fr": "écarts : un, trois, huit" } },
+  { "from": "@s3End+0.5", "to": "@lower", "type": "question", "q": 0 },
+  { "from": "@lower", "to": "slide:25", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "Limit one: **no pair** breaks", "fr": "Limite un : **aucune** paire ne casse" } },
+  { "from": "@strict24", "to": "slide:25", "x": 3, "y": 13, "type": "tag",
+   "text": { "en": "the limit sets the strictness", "fr": "la limite fixe la rigueur" } },
+  { "from": "slide:25", "to": "slide:26", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "Your turn: the **browser lab**", "fr": "À vous : le **lab du navigateur**" },
+   "sub": { "en": "{pick two facing edges@pick}", "fr": "{choisissez deux bords face à face@pick}" } },
+  { "from": "slide:26", "to": "slide:27", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "The slider and the **table**", "fr": "Le curseur et la **table**" } },
+  { "from": "slide:26", "to": "slide:27", "x": 62, "y": 4, "type": "tags",
+   "items": [
+    { "text": { "en": "drag the limit", "fr": "faites glisser la limite" }, "at": "@drag" },
+    { "text": { "en": "every candidate pair", "fr": "chaque paire candidate" }, "at": "@trace" }
+   ] },
+  { "from": "slide:27", "to": "slide:28", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "Your turn: the **Python track**", "fr": "À vous : le parcours **Python**" },
+   "sub": { "en": "{one marker: A and B, gap one, limit two@should}", "fr": "{un marqueur : A et B, écart un, limite deux@should}" } },
+  { "from": "slide:28", "to": "slide:29", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "**Remember**", "fr": "**Retenez**" } },
+  { "from": "@rememberEnd+0.5", "to": "@neighbors", "type": "question", "q": 1 },
+  { "from": "@neighbors", "to": "slide:29", "x": 62, "y": 4, "type": "vocab",
+   "items": [
+    { "k": { "en": "Neighbors", "fr": "Voisins" }, "text": { "en": "same layer, shared height", "fr": "même couche et hauteur" }, "at": "@neighbors" },
+    { "k": { "en": "Gap", "fr": "Écart" }, "text": { "en": "between facing edges", "fr": "entre bords face à face" }, "at": "@measured" },
+    { "k": { "en": "Marker", "fr": "Marqueur" }, "text": { "en": "only under the limit", "fr": "sous la limite" }, "at": "@appears" }
+   ] },
+  { "from": "@touching25", "to": "slide:29", "x": 3, "y": 13, "type": "vocab",
+   "items": [
+    { "k": { "en": "Touching", "fr": "Contact" }, "text": { "en": "gap zero violates", "fr": "écart zéro enfreint" }, "at": "@touching25" },
+    { "k": { "en": "Equality", "fr": "Égalité" }, "text": { "en": "passes", "fr": "passe" }, "at": "@equality" }
+   ] },
+  { "from": "slide:29", "to": "end", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "What comes **next**", "fr": "La **suite**" },
+   "sub": { "en": "{one shape can break a rule alone@single}", "fr": "{une forme seule peut enfreindre une règle@single}" } },
+  { "from": "slide:29:end+0.3", "to": "end", "type": "question" }
+ ],
+ "questions": [
+  { "at": "@s3End+0.5",
+   "text": { "en": "The limit drops to **one**. How many pairs break now?", "fr": "La limite descend à **un**. Combien de paires cassent maintenant ?" },
+   "hint": { "en": "The gaps on M1 are one, three and eight. The comparison is strict.", "fr": "Les écarts de M1 sont un, trois et huit. La comparaison est stricte." },
+   "options": [
+    { "label": { "en": "None: a gap of one equals the limit, and equality passes", "fr": "Aucune : un écart de un égale la limite, et l'égalité passe" },
+     "reply": { "en": "Right. One is not under one: no pair breaks.", "fr": "Exact. Un n'est pas sous un : aucune paire ne casse." },
+     "correct": true },
+    { "label": { "en": "One: the A and B pair", "fr": "Une : la paire A et B" },
+     "reply": { "en": "No. Their gap of one equals the limit, and equality passes.", "fr": "Non. Leur écart de un égale la limite, et l'égalité passe." },
+     "correct": false },
+    { "label": { "en": "All three", "fr": "Les trois" },
+     "reply": { "en": "No. Only a gap under one would break, and the smallest gap is one.", "fr": "Non. Seul un écart sous un casserait, et le plus petit écart est un." },
+     "correct": false }
+   ] },
+  { "at": "@rememberEnd+0.5",
+   "text": { "en": "Which pair gets a marker on this chip?", "fr": "Quelle paire reçoit un marqueur sur cette puce ?" },
+   "hint": { "en": "Recall the gaps: one, three and eight against a limit of two.", "fr": "Rappelez les écarts : un, trois et huit face à une limite de deux." },
+   "options": [
+    { "label": { "en": "A and B", "fr": "A et B" },
+     "reply": { "en": "Right. Gap one, under two.", "fr": "Exact. Écart un, sous deux." },
+     "correct": true,
+     "reaction": { "anim": { "kind": "pop", "target": "marker:0" } } },
+    { "label": { "en": "B and D", "fr": "B et D" },
+     "reply": { "en": "No. Their gap is three, over two.", "fr": "Non. Leur écart est de trois, au-dessus de deux." },
+     "correct": false,
+     "reaction": { "anim": { "kind": "shake", "target": "D" } } },
+    { "label": { "en": "A and V", "fr": "A et V" },
+     "reply": { "en": "No. Different layers never pair.", "fr": "Non. Des couches différentes ne font jamais paire." },
+     "correct": false,
+     "reaction": { "anim": { "kind": "shake", "target": "V" } } }
+   ] }
+ ],
+ "question": {
+  "at": "slide:29:end+0.3",
+  "text": { "en": "Space rules compare two shapes. But one shape can break a rule alone. **How thin is too thin?**", "fr": "Les règles d'espace comparent deux formes. Mais une forme peut enfreindre une règle à elle seule. **À partir de quand est-ce trop mince ?**" },
+  "hint": { "en": "Think about a single shape, not a pair.", "fr": "Pensez à une seule forme, pas à une paire." },
+  "options": [
+   { "label": { "en": "When its smallest extent is too small", "fr": "Quand sa plus petite étendue est trop petite" },
+    "reply": { "en": "Yes. Lab 04 measures each region's smallest extent.", "fr": "Oui. Le Lab 04 mesure la plus petite étendue de chaque région." },
+    "correct": true },
+   { "label": { "en": "When two shapes sit too close", "fr": "Quand deux formes sont trop proches" },
+    "reply": { "en": "No. That is this lab's space rule, between two shapes. Lab 04 looks at one shape alone.", "fr": "Non. C'est la règle d'espace de ce lab, entre deux formes. Le Lab 04 regarde une forme seule." },
+    "correct": false },
+   { "label": { "en": "When a shape touches another", "fr": "Quand une forme en touche une autre" },
+    "reply": { "en": "No. Touching was a space trap here. Lab 04 measures a single shape.", "fr": "Non. Le contact était un piège d'espace ici. Le Lab 04 mesure une forme seule." },
+    "correct": false }
+  ]
+ },
+ "chapters": [
+  { "at": "start",    "title": { "en": "The answer", "fr": "La réponse" } },
+  { "at": "slide:25", "title": { "en": "Browser lab", "fr": "Lab navigateur" } },
+  { "at": "slide:27", "title": { "en": "Python track", "fr": "Parcours Python" } },
+  { "at": "slide:28", "title": { "en": "Remember", "fr": "Retenez" } }
+ ],
+ "claims": [
+  { "space": ["A", "B"], "value": 1, "limit": 2 },
+  { "space": ["B", "D"], "value": 3, "limit": 2 },
+  { "space": ["A", "D"], "value": 8, "limit": 2 },
+  { "markers": 1 }
+ ],
+ "pausing": { "between": 0.55, "scene": 0.9, "question": 1.3, "tail": 3.0 },
+ "pauses": [
+  { "after": "@gaps", "sec": 1.2 },
+  { "after": "@s3End", "sec": 3.0 },
+  { "after": "@lower", "sec": 1.2 },
+  { "after": "@rememberEnd", "sec": 3.0 }
+ ],
+ "note": {
+  "en": "Data: lessons/part-5/data/tiny-patterns.json, the Lab 03 checker's --json with rules scoped to min_space only (N+1 ban: no min_width/min_enclosure, no width key, no width claim; the engine derives the single space marker {A,B} value 1 limit 2 and its both-ways marker check passes). Claims: the three M1 gaps (A-B 1, B-D 3, A-D 8 vs limit 2) and 1 marker, all recomputed by the engine from the shapes. The hypothetical numbers said in the narration and on the cards (limit nine -> three markers, limit one -> no pair breaks, the touching example's gap zero) are not in this dataset; they are checked by tools/lab03-notes/stage3_facts.py, not by scene claims (LESSON_PLANS.md Wishes 1-2). Checkpoints: q0 at @s3End+0.5 (end of slide 24 sentence 3, inside a designed 3.0 s pause) asks the limit-one prediction BEFORE sentence 4 reveals 'no pair breaks at all'; q1 at @rememberEnd+0.5 (end of the one-word sentence 'Remember.', designed 3.0 s pause) is the plan's recap checkpoint, before the recap sentences 21-25; the closing card at slide:29:end+0.3 answers its own question (the Lab 04 handoff hook, no width numbers, no D thinness). The scene dims to 0.25 under every card. initial markers: 0 (deviation from the plan's 1, see README): the marker badge and counter re-show at @python, synced with 'exactly one marker comes back' (slide 27 sentence 15). Focus: M1 from the start (C and V dimmed, excluded from the checker's collision test) until @remember, then all for the recap and the handoff. q0 carries no reaction anim (the limit-one state is hypothetical, not in the dataset — same rule as Part 4's trap cards); q1 keeps the plan's reactions (pop marker:0, shake D, shake V).",
+  "fr": "Données : lessons/part-5/data/tiny-patterns.json, le --json du vérificateur du Lab 03 avec rules limité à min_space (interdiction N+1 : pas de min_width/min_enclosure, aucune clé width, aucun claim de largeur ; le moteur dérive l'unique marqueur d'espace {A,B} valeur 1 limite 2 et sa vérification des marqueurs dans les deux sens passe). Claims : les trois écarts de M1 (A-B 1, B-D 3, A-D 8 face à limite 2) et 1 marqueur, tous recalculés par le moteur à partir des formes. Les nombres hypothétiques dits dans la narration et sur les cartes (limite neuf -> trois marqueurs, limite un -> aucune paire ne casse, l'écart zéro de l'exemple du contact) sont absents de ce jeu de données ; ils sont vérifiés par tools/lab03-notes/stage3_facts.py, pas par des claims de scène (LESSON_PLANS.md Wishes 1-2). Points de contrôle : q0 à @s3End+0.5 (fin de la phrase 3 de la diapositive 24, dans une pause conçue de 3,0 s) pose la prédiction limite-un AVANT que la phrase 4 ne révèle « aucune paire ne casse » ; q1 à @rememberEnd+0.5 (fin de la phrase d'un mot « Retenez. », pause conçue de 3,0 s) est le point de récapitulation du plan, avant les phrases de rappel 21-25 ; la carte finale à slide:29:end+0.3 répond à sa propre question (le relais vers le Lab 04, sans nombres de largeur, sans finesse de D). La scène descend à 0,25 sous chaque carte. initial markers : 0 (écart au plan qui disait 1, voir README) : le badge marqueur et le compteur réapparaissent à @python, synchronisés avec « exactement un marqueur revient » (phrase 15 de la diapositive 27). Focus : M1 dès le début (C et V assombris, exclus du test de collision du vérificateur) jusqu'à @remember, puis all pour le rappel et le relais. q0 ne porte aucune anim de réaction (l'état limite-un est hypothétique, absent du jeu de données — même règle que les cartes de pièges de la partie 4) ; q1 garde les réactions du plan (pop marker:0, shake D, shake V)."
+ }
+}

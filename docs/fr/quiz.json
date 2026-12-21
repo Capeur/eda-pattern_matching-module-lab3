@@ -1,0 +1,111 @@
+{
+  "id": "module01-03-single-layer-edge-pair",
+  "title": "Lab 03 quiz (fr)",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "Sur la puce canonique, quel est l'écart horizontal entre A et B sur M1 ?",
+      "choices": [
+        "1",
+        "2",
+        "0",
+        "8"
+      ],
+      "answer": 0,
+      "explain": "A.x1 = 10 et B.x0 = 11 avec des projections en y qui se chevauchent strictement, donc l'écart vaut 11 - 10 = 1 (vérificateur : gap/gap_ab)."
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "Quelle est la valeur de min_space pour la couche M1 sur la puce canonique ?",
+      "choices": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": 0,
+      "explain": "Le bloc rules de tiny_patterns.json fixe min_space M1 = 2 (vérificateur : quiz/q2 la recalcule depuis le JSON)."
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "prompt": "Combien de marqueurs d'espace match_space renvoie-t-il pour M1 sur la puce canonique ?",
+      "choices": [
+        "1",
+        "0",
+        "3",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "Seule A-B viole (écart 1 < 2) ; B-D écart 3 et A-D écart 8 passent, donc exactement 1 marqueur : {A,B} valeur 1 limite 2 (vérificateur : match/canonical_m1)."
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "Quel est l'écart horizontal entre B et D sur M1 (puce canonique) ?",
+      "choices": [
+        "3",
+        "1",
+        "8",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "B.x1 = 15 et D.x0 = 18, donc l'écart vaut 18 - 15 = 3 ; 3 >= min_space 2 passe, donc cette paire ne produit aucun marqueur (vérificateur : gap/gap_bd)."
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "prompt": "ex_touching.json : deux formes M1 se touchent en x (écart 0) avec des projections en y qui se chevauchent, et min_space vaut 2. Que renvoie match_space ?",
+      "choices": [
+        "Un marqueur avec la valeur 0",
+        "Aucun marqueur : le contact est autorisé",
+        "Un marqueur avec la valeur 2",
+        "Aucun marqueur : pas de chevauchement en y"
+      ],
+      "answer": 0,
+      "explain": "horiz_gap renvoie 0 pour un contact en x (pas None) ; le test du marqueur est gap < limit et 0 < 2, donc le contact VIOLE : un marqueur, valeur 0, limite 2 (vérificateur : match/p1_touching, match/ex_touching_m1)."
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "prompt": "ex_ytouch.json : le bord inférieur de Q touche le bord supérieur de P (Q.y0 == P.y1) et l'écart en x vaudrait 1 ; min_space vaut 2. Combien de marqueurs match_space renvoie-t-il sur M1 ?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explain": "Le test de chevauchement en y est strict (a.y0 < b.y1 et b.y0 < a.y1) ; Q.y0 == P.y1 l'échoue, donc les formes ne sont pas voisines et aucun écart n'est mesuré : 0 marqueur (vérificateur : match/p2_ytouch, match/ex_ytouch_m1)."
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "prompt": "ex_equal_limit.json : l'écart vaut exactement 2 et min_space vaut 2. Combien de marqueurs match_space renvoie-t-il sur M1 ?",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explain": "Un marqueur n'est produit que quand gap < limit (strict) ; gap 2 == limit 2 passe, donc 0 marqueur (vérificateur : match/p3_equal_limit, match/ex_equal_limit_m1)."
+    },
+    {
+      "id": "q8",
+      "type": "multiple_choice",
+      "prompt": "Votre code reçoit une paire en infraction dans l'ordre d'entrée [R, L] (R est à droite de L). Dans le marqueur, quelle est la liste shapes ?",
+      "choices": [
+        "L puis R (la gauche d'abord, selon x0)",
+        "R puis L (l'ordre d'entrée)",
+        "R puis R",
+        "aucun marqueur"
+      ],
+      "answer": 0,
+      "explain": "Les formes du marqueur sont ordonnées [gauche, droite] selon x0 quel que soit l'ordre d'entrée, donc le marqueur lit [L, R] (vérificateur : match/p4_reversed, match/canonical_m1_reversed)."
+    }
+  ]
+}

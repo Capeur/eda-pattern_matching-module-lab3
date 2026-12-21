@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paire de bords sur une couche (espace) — EDA Algorithms Platform</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/tools-shared.css">
+  <link rel="stylesheet" href="../../assets/clustering-lab.css">
+<script>
+try { var __t = localStorage.getItem("site-theme"); if (__t === "dark" || __t === "light") document.documentElement.dataset.theme = __t; } catch (e) {}
+window.addEventListener("storage", function (e) { if (e.key === "site-theme") document.documentElement.dataset.theme = (e.newValue === "dark" || e.newValue === "light") ? e.newValue : ""; });
+</script>
+<style>
+:root[data-theme="dark"] { color-scheme: dark; --bg: #12100c; --bg-deep: #1b1915; --surface: #1b1915; --surface2: #26231d;
+  --ink: #ece7dc; --muted: #a8a294; --accent: #4ec3ae; --accent-hover: #6fd4c1; --accent-soft: #1d3a34; --line: #37332b;
+  --ok: #5fce93; --ok-bg: #16301f; --err: #ef8f8f; --err-bg: #3a1f1f; --shadow: 0 10px 30px rgba(0,0,0,.35); }
+:root[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+:root[data-theme="dark"] .site-header, :root[data-theme="dark"] .panel, :root[data-theme="dark"] .starter-note,
+:root[data-theme="dark"] .challenge, :root[data-theme="dark"] .metrics-pre, :root[data-theme="dark"] .site-footer { background: var(--surface); color: var(--ink); border-color: var(--line); }
+:root[data-theme="dark"] .btn { background: var(--surface2); color: var(--ink); border-color: var(--line); }
+:root[data-theme="dark"] .btn-primary { background: var(--accent); border-color: var(--accent); color: #10201c; }
+:root[data-theme="dark"] input, :root[data-theme="dark"] select { background: var(--surface2); color: var(--ink); border-color: var(--line); }
+:root[data-theme="dark"] .challenge-status.pass { color: var(--ok); } :root[data-theme="dark"] .challenge-status.fail { color: var(--err); }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <p class="brand"><a href="../../index.html">Pattern matching pour l'EDA · Lab 03</a></p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="../../index.html">Accueil du Lab 03</a>
+        <a href="../../index.html#lessons">Leçons animées</a>
+        <a href="../../../tools/single-layer-edge-pair/index.html" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="eyebrow">Outil interactif</div>
+    <section class="hero"><h1>Paire de bords sur une couche (espace)</h1><p class="lead">Choisissez deux bords face à face, lisez l'écart, enregistrez les marqueurs — dix défis, et rien ne passe au chargement, depuis un préréglage ou depuis la révélation d'étude tant que vous ne l'avez pas fait vous-même.</p></section>
+    <div id="lab-root"></div>
+  </main>
+  <script type="module" src="single-layer-edge-pair.js"></script>
+</body>
+</html>

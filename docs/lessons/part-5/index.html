@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab 03 · Part 5 · Your turn, and what comes next</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* v5.3: follow the site-wide light/dark theme (localStorage "site-theme", written by the page that frames this
+   lesson). Same-origin pages hear the "storage" event, so a toggle on the site flips this page live too. */
+try { var __t = localStorage.getItem("site-theme"); if (__t === "dark" || __t === "light") document.documentElement.dataset.theme = __t; } catch (e) {}
+window.addEventListener("storage", function (e) { if (e.key === "site-theme") document.documentElement.dataset.theme = (e.newValue === "dark" || e.newValue === "light") ? e.newValue : ""; });
+</script>
+<style>@font-face{font-family:'Fraunces';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/fraunces-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Source Sans 3';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Source Sans 3';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Source Sans 3';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format('woff2')}</style>
+<meta name="lesson:title" content="Your turn, and what comes next">
+<meta name="lesson:duration" content="124.6">
+<meta name="lesson:engine" content="5.9">
+<style>
+/* lesson.css — styles for the animated lesson player (lesson-engine.js).
+   Layout: one reading column. A 16:9 stage carries the lesson; captions and transport sit under it,
+   then chapters and the "your turn" bench. Group colours follow the course labs: the group holding
+   the first node name is blue, the next green, then amber and rose; cut edges are red. */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #17201c;
+  --muted: #56625c;
+  --line: #d6ddd8;
+  --stage: #fbfcfa;
+  --edge: #7a8780;
+  --g0: #1d4ed8;
+  --g1: #0f6b5c;
+  --g2: #b45309;
+  --g3: #9f1239;
+  --cut: #dc2626;
+  --heavy: #b45309;
+  --copper: #a8662a;
+  --unplaced: #94a3b8;
+  --tint0: rgba(29, 78, 216, 0.07);
+  --tint1: rgba(15, 107, 92, 0.08);
+  --said: #17201c;
+  --unsaid: #9aa49f;
+  --mark: #fde68a;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+    --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+    --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+    --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+    --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+  --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+  --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+  --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+  --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }   /* v5.4: the canvas itself follows the theme — an embedded page never falls back to the default white in dark mode */
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px; margin: 0;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 22px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.lede a, .note a { color: inherit; }
+
+/* ---------- player ---------- */
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--stage); container-type: inline-size; overflow: hidden; }
+.stage svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.ov { position: absolute; opacity: 0; will-change: opacity, transform; }
+.ov [data-a] { display: inline-block; opacity: 0; }
+
+.hl { font-family: var(--display); font-weight: 700; font-size: 4.3cqw; line-height: 1.08; letter-spacing: -0.01em; max-width: 60cqw; }
+.hl b, .tag b, .sub b, .qcard b { color: var(--g0); font-weight: 700; }
+.red { color: var(--cut); }
+.sub { font-family: var(--body); font-size: 2.1cqw; color: var(--muted); font-weight: 600; margin-top: .6cqw; }
+.term { display: grid; gap: .4cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; box-shadow: 0 .6cqw 2cqw rgba(0,0,0,.06); }
+.term .t { font-family: var(--display); font-size: 3.4cqw; font-weight: 700; }
+.term .d { font-size: 1.9cqw; color: var(--muted); }
+.chip { display: inline-block; font-family: var(--mono); font-size: 2.2cqw; font-weight: 500; padding: .5cqw 1.3cqw; border-radius: 99px; border: 2px solid var(--ink); background: var(--surface); }
+.tag { font-family: var(--body); font-weight: 700; font-size: 2.2cqw; background: var(--surface); border: 1px solid var(--line); border-radius: .9cqw; padding: .6cqw 1.2cqw; }
+.tags { display: grid; gap: 1cqw; justify-items: start; }
+.tag .n, .num { font-family: var(--mono); color: var(--heavy); }
+.label { font-family: var(--display); font-weight: 700; font-size: 2.8cqw; }
+.label.c0 { color: var(--g0); } .label.c1 { color: var(--g1); } .label.c2 { color: var(--g2); } .label.c3 { color: var(--g3); }
+.vocab { display: grid; gap: .8cqw; font-size: 2cqw; }
+.vocab div { background: var(--surface); border: 1px solid var(--line); border-radius: .8cqw; padding: .5cqw 1.1cqw; }
+.vocab b { font-family: var(--display); font-size: 2.3cqw; margin-right: .6cqw; }
+.eq { font-family: var(--mono); font-size: 3.4cqw; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 1cqw; padding: 1cqw 1.6cqw; white-space: nowrap; }
+.eq .red { font-weight: 700; }
+.stamp { font-family: var(--display); font-weight: 700; font-size: 6cqw; color: var(--cut); border: .45cqw solid var(--cut); border-radius: 1cqw; padding: .2cqw 1.6cqw; rotate: -9deg; letter-spacing: .06em; text-transform: uppercase; background: color-mix(in srgb, var(--stage) 80%, transparent); }
+.bigq { width: 100cqw; }
+.bigq .q { font-family: var(--display); font-size: 16cqw; font-weight: 700; line-height: 1; color: var(--muted); text-align: center; }
+.bigq .hl { max-width: none; text-align: center; font-size: 3.6cqw; }
+.cmp { display: grid; gap: 1cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.4cqw; padding: 2cqw 2.4cqw; width: 62cqw; box-shadow: 0 .8cqw 3cqw rgba(0,0,0,.08); }
+.cmp .row { display: grid; grid-template-columns: 1.4fr .7fr 1.3fr; align-items: baseline; gap: 1.4cqw; font-size: 2.3cqw; }
+.cmp .row .k { font-family: var(--mono); font-size: 3cqw; font-weight: 500; }
+.cmp .bad .k { color: var(--cut); }
+.cmp .good .k { color: var(--g1); }
+/* v5.4 UX: the "Pause & Guess" card is centered in the stage by its overlay — .ov-question spans the whole stage
+   with 12px padding and flex-centers the card, so the storyboard's x/y can no longer push it off the frame. */
+.ov-question { inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+/* while the auto-pause pins the card, ONLY the asked card (.live, set by the engine) paints above the other
+   checkpoint cards and catches the pointer (scroll a too-tall card, select text); every other card stays
+   click-through, exactly as before — before v5.5 the rule matched every .qcard, so the invisible (opacity-0)
+   later-DOM cards stacked on top of the pinned one and ate its clicks */
+.stage.asking .ov-question.live { z-index: 6; }
+.stage.asking .ov-question.live .qcard { pointer-events: auto; }
+/* v5.4 UX: the card can never be taller than the stage minus the overlay's 24px padding — it scrolls internally
+   (overflow-y) instead of clipping off the bottom edge; vertical spacing tightened a touch for 3-option cards */
+.qcard { background: var(--surface); border: 2px solid var(--ink); border-radius: 1.4cqw; padding: 1.3cqw 2cqw; width: 44cqw; display: grid; gap: .5cqw; max-height: calc(100% - 24px); overflow-y: auto; }
+.qcard .e { font-family: var(--mono); font-size: 1.7cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--heavy); }
+.qcard .q { font-family: var(--display); font-size: 3.1cqw; font-weight: 700; line-height: 1.12; }
+.qcard .h { font-size: 1.8cqw; color: var(--muted); }
+.qbtns { display: none; gap: .8cqw; flex-wrap: wrap; }
+.stage.asking .ov-question.live .qbtns { display: flex; }
+.qbtns .btn { font-size: 1.8cqw; padding: .55cqw 1.2cqw; }
+.qans { color: var(--ink); font-size: 1.9cqw; }
+.qans:empty { display: none; }
+/* v5.4: after an answer the options fold away and Continue ▶ stands out — playback auto-resumes in 2.5 s */
+.qcard.answered .qbtns { display: none; }
+/* v5.4 UX: option buttons render in uniform neutral text before the guess — even if a storyboard label still
+   carried markup, nothing inside a .qbtns button may take the accent colour (the engine also escapes labels) */
+.qcard .qbtns .btn :is(b, strong, .red, .num) { color: inherit; font-weight: inherit; }
+.qrow { display: flex; gap: .9cqw; justify-content: flex-end; }
+.qcard.answered .qrow .qcont { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* v5.4 UX: crisp hover/focus on the checkpoint option & action buttons (Skip/Continue too, and the bench copy):
+   an ~11% accent-tinted background + accent border + 1px lift, 120ms — the vars swap, so both themes get it */
+.qbtns .btn, .qrow .btn, .bench-opts .btn { transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease; }
+.qbtns .btn:hover, .qbtns .btn:focus-visible,
+.qrow .btn:hover, .qrow .btn:focus-visible,
+.bench-opts .btn:hover, .bench-opts .btn:focus-visible {
+  background: color-mix(in srgb, var(--g0) 11%, var(--surface));
+  border-color: var(--g0); color: var(--ink); cursor: pointer; transform: translateY(-1px);
+}
+/* v5.5 UX: correct/wrong styling appears only AFTER a click (the picked option, plus the right one when the
+   pick is wrong) — before that all options are neutral; the tinted background makes the highlight unmistakable
+   and these rules sit after the hover rules, so they win the equal-specificity tie */
+.qbtns .btn.good { border-color: var(--g1); color: var(--g1); background: color-mix(in srgb, var(--g1) 14%, var(--surface)); }
+.qbtns .btn.bad { border-color: var(--cut); color: var(--cut); background: color-mix(in srgb, var(--cut) 12%, var(--surface)); }
+.thumbs { display: flex; gap: 2cqw; }
+.thumb { background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1cqw; display: grid; gap: .4cqw; justify-items: center; width: 22cqw; position: relative; }
+.thumb svg { width: 100%; height: auto; display: block; }
+.thumb .c { font-family: var(--mono); font-size: 1.75cqw; font-weight: 500; white-space: nowrap; }
+.thumb.best { border: 2px solid var(--g1); }
+.thumb .ok { position: absolute; top: -1.6cqw; right: -1.2cqw; background: var(--g1); color: #fff; font-weight: 700; font-size: 1.7cqw; border-radius: 99px; padding: .3cqw 1cqw; }
+
+.counter { display: grid; justify-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: .9cqw 1.6cqw; min-width: 15cqw; }
+.counter .l, .balance .l { font-family: var(--mono); font-size: 1.6cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.counter .v { font-family: var(--mono); font-size: 6.2cqw; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter.bad .v { color: var(--cut); }
+.counter.good .v { color: var(--g1); }
+.balance { display: grid; gap: .8cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.2cqw 1.6cqw; width: 19cqw; }
+.bars { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.6cqw; height: 15cqw; align-items: end; }
+.bar { background: var(--g0); border-radius: .5cqw .5cqw 0 0; height: 0; display: flex; justify-content: center; align-items: flex-start; color: #fff; font-family: var(--mono); font-size: 2cqw; padding-top: .3cqw; }
+.bar.c1 { background: var(--g1); } .bar.c2 { background: var(--g2); } .bar.c3 { background: var(--g3); }
+.cap { position: absolute; left: -.6cqw; right: -.6cqw; height: 0; border-top: .3cqw dashed var(--cut); opacity: 0; }
+.cap span { position: absolute; right: 0; top: -2.6cqw; font-family: var(--mono); font-size: 1.5cqw; color: var(--cut); }
+.verdict { font-weight: 700; font-size: 1.9cqw; min-height: 1.2em; }
+.verdict.no { color: var(--cut); }
+.verdict.yes { color: var(--g1); }
+.banner { position: absolute; left: 2cqw; top: 2cqw; display: none; gap: 1cqw; align-items: center; pointer-events: auto; font-size: 1.9cqw; }
+.stage.free .banner { display: flex; }
+.banner b { font-family: var(--display); font-size: 2.6cqw; }
+
+/* svg pieces */
+.node rect { transition: fill .45s, stroke .45s; }
+.g0 rect { fill: var(--g0); stroke: var(--g0); }
+.g1 rect { fill: var(--g1); stroke: var(--g1); }
+.g2 rect { fill: var(--g2); stroke: var(--g2); }
+.g3 rect { fill: var(--g3); stroke: var(--g3); }
+.nu rect { fill: var(--unplaced); stroke: var(--unplaced); }
+.ncell rect { fill: var(--surface); stroke: var(--copper); stroke-width: 3; }
+.node text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; }
+.ncell text { fill: var(--ink); }
+.node { cursor: pointer; }
+.node:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.main { stroke: var(--edge); stroke-linecap: round; transition: stroke .35s; }
+.wire { stroke: var(--copper); stroke-width: 2.2; stroke-linecap: round; }
+.edge.cut .main { stroke: var(--cut); stroke-dasharray: 10 7; }
+.edge.heavy .main { stroke: var(--heavy); }
+.edge.pulse .main { animation: lesson-pulse 1s ease-in-out 2; }
+@keyframes lesson-pulse { 50% { stroke-width: 12; } }
+.wl rect { fill: var(--stage); stroke: var(--line); transition: fill .3s, stroke .3s; }
+.wl text { fill: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.edge.cut .wl rect { stroke: var(--cut); }
+.edge.flash .wl rect { fill: var(--mark); stroke: var(--heavy); }
+.chipbody { fill: none; stroke: var(--copper); stroke-width: 3; }
+.pin { fill: var(--copper); }
+.divider { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 8; }
+.tint0 { fill: var(--tint0); }
+.tint1 { fill: var(--tint1); }
+
+/* captions */
+.captions { padding: 14px 18px; border-top: 1px solid var(--line); min-height: 3.6em; font-size: 19px; line-height: 1.45; }
+.captions span { color: var(--unsaid); transition: color .15s; }
+.captions span.said { color: var(--said); }
+.player.nocc .captions { display: none; }
+
+/* transport */
+.transport { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 14px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid var(--line); }
+.play { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+.scrub { display: grid; gap: 4px; min-width: 0; }
+.scrub input { width: 100%; accent-color: var(--g0); }
+.time { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button, .tbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tbtn { border: 1px solid var(--line); border-radius: 8px; }
+.tbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+/* v5.6: questions toggle + volume cluster */
+.qbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+.volbox { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; background: var(--surface); }
+.volbox .vbtn { border: 0; background: none; cursor: pointer; font-size: 14px; padding: 4px 2px; line-height: 1; }
+.volbox .vol { width: 90px; accent-color: var(--g0); }
+.volval { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--g0); outline-offset: 2px; }
+/* v5.8 (2026-12-15), mobile-responsive player (tested at 375–390 px width, 390x844 portrait):
+   the control bar reflows into a clean 2-row layout — the seek/scrub bar spans the FULL width on
+   top (with a 24px thumb so it is grabbable), the play button + grouped option controls sit below
+   with >= 40px tap targets; the volume cluster compacts (64px slider) and wraps cleanly — the
+   mute button and the GainNode boost chain are untouched. */
+@media (max-width: 640px) {
+  body { padding-block: 14px 32px; }
+  .wrap { gap: 14px; }
+  .transport { grid-template-columns: auto 1fr; grid-template-areas: "scrub scrub" "play opts"; row-gap: 10px; padding: 10px 12px 12px; }
+  .transport .play { grid-area: play; width: 44px; height: 44px; }
+  .scrub { grid-area: scrub; }
+  /* larger, easier-to-grab scrub thumb on touch screens */
+  .scrub input { -webkit-appearance: none; appearance: none; height: 30px; background: transparent; cursor: pointer; }
+  .scrub input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--line); }
+  .scrub input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: var(--g0); border: 2px solid var(--surface); }
+  .scrub input::-moz-range-track { height: 8px; border-radius: 4px; background: var(--line); }
+  .scrub input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--g0); border: 2px solid var(--surface); }
+  .opts { grid-area: opts; justify-content: flex-start; gap: 8px; }
+  .opts .seg button, .opts .tbtn, .opts .sbtn, .volbox .vbtn, .subsel select { min-width: 40px; min-height: 40px; padding: 8px 12px; font-size: 14px; }
+  .subsel { font-size: 14px; }
+  /* compact volume cluster: mute + a 64px slider + value wrap cleanly instead of overflowing;
+     the slider still drives the same log curve / GainNode boost (engine untouched) */
+  .volbox { padding: 2px 6px; }
+  .volbox .vol { width: 64px; height: 30px; }
+  .captions { font-size: 16px; padding: 10px 12px; min-height: 3.2em; }
+  /* v5.8: Pause & Predict card on a phone — near full stage width, full-width tappable option
+     buttons (>= 44px tall), readable cqw-scaled text, and an internal scroll fallback so a tall
+     card never clips off the stage (the overlay keeps 8px padding, the card caps at 100% - 16px) */
+  .ov-question { padding: 8px; }
+  .qcard { width: 94cqw; max-height: calc(100% - 16px); padding: 3cqw 4cqw; gap: 1.6cqw; border-radius: 4cqw; }
+  .qcard .e { font-size: 3cqw; }
+  .qcard .q { font-size: 5.4cqw; }
+  .qcard .h, .qcard .qans { font-size: 3.6cqw; }
+  .qbtns { flex-direction: column; gap: 1.6cqw; }
+  .qbtns .btn { width: 100%; min-height: 44px; font-size: 4.2cqw; padding: 2cqw 3cqw; border-radius: 3cqw; }
+  .qrow { gap: 2cqw; }
+  .qrow .btn { flex: 1; min-height: 44px; font-size: 4.2cqw; padding: 2cqw 3cqw; border-radius: 3cqw; }
+}
+
+/* chapters + bench */
+.chapters { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chapters button { width: 100%; display: grid; grid-template-columns: 4.5em 1fr; gap: 10px; text-align: left; background: none; border: 0; border-left: 3px solid var(--line); padding: 6px 12px; font: inherit; color: var(--muted); cursor: pointer; }
+.chapters button .ts { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.chapters button[aria-current="true"] { border-left-color: var(--g0); color: var(--ink); font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: start; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+h2 { font-family: var(--display); font-size: 24px; margin: 0 0 8px; }
+.bench { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.bench.pulse { animation: lesson-benchin 1.2s ease 2; }
+@keyframes lesson-benchin { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--g0) 35%, transparent); } }
+.bench p { margin: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: 600 15px var(--body); padding: 8px 14px; border-radius: 9px; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.seedbox { width: 5.5em; font: 500 15px var(--mono); padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.feedback { border-left: 3px solid var(--g1); padding: 4px 0 4px 12px; }
+.feedback:empty { display: none; }
+.readout { font-family: var(--mono); font-size: 14.5px; background: var(--bg); border-radius: 8px; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+.note { font-size: 14px; color: var(--muted); max-width: 70ch; }
+.ok { color: var(--g1); font-weight: 700; } .no { color: var(--cut); font-weight: 700; }
+.norec .node rect, .norec .main, .norec .wl rect { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .node rect, .main, .wl rect, .captions span { transition: none !important; }
+  .edge.pulse .main, .bench.pulse { animation: none; }
+}
+
+/* ---------- floorplan scene (B*-tree + floor of blocks) ----------
+   Block colours come from the lab (one fixed colour per block id, the course's paper palette) and are set inline.
+   Tree links: left child = solid ("next door"), right child = dashed ("upstairs"). The skyline is amber. */
+:root { --sky: #d97706; --waste: rgba(220, 38, 38, 0.10); --over: rgba(220, 38, 38, 0.13); --gridline: #e3e8e4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; } }
+:root[data-theme="dark"] { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; }
+.fp-gridlines line { stroke: var(--gridline); stroke-width: 1; }
+.fp-outline { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 9 6; opacity: .55; }
+.fp-outline-lab { font-family: var(--mono); font-size: 14px; fill: var(--muted); text-anchor: end; }
+.fp-floorline { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.fp-axis text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-axis .fp-axis-y { text-anchor: end; }
+.fp-overzone { fill: url(#fp-over); stroke: none; transition: opacity .3s; }
+.fp-over-line { stroke: var(--cut); stroke-width: 2.4; opacity: .55; }
+.fp-hatch-bg { fill: var(--waste); }
+.fp-hatch-line { stroke: var(--cut); stroke-width: 2; opacity: .35; }
+.fp-waste { fill: url(#fp-hatch); }
+.fpb rect { stroke-width: 2; fill-opacity: .92; }
+.fpb .fp-bid { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpb .fp-dim { fill: #fff; font-family: var(--mono); font-size: 12.5px; text-anchor: middle; dominant-baseline: central; opacity: .9; pointer-events: none; }
+.fpb.out rect { stroke: var(--cut); stroke-width: 4; stroke-dasharray: 7 4; }
+.fpb.hl rect, .fpn.hl circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-sky { fill: none; stroke: var(--sky); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.fp-bbox { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; }
+.fp-bboxlab rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.fp-bboxlab text { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.fp-coords circle { fill: var(--ink); }
+.fp-coords text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.fp-edge { stroke: var(--edge); stroke-width: 3; stroke-linecap: round; }
+.fp-edge.right { stroke-dasharray: 8 6; }
+.fpn circle { stroke-width: 3; }
+.fpn .fp-ring { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.fpn.hl .fp-ring { opacity: 1; }
+.fpn text { font-family: var(--body); font-weight: 700; font-size: 20px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpk { cursor: pointer; }
+.fpk:focus-visible { outline: none; }
+.fpk:focus-visible rect, .fpk:focus-visible circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-badges circle { fill: var(--ink); }
+.fp-badges text { fill: var(--bg); font-family: var(--mono); font-size: 12.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.fp-link rect { fill: var(--surface); stroke: var(--line); }
+.fp-link text { font-family: var(--body); font-size: 13px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-legal { font-family: var(--body); font-weight: 700; font-size: 1.9cqw; background: var(--surface); border: 2px solid var(--line); border-radius: .9cqw; padding: .4cqw 1.1cqw; white-space: nowrap; }
+.fp-legal.yes { color: var(--g1); border-color: var(--g1); }
+.fp-legal.no { color: var(--cut); border-color: var(--cut); }
+.fp-counter { min-width: 17cqw; }
+.fp-thumb svg { max-height: 16cqw; }
+.fp-ops .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.norec .fp-overzone { transition: none !important; }
+
+/* ---------- placement scene (v5) ---------- */
+.pl-chip { fill: var(--tint0); stroke: none; }
+.pl-gridlines line { stroke: var(--line); stroke-width: 1; opacity: .55; }
+/* v5.1 heat grid: the GCell lattice and one tile per GCell, painted from the deposit replay */
+.pl-glines line { stroke: var(--heavy); stroke-width: 1.4; stroke-dasharray: 6 4; opacity: .6; }
+.pl-tile { stroke: none; }
+.pl-tilering { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.pl-tilering.hl { opacity: 1; }
+.pl-wall { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; opacity: .5; transition: stroke .15s, opacity .15s; }
+.pl-wall.hit { stroke: var(--cut); opacity: 1; }
+.pl-axis text { font-family: var(--mono); font-size: 12px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.pl-axis .pl-axis-y { text-anchor: end; }
+.pl-net rect { fill: var(--edge); fill-opacity: .05; stroke: var(--edge); stroke-width: 1.6; }
+.pl-net line { stroke: var(--copper); stroke-width: 2.4; stroke-linecap: round; opacity: .8; }
+.pl-net text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-net.hot rect { stroke: var(--heavy); stroke-width: 2.6; fill: var(--heavy); fill-opacity: .08; }
+.pl-trial { fill: none; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 6 5; }
+.plk { cursor: grab; outline: none; touch-action: none; }
+.plk rect { stroke: var(--surface); stroke-width: 1.5; }
+.plk text, .pl-ghost text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 16px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.plk .pl-ring { fill: none; stroke: var(--ink); stroke-width: 2.5; opacity: 0; }
+.plk.hl .pl-ring, .plk:focus-visible .pl-ring { opacity: 1; }
+.plk.pad rect:not(.pl-ring) { stroke: var(--ink); stroke-width: 2.5; }
+.pl-ghost rect { fill: var(--heavy); fill-opacity: .35; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-ghost.bad rect { fill: var(--cut); stroke: var(--cut); }
+.pl-ghost text { fill: var(--ink); }
+.pl-bestpos rect { fill: none; stroke-width: 2.2; stroke-dasharray: 4 4; }
+.pl-thermo .tube { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.pl-thermo text { font-family: var(--mono); font-size: 13px; fill: var(--muted); text-anchor: middle; }
+.pl-thermo text.v { font-size: 14px; font-weight: 500; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card text { font-family: var(--body); font-size: 18px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card .delta { font-family: var(--mono); font-size: 21px; font-weight: 500; }
+.pl-card .delta.worse, .pl-card .verdict.no { fill: var(--cut); }
+.pl-card .delta.better, .pl-card .verdict.yes { fill: var(--g1); }
+.pl-card .delta.free, .pl-card .verdict.free { fill: var(--muted); }
+.pl-card .verdict { font-weight: 700; font-size: 22px; text-anchor: end; }
+.pl-dice .track { fill: var(--line); fill-opacity: .55; stroke: var(--edge); stroke-width: 1.2; }
+.pl-dice .pfill { fill: var(--g1); opacity: .75; }
+.pl-dice .pfill.sure { opacity: .3; }
+.pl-dice text { font-family: var(--body); font-size: 15.5px; fill: var(--muted); }
+.pl-dice text.u { font-family: var(--mono); font-size: 13.5px; text-anchor: middle; fill: var(--ink); }
+.pl-dice .marker line { stroke: var(--ink); stroke-width: 2.5; }
+.pl-dice .marker circle { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.pl-dice .marker.yes circle { fill: var(--g1); } .pl-dice .marker.no circle { fill: var(--cut); }
+.pl-tally text { font-family: var(--body); font-size: 17px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; white-space: pre; }
+.pl-tally text.kinds { font-size: 15px; font-weight: 400; fill: var(--muted); }
+.pl-chart .axis, .pl-spread .axis { stroke: var(--edge); stroke-width: 1.5; }
+.pl-chart .cur { fill: none; stroke: var(--g0); stroke-width: 2.4; stroke-linejoin: round; }
+.pl-chart .best { fill: none; stroke: var(--g1); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-chart .dot { fill: var(--g0); stroke: var(--surface); stroke-width: 2; }
+.pl-chart .startline { stroke: var(--edge); stroke-width: 1; stroke-dasharray: 3 5; }
+.pl-chart text, .pl-spread text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); }
+.pl-chart .tick { text-anchor: end; dominant-baseline: central; }
+.pl-chart .tick.x, .pl-spread .tick.x { text-anchor: start; dominant-baseline: auto; }
+.pl-chart .tick.x.end { text-anchor: end; } .pl-spread .tick.x.mid { text-anchor: middle; }
+.pl-chart .lab.start { text-anchor: end; }
+.pl-chart .lab.bestl { fill: var(--g1); font-weight: 500; }
+.pl-spread .d { fill: var(--edge); }
+.pl-spread .d.hot { fill: var(--heavy); stroke: var(--surface); stroke-width: 1.5; }
+.pl-spread .median { stroke: var(--g0); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-spread .lab.med { fill: var(--g0); }
+.pl-spread .lab.hot { fill: var(--heavy); font-weight: 500; font-size: 13.5px; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-spread .lab.endl { text-anchor: end; }
+.pl-spread .lead { stroke: var(--heavy); stroke-width: 1.2; }
+.pl-spread .scap { font-family: var(--body); font-size: 15px; fill: var(--ink); }
+.pl-counter { min-width: 17cqw; }
+.pl-ops label { display: inline-flex; gap: 6px; align-items: center; font-size: 14.5px; }
+.pl-seed { width: 5.5em; font: inherit; padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.pl-thumb svg { width: 11cqw; }
+.pl-piles rect { fill: none; stroke: var(--cut); stroke-width: 3; }
+.pl-piles circle { fill: var(--cut); stroke: var(--surface); stroke-width: 2; }
+.pl-piles text { fill: #fff; font-family: var(--mono); font-weight: 500; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.pl-land .ground { fill: var(--tint1); stroke: none; }
+.pl-land .line { fill: none; stroke: var(--g1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-land .ball { fill: var(--heavy); stroke: var(--surface); stroke-width: 2.5; }
+.pl-land .lab { font-family: var(--body); font-size: 15.5px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+
+/* ---------- inside the all-parts player ---------- */
+html.embedded body { background: transparent; padding: 0; margin: 0; }
+html.embedded .wrap { padding: 14px 16px 6px; }   /* v5.4: clean padding when framed by the player (was 0) */
+/* v5.4: the part-title header is a surface card in BOTH themes, so dark mode keeps a readable heading on a
+   dark surface instead of pale text on the transparent (white-default) canvas */
+html.embedded .wrap > header { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+html.embedded .wrap > header .eyebrow { display: none; }
+html.embedded .wrap > header h1 { font-size: clamp(20px, 2.6vw, 28px); margin-top: 0; }
+
+/* ---------- subtitles menu ---------- */
+.subsel { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.subsel select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; }
+.captions:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; letter-spacing: .02em; }
+
+/* ---------- sounds button ---------- */
+.sbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.sbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.sbtn[aria-pressed="false"] { color: var(--muted); }
+.opts { flex-wrap: wrap; }
+
+/* ---------- v5.7 routing scene (detailed-routing labs: track grid, blockages, pins, access points) ---------- */
+.rt-chip { fill: color-mix(in srgb, var(--stage) 82%, transparent); stroke: var(--copper); stroke-width: 3; }
+.rt-line { stroke: var(--line); stroke-width: 1; opacity: .8; }
+.rt-dot { fill: var(--edge); opacity: .55; }
+.rt-block { fill: color-mix(in srgb, var(--cut) 26%, var(--stage)); stroke: var(--cut); stroke-width: 2.4; stroke-dasharray: 8 5; }
+.rt-block.on { fill: color-mix(in srgb, var(--cut) 45%, var(--stage)); stroke-width: 3.4; }
+.rt-block.bad { fill: color-mix(in srgb, var(--cut) 60%, var(--stage)); }
+.rt-pin { cursor: pointer; }
+.rt-pin .rt-pinbody { fill: var(--g0); stroke: var(--ink); stroke-width: 2; }
+.rt-pin.sel .rt-pinbody { fill: var(--g2); stroke-width: 3.4; }
+.rt-pin .rt-pinlabel { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 17px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.rt-accbox { fill: var(--g1); stroke: var(--ink); stroke-width: 1.6; }
+.rt-accbox.blocked { fill: var(--cut); }
+.rt-acclabel { fill: var(--ink); font-family: var(--mono); font-size: 15px; font-weight: 500; }
+.rt-arrowline { stroke: var(--heavy); stroke-width: 3; }
+.rt-arrowhead { fill: var(--heavy); }
+.rt-arrow.hot .rt-arrowline { stroke: var(--cut); stroke-width: 5; }
+.rt-arrow.hot .rt-arrowhead { fill: var(--cut); }
+.rt-ring { stroke: var(--g2); }
+.rt-react.ok { stroke: var(--g1); }
+.rt-react.bad { stroke: var(--cut); }
+.rt-react.okfill { fill: var(--g1); stroke: none; }
+.rt-react.badfill { fill: var(--cut); stroke: none; }
+
+/* ---------- v5.9 pattern scene (DRC-style layout pattern matching: layers, rules, markers) ----------
+   Layer fills come from the lab (the course core's palette: M1 #2a6f97, M2 #bc4749, VIA #6a994e), set as
+   presentation attributes in the engine, so the CSS classes below only add strokes and effects. */
+.pt-chip { fill: color-mix(in srgb, var(--stage) 82%, transparent); stroke: var(--copper); stroke-width: 3; }
+.pt-grid line { stroke: var(--line); stroke-width: 1; opacity: .5; }
+.pt-shape { cursor: pointer; }
+.pt-shape rect { fill-opacity: .85; stroke-width: 2; }
+.pt-shape text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 17px; text-anchor: middle; dominant-baseline: central; pointer-events: none; paint-order: stroke; stroke: rgba(0, 0, 0, .25); stroke-width: 3px; }
+.pt-shape.hl rect { stroke: var(--ink); stroke-width: 4; fill-opacity: 1; }
+.pt-shape:focus-visible { outline: none; }
+.pt-shape:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.pt-shape rect.bad { stroke: var(--cut); stroke-width: 4; }
+.pt-edge { stroke: var(--heavy); stroke-width: 5; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.pt-medge { stroke: var(--heavy); stroke-width: 5; stroke-linecap: round; }
+.pt-marrow { stroke: var(--ink); stroke-width: 2.5; }
+.pt-mhead { fill: var(--ink); }
+.pt-mval { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pt-note { font-family: var(--body); font-size: 14px; font-weight: 600; fill: var(--muted); text-anchor: middle; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pt-badge rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.pt-badge text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.pt-badge.ok rect { stroke: var(--g1); fill: color-mix(in srgb, var(--g1) 14%, var(--surface)); }
+.pt-badge.ok text { fill: var(--g1); font-weight: 700; }
+.pt-badge.no rect { stroke: var(--cut); fill: color-mix(in srgb, var(--cut) 12%, var(--surface)); }
+.pt-badge.no text { fill: var(--cut); font-weight: 700; }
+.pt-marker .pt-badge rect { fill: var(--cut); stroke: var(--cut); }
+.pt-marker .pt-badge text { fill: #fff; font-weight: 700; }
+.pt-marker.ok .pt-badge rect { fill: var(--g1); stroke: var(--g1); }
+.pt-mpole { stroke: var(--cut); stroke-width: 2.5; }
+.pt-marker.ok .pt-mpole { stroke: var(--g1); }
+.pt-react { fill: none; stroke-width: 5; }
+.pt-react.ok { stroke: var(--g1); }
+.pt-react.bad { stroke: var(--cut); }
+.pt-modes .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+</style>
+</head>
+<body>
+<div id="lesson-root"></div>
+<audio id="lesson-audio" preload="metadata" src="lesson-en.m4a"></audio>
+<script src="../lesson-engine.js"></script>
+<script>
+LessonEngine.mount({"sb": {"scene": "pattern", "pageTitle": {"en": "Lab 03 · Part 5 · Your turn, and what comes next", "fr": "Lab 03 · Partie 5 · À vous, et la suite"}, "eyebrow": {"en": "learn_pattern_matching · Lab 03 · animated lesson", "fr": "learn_pattern_matching · Lab 03 · leçon animée"}, "title": {"en": "Your turn, and what comes next", "fr": "À vous, et la suite"}, "lede": {"en": "Part 5 of 5 (slides 24-29). Part 4 asked how many markers a limit of nine gives; this part answers it (three), then walks the browser lab and the Python track, recaps the rules, and closes with the handoff to Lab 04. Two mid-part Pause & Predict checkpoints, then the closing card that answers its own question.", "fr": "Partie 5 sur 5 (diapositives 24-29). La partie 4 demandait combien de marqueurs donne une limite de neuf ; cette partie y répond (trois), puis parcourt le lab du navigateur et le parcours Python, rappelle les règles et se termine par le relais vers le Lab 04. Deux points « Pause et devinez » en milieu de partie, puis la carte finale qui répond à sa propre question."}, "anchors": {"three": {"slide": 24, "en": "three#0", "fr": "trois#0"}, "gaps": {"slide": 24, "en": "gaps", "fr": "écarts"}, "s3End": {"slide": 24, "en": "break#0", "fr": "casse#0", "edge": "end"}, "lower": {"slide": 24, "en": "lower", "fr": "baissez"}, "strict24": {"slide": 24, "en": "strict", "fr": "stricte"}, "browser": {"slide": 25, "en": "browser", "fr": "navigateur"}, "pick": {"slide": 25, "en": "pick", "fr": "choisissez"}, "drag": {"slide": 26, "en": "drag", "fr": "glisser"}, "trace": {"slide": 26, "en": "trace", "fr": "trace"}, "python": {"slide": 27, "en": "python", "fr": "python"}, "should": {"slide": 27, "en": "should", "fr": "doit"}, "remember": {"slide": 28, "en": "remember", "fr": "retenez"}, "rememberEnd": {"slide": 28, "en": "remember", "fr": "retenez", "edge": "end"}, "neighbors": {"slide": 28, "en": "neighbors", "fr": "voisins"}, "measured": {"slide": 28, "en": "measured", "fr": "mesure"}, "appears": {"slide": 28, "en": "appears", "fr": "apparaît"}, "touching25": {"slide": 28, "en": "touching#1", "fr": "contact"}, "equality": {"slide": 28, "en": "equality", "fr": "égalité"}, "single": {"slide": 29, "en": "single", "fr": "seule#0"}}, "initial": {"camera": "chip", "focus": "M1", "markers": 0}, "timeline": [{"at": "@three+0.5", "hl": ["A", "B", "D"]}, {"at": "@s3End-0.2", "dim": 0.25}, {"at": "@lower", "dim": 1}, {"at": "@browser", "camera": "A,B", "gap": ["A", "B"], "hl": []}, {"at": "@drag", "gap": "none", "camera": "chip"}, {"at": "@python", "camera": "A,B", "markers": 1}, {"at": "@remember", "camera": "chip", "focus": "all"}, {"at": "@rememberEnd-0.2", "dim": 0.25}, {"at": "@neighbors", "dim": 1}, {"at": "slide:29", "dim": 0.25}], "widgets": {"counter": {"x": 3, "y": 78}}, "overlays": [{"from": "start", "to": "@s3End+0.4", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "**Three** markers at nine", "fr": "**Trois** marqueurs à neuf"}}, {"from": "@gaps", "to": "slide:25", "x": 62, "y": 4, "type": "tag", "text": {"en": "gaps: one, three, eight", "fr": "écarts : un, trois, huit"}}, {"from": "@s3End+0.5", "to": "@lower", "type": "question", "q": 0}, {"from": "@lower", "to": "slide:25", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "Limit one: **no pair** breaks", "fr": "Limite un : **aucune** paire ne casse"}}, {"from": "@strict24", "to": "slide:25", "x": 3, "y": 13, "type": "tag", "text": {"en": "the limit sets the strictness", "fr": "la limite fixe la rigueur"}}, {"from": "slide:25", "to": "slide:26", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "Your turn: the **browser lab**", "fr": "À vous : le **lab du navigateur**"}, "sub": {"en": "{pick two facing edges@pick}", "fr": "{choisissez deux bords face à face@pick}"}}, {"from": "slide:26", "to": "slide:27", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "The slider and the **table**", "fr": "Le curseur et la **table**"}}, {"from": "slide:26", "to": "slide:27", "x": 62, "y": 4, "type": "tags", "items": [{"text": {"en": "drag the limit", "fr": "faites glisser la limite"}, "at": "@drag"}, {"text": {"en": "every candidate pair", "fr": "chaque paire candidate"}, "at": "@trace"}]}, {"from": "slide:27", "to": "slide:28", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "Your turn: the **Python track**", "fr": "À vous : le parcours **Python**"}, "sub": {"en": "{one marker: A and B, gap one, limit two@should}", "fr": "{un marqueur : A et B, écart un, limite deux@should}"}}, {"from": "slide:28", "to": "slide:29", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "**Remember**", "fr": "**Retenez**"}}, {"from": "@rememberEnd+0.5", "to": "@neighbors", "type": "question", "q": 1}, {"from": "@neighbors", "to": "slide:29", "x": 62, "y": 4, "type": "vocab", "items": [{"k": {"en": "Neighbors", "fr": "Voisins"}, "text": {"en": "same layer, shared height", "fr": "même couche et hauteur"}, "at": "@neighbors"}, {"k": {"en": "Gap", "fr": "Écart"}, "text": {"en": "between facing edges", "fr": "entre bords face à face"}, "at": "@measured"}, {"k": {"en": "Marker", "fr": "Marqueur"}, "text": {"en": "only under the limit", "fr": "sous la limite"}, "at": "@appears"}]}, {"from": "@touching25", "to": "slide:29", "x": 3, "y": 13, "type": "vocab", "items": [{"k": {"en": "Touching", "fr": "Contact"}, "text": {"en": "gap zero violates", "fr": "écart zéro enfreint"}, "at": "@touching25"}, {"k": {"en": "Equality", "fr": "Égalité"}, "text": {"en": "passes", "fr": "passe"}, "at": "@equality"}]}, {"from": "slide:29", "to": "end", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "What comes **next**", "fr": "La **suite**"}, "sub": {"en": "{one shape can break a rule alone@single}", "fr": "{une forme seule peut enfreindre une règle@single}"}}, {"from": "slide:29:end+0.3", "to": "end", "type": "question"}], "questions": [{"at": "@s3End+0.5", "text": {"en": "The limit drops to **one**. How many pairs break now?", "fr": "La limite descend à **un**. Combien de paires cassent maintenant ?"}, "hint": {"en": "The gaps on M1 are one, three and eight. The comparison is strict.", "fr": "Les écarts de M1 sont un, trois et huit. La comparaison est stricte."}, "options": [{"label": {"en": "None: a gap of one equals the limit, and equality passes", "fr": "Aucune : un écart de un égale la limite, et l'égalité passe"}, "reply": {"en": "Right. One is not under one: no pair breaks.", "fr": "Exact. Un n'est pas sous un : aucune paire ne casse."}, "correct": true}, {"label": {"en": "One: the A and B pair", "fr": "Une : la paire A et B"}, "reply": {"en": "No. Their gap of one equals the limit, and equality passes.", "fr": "Non. Leur écart de un égale la limite, et l'égalité passe."}, "correct": false}, {"label": {"en": "All three", "fr": "Les trois"}, "reply": {"en": "No. Only a gap under one would break, and the smallest gap is one.", "fr": "Non. Seul un écart sous un casserait, et le plus petit écart est un."}, "correct": false}]}, {"at": "@rememberEnd+0.5", "text": {"en": "Which pair gets a marker on this chip?", "fr": "Quelle paire reçoit un marqueur sur cette puce ?"}, "hint": {"en": "Recall the gaps: one, three and eight against a limit of two.", "fr": "Rappelez les écarts : un, trois et huit face à une limite de deux."}, "options": [{"label": {"en": "A and B", "fr": "A et B"}, "reply": {"en": "Right. Gap one, under two.", "fr": "Exact. Écart un, sous deux."}, "correct": true, "reaction": {"anim": {"kind": "pop", "target": "marker:0"}}}, {"label": {"en": "B and D", "fr": "B et D"}, "reply": {"en": "No. Their gap is three, over two.", "fr": "Non. Leur écart est de trois, au-dessus de deux."}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "D"}}}, {"label": {"en": "A and V", "fr": "A et V"}, "reply": {"en": "No. Different layers never pair.", "fr": "Non. Des couches différentes ne font jamais paire."}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "V"}}}]}], "question": {"at": "slide:29:end+0.3", "text": {"en": "Space rules compare two shapes. But one shape can break a rule alone. **How thin is too thin?**", "fr": "Les règles d'espace comparent deux formes. Mais une forme peut enfreindre une règle à elle seule. **À partir de quand est-ce trop mince ?**"}, "hint": {"en": "Think about a single shape, not a pair.", "fr": "Pensez à une seule forme, pas à une paire."}, "options": [{"label": {"en": "When its smallest extent is too small", "fr": "Quand sa plus petite étendue est trop petite"}, "reply": {"en": "Yes. Lab 04 measures each region's smallest extent.", "fr": "Oui. Le Lab 04 mesure la plus petite étendue de chaque région."}, "correct": true}, {"label": {"en": "When two shapes sit too close", "fr": "Quand deux formes sont trop proches"}, "reply": {"en": "No. That is this lab's space rule, between two shapes. Lab 04 looks at one shape alone.", "fr": "Non. C'est la règle d'espace de ce lab, entre deux formes. Le Lab 04 regarde une forme seule."}, "correct": false}, {"label": {"en": "When a shape touches another", "fr": "Quand une forme en touche une autre"}, "reply": {"en": "No. Touching was a space trap here. Lab 04 measures a single shape.", "fr": "Non. Le contact était un piège d'espace ici. Le Lab 04 mesure une forme seule."}, "correct": false}]}, "chapters": [{"at": "start", "title": {"en": "The answer", "fr": "La réponse"}}, {"at": "slide:25", "title": {"en": "Browser lab", "fr": "Lab navigateur"}}, {"at": "slide:27", "title": {"en": "Python track", "fr": "Parcours Python"}}, {"at": "slide:28", "title": {"en": "Remember", "fr": "Retenez"}}], "claims": [{"space": ["A", "B"], "value": 1, "limit": 2}, {"space": ["B", "D"], "value": 3, "limit": 2}, {"space": ["A", "D"], "value": 8, "limit": 2}, {"markers": 1}], "pausing": {"between": 0.55, "scene": 0.9, "question": 1.3, "tail": 3.0}, "pauses": [{"after": "@gaps", "sec": 1.2}, {"after": "@s3End", "sec": 3.0}, {"after": "@lower", "sec": 1.2}, {"after": "@rememberEnd", "sec": 3.0}], "note": {"en": "Data: lessons/part-5/data/tiny-patterns.json, the Lab 03 checker's --json with rules scoped to min_space only (N+1 ban: no min_width/min_enclosure, no width key, no width claim; the engine derives the single space marker {A,B} value 1 limit 2 and its both-ways marker check passes). Claims: the three M1 gaps (A-B 1, B-D 3, A-D 8 vs limit 2) and 1 marker, all recomputed by the engine from the shapes. The hypothetical numbers said in the narration and on the cards (limit nine -> three markers, limit one -> no pair breaks, the touching example's gap zero) are not in this dataset; they are checked by tools/lab03-notes/stage3_facts.py, not by scene claims (LESSON_PLANS.md Wishes 1-2). Checkpoints: q0 at @s3End+0.5 (end of slide 24 sentence 3, inside a designed 3.0 s pause) asks the limit-one prediction BEFORE sentence 4 reveals 'no pair breaks at all'; q1 at @rememberEnd+0.5 (end of the one-word sentence 'Remember.', designed 3.0 s pause) is the plan's recap checkpoint, before the recap sentences 21-25; the closing card at slide:29:end+0.3 answers its own question (the Lab 04 handoff hook, no width numbers, no D thinness). The scene dims to 0.25 under every card. initial markers: 0 (deviation from the plan's 1, see README): the marker badge and counter re-show at @python, synced with 'exactly one marker comes back' (slide 27 sentence 15). Focus: M1 from the start (C and V dimmed, excluded from the checker's collision test) until @remember, then all for the recap and the handoff. q0 carries no reaction anim (the limit-one state is hypothetical, not in the dataset — same rule as Part 4's trap cards); q1 keeps the plan's reactions (pop marker:0, shake D, shake V).", "fr": "Données : lessons/part-5/data/tiny-patterns.json, le --json du vérificateur du Lab 03 avec rules limité à min_space (interdiction N+1 : pas de min_width/min_enclosure, aucune clé width, aucun claim de largeur ; le moteur dérive l'unique marqueur d'espace {A,B} valeur 1 limite 2 et sa vérification des marqueurs dans les deux sens passe). Claims : les trois écarts de M1 (A-B 1, B-D 3, A-D 8 face à limite 2) et 1 marqueur, tous recalculés par le moteur à partir des formes. Les nombres hypothétiques dits dans la narration et sur les cartes (limite neuf -> trois marqueurs, limite un -> aucune paire ne casse, l'écart zéro de l'exemple du contact) sont absents de ce jeu de données ; ils sont vérifiés par tools/lab03-notes/stage3_facts.py, pas par des claims de scène (LESSON_PLANS.md Wishes 1-2). Points de contrôle : q0 à @s3End+0.5 (fin de la phrase 3 de la diapositive 24, dans une pause conçue de 3,0 s) pose la prédiction limite-un AVANT que la phrase 4 ne révèle « aucune paire ne casse » ; q1 à @rememberEnd+0.5 (fin de la phrase d'un mot « Retenez. », pause conçue de 3,0 s) est le point de récapitulation du plan, avant les phrases de rappel 21-25 ; la carte finale à slide:29:end+0.3 répond à sa propre question (le relais vers le Lab 04, sans nombres de largeur, sans finesse de D). La scène descend à 0,25 sous chaque carte. initial markers : 0 (écart au plan qui disait 1, voir README) : le badge marqueur et le compteur réapparaissent à @python, synchronisés avec « exactement un marqueur revient » (phrase 15 de la diapositive 27). Focus : M1 dès le début (C et V assombris, exclus du test de collision du vérificateur) jusqu'à @remember, puis all pour le rappel et le relais. q0 ne porte aucune anim de réaction (l'état limite-un est hypothétique, absent du jeu de données — même règle que les cartes de pièges de la partie 4) ; q1 garde les réactions du plan (pop marker:0, shake D, shake V)."}, "pattern": {"chip": {"x0": 0, "y0": 0, "x1": 24, "y1": 16}, "layers": ["M1", "M2", "VIA"], "colors": {"M1": "#2a6f97", "M2": "#bc4749", "VIA": "#6a994e"}, "shapes": [{"id": "A", "layer": "M1", "x0": 2, "y0": 2, "x1": 10, "y1": 6}, {"id": "B", "layer": "M1", "x0": 11, "y0": 2, "x1": 15, "y1": 5}, {"id": "D", "layer": "M1", "x0": 18, "y0": 2, "x1": 19, "y1": 8}, {"id": "C", "layer": "M2", "x0": 4, "y0": 8, "x1": 14, "y1": 12}, {"id": "V", "layer": "VIA", "x0": 5, "y0": 3, "x1": 7, "y1": 5}], "rules": {"min_space": {"M1": 2, "M2": 2}}, "markers": [{"type": "space", "layer": "M1", "shapes": ["A", "B"], "value": 1, "limit": 2}], "measurements": [{"type": "space", "shapes": ["A", "B"], "value": 1, "limit": 2}, {"type": "space", "shapes": ["A", "D"], "value": 8, "limit": 2}, {"type": "space", "shapes": ["B", "D"], "value": 3, "limit": 2}]}}, "timing": {"lang": "en", "slides": [24, 29], "source": "edge-tts", "voice": "en-US-AndrewMultilingualNeural", "rate": "-4%", "words": "exact", "duration": 124.602, "sentences": [{"slide": 24, "text": "Three.", "start": 0.13, "end": 0.508, "pause_after": 0.55, "words": [{"w": "Three", "t": 0.13}]}, {"slide": 24, "text": "The gaps on M1 are one, three and eight.", "start": 2.526, "end": 5.482, "pause_after": 1.2, "words": [{"w": "The", "t": 2.526}, {"w": "gaps", "t": 2.591}, {"w": "on", "t": 2.891}, {"w": "M1", "t": 3.047}, {"w": "are", "t": 3.477}, {"w": "one", "t": 3.672}, {"w": "three", "t": 4.427}, {"w": "and", "t": 5.091}, {"w": "eight", "t": 5.195}]}, {"slide": 24, "text": "All three are under nine, so all three pairs break.", "start": 7.182, "end": 10.555, "pause_after": 3.0, "words": [{"w": "All", "t": 7.182}, {"w": "three", "t": 7.351}, {"w": "are", "t": 7.664}, {"w": "under", "t": 7.807}, {"w": "nine", "t": 7.937}, {"w": "so", "t": 8.706}, {"w": "all", "t": 9.148}, {"w": "three", "t": 9.396}, {"w": "pairs", "t": 9.786}, {"w": "break", "t": 10.138}]}, {"slide": 24, "text": "Lower the limit to one instead, and no pair breaks at all.", "start": 14.033, "end": 17.51, "pause_after": 1.2, "words": [{"w": "Lower", "t": 14.033}, {"w": "the", "t": 14.346}, {"w": "limit", "t": 14.437}, {"w": "to", "t": 14.788}, {"w": "one", "t": 14.906}, {"w": "instead", "t": 15.192}, {"w": "and", "t": 16.208}, {"w": "no", "t": 16.351}, {"w": "pair", "t": 16.559}, {"w": "breaks", "t": 16.846}, {"w": "at", "t": 17.145}, {"w": "all", "t": 17.236}]}, {"slide": 24, "text": "The limit decides how strict the check is.", "start": 19.193, "end": 21.81, "pause_after": 1.4500000000000002, "words": [{"w": "The", "t": 19.193}, {"w": "limit", "t": 19.271}, {"w": "decides", "t": 19.623}, {"w": "how", "t": 20.3}, {"w": "strict", "t": 20.521}, {"w": "the", "t": 20.964}, {"w": "check", "t": 21.029}, {"w": "is", "t": 21.394}]}, {"slide": 25, "text": "Your turn in the browser lab.", "start": 23.739, "end": 24.989, "pause_after": 0.55, "words": [{"w": "Your", "t": 23.739}, {"w": "turn", "t": 23.817}, {"w": "in", "t": 24.026}, {"w": "the", "t": 24.091}, {"w": "browser", "t": 24.169}, {"w": "lab", "t": 24.625}]}, {"slide": 25, "text": "Pick two facing edges and read the gap.", "start": 26.187, "end": 29.013, "pause_after": 0.55, "words": [{"w": "Pick", "t": 26.187}, {"w": "two", "t": 26.356}, {"w": "facing", "t": 26.734}, {"w": "edges", "t": 27.294}, {"w": "and", "t": 28.036}, {"w": "read", "t": 28.297}, {"w": "the", "t": 28.531}, {"w": "gap", "t": 28.609}]}, {"slide": 25, "text": "The verdict badge tells you pass or violation.", "start": 30.06, "end": 32.938, "pause_after": 0.55, "words": [{"w": "The", "t": 30.06}, {"w": "verdict", "t": 30.151}, {"w": "badge", "t": 30.49}, {"w": "tells", "t": 30.985}, {"w": "you", "t": 31.284}, {"w": "pass", "t": 31.401}, {"w": "or", "t": 32.117}, {"w": "violation", "t": 32.248}]}, {"slide": 25, "text": "The measurement appears as soon as the pair is complete.", "start": 34.007, "end": 37.171, "pause_after": 0.55, "words": [{"w": "The", "t": 34.007}, {"w": "measurement", "t": 34.072}, {"w": "appears", "t": 34.489}, {"w": "as", "t": 35.023}, {"w": "soon", "t": 35.205}, {"w": "as", "t": 35.609}, {"w": "the", "t": 35.726}, {"w": "pair", "t": 35.817}, {"w": "is", "t": 36.494}, {"w": "complete", "t": 36.624}]}, {"slide": 25, "text": "Try A and B first, then B and D.", "start": 38.216, "end": 41.393, "pause_after": 1.4500000000000002, "words": [{"w": "Try", "t": 38.216}, {"w": "A", "t": 38.607}, {"w": "and", "t": 38.932}, {"w": "B", "t": 39.089}, {"w": "first", "t": 39.258}, {"w": "then", "t": 40.195}, {"w": "B", "t": 40.404}, {"w": "and", "t": 40.859}, {"w": "D", "t": 40.977}]}, {"slide": 26, "text": "Drag the limit slider and watch the markers flip.", "start": 43.314, "end": 46.023, "pause_after": 0.55, "words": [{"w": "Drag", "t": 43.314}, {"w": "the", "t": 43.614}, {"w": "limit", "t": 43.692}, {"w": "slider", "t": 43.926}, {"w": "and", "t": 44.72}, {"w": "watch", "t": 44.838}, {"w": "the", "t": 45.124}, {"w": "markers", "t": 45.202}, {"w": "flip", "t": 45.632}]}, {"slide": 26, "text": "The trace table lists every candidate pair, one per row.", "start": 47.056, "end": 50.715, "pause_after": 0.55, "words": [{"w": "The", "t": 47.056}, {"w": "trace", "t": 47.108}, {"w": "table", "t": 47.447}, {"w": "lists", "t": 47.811}, {"w": "every", "t": 48.384}, {"w": "candidate", "t": 48.736}, {"w": "pair", "t": 49.244}, {"w": "one", "t": 49.947}, {"w": "per", "t": 50.181}, {"w": "row", "t": 50.389}]}, {"slide": 26, "text": "Each row shows the gap, the limit, and the verdict.", "start": 51.734, "end": 55.002, "pause_after": 1.4500000000000002, "words": [{"w": "Each", "t": 51.734}, {"w": "row", "t": 51.903}, {"w": "shows", "t": 52.216}, {"w": "the", "t": 52.711}, {"w": "gap", "t": 52.802}, {"w": "the", "t": 53.557}, {"w": "limit", "t": 53.687}, {"w": "and", "t": 54.377}, {"w": "the", "t": 54.416}, {"w": "verdict", "t": 54.482}]}, {"slide": 27, "text": "On the Python track, call the match space function on layer M1.", "start": 56.915, "end": 60.873, "pause_after": 0.55, "words": [{"w": "On", "t": 56.915}, {"w": "the", "t": 56.993}, {"w": "Python", "t": 57.071}, {"w": "track", "t": 57.553}, {"w": "call", "t": 58.295}, {"w": "the", "t": 58.439}, {"w": "match", "t": 58.53}, {"w": "space", "t": 58.829}, {"w": "function", "t": 59.155}, {"w": "on", "t": 59.819}, {"w": "layer", "t": 60.014}, {"w": "M1", "t": 60.418}]}, {"slide": 27, "text": "Check that exactly one marker comes back.", "start": 61.918, "end": 64.262, "pause_after": 0.55, "words": [{"w": "Check", "t": 61.918}, {"w": "that", "t": 62.1}, {"w": "exactly", "t": 62.205}, {"w": "one", "t": 62.804}, {"w": "marker", "t": 63.038}, {"w": "comes", "t": 63.52}, {"w": "back", "t": 63.793}]}, {"slide": 27, "text": "It should name A and B, with gap one and limit two.", "start": 65.276, "end": 68.935, "pause_after": 0.55, "words": [{"w": "It", "t": 65.276}, {"w": "should", "t": 65.328}, {"w": "name", "t": 65.498}, {"w": "A", "t": 65.901}, {"w": "and", "t": 66.149}, {"w": "B", "t": 66.292}, {"w": "with", "t": 67.138}, {"w": "gap", "t": 67.294}, {"w": "one", "t": 67.607}, {"w": "and", "t": 68.128}, {"w": "limit", "t": 68.297}, {"w": "two", "t": 68.531}]}, {"slide": 27, "text": "The checker recomputes every answer from the shapes.", "start": 69.978, "end": 72.934, "pause_after": 0.55, "words": [{"w": "The", "t": 69.978}, {"w": "checker", "t": 70.043}, {"w": "recomputes", "t": 70.434}, {"w": "every", "t": 71.423}, {"w": "answer", "t": 71.749}, {"w": "from", "t": 72.14}, {"w": "the", "t": 72.27}, {"w": "shapes", "t": 72.322}]}, {"slide": 27, "text": "The same rules apply in both tracks.", "start": 73.984, "end": 76.094, "pause_after": 0.55, "words": [{"w": "The", "t": 73.984}, {"w": "same", "t": 74.049}, {"w": "rules", "t": 74.362}, {"w": "apply", "t": 74.609}, {"w": "in", "t": 75.039}, {"w": "both", "t": 75.143}, {"w": "tracks", "t": 75.456}]}, {"slide": 27, "text": "Then try the touching example and expect a marker with gap zero.", "start": 77.126, "end": 80.824, "pause_after": 1.4500000000000002, "words": [{"w": "Then", "t": 77.126}, {"w": "try", "t": 77.387}, {"w": "the", "t": 77.647}, {"w": "touching", "t": 77.738}, {"w": "example", "t": 78.129}, {"w": "and", "t": 78.936}, {"w": "expect", "t": 79.001}, {"w": "a", "t": 79.418}, {"w": "marker", "t": 79.457}, {"w": "with", "t": 79.9}, {"w": "gap", "t": 80.017}, {"w": "zero", "t": 80.303}]}, {"slide": 28, "text": "Remember.", "start": 82.763, "end": 83.284, "pause_after": 3.0, "words": [{"w": "Remember", "t": 82.763}]}, {"slide": 28, "text": "Neighbors share a layer and a band of height.", "start": 87.635, "end": 89.927, "pause_after": 0.55, "words": [{"w": "Neighbors", "t": 87.635}, {"w": "share", "t": 87.987}, {"w": "a", "t": 88.234}, {"w": "layer", "t": 88.312}, {"w": "and", "t": 89.015}, {"w": "a", "t": 89.067}, {"w": "band", "t": 89.133}, {"w": "of", "t": 89.445}, {"w": "height", "t": 89.51}]}, {"slide": 28, "text": "Touching heights do not count.", "start": 90.958, "end": 92.456, "pause_after": 0.55, "words": [{"w": "Touching", "t": 90.958}, {"w": "heights", "t": 91.245}, {"w": "do", "t": 91.648}, {"w": "not", "t": 91.805}, {"w": "count", "t": 92.052}]}, {"slide": 28, "text": "The gap is measured between facing edges.", "start": 93.476, "end": 95.95, "pause_after": 0.55, "words": [{"w": "The", "t": 93.476}, {"w": "gap", "t": 93.554}, {"w": "is", "t": 93.958}, {"w": "measured", "t": 94.101}, {"w": "between", "t": 94.492}, {"w": "facing", "t": 94.895}, {"w": "edges", "t": 95.416}]}, {"slide": 28, "text": "A marker appears only when the gap is under the limit.", "start": 96.939, "end": 100.103, "pause_after": 0.55, "words": [{"w": "A", "t": 96.939}, {"w": "marker", "t": 96.991}, {"w": "appears", "t": 97.395}, {"w": "only", "t": 98.059}, {"w": "when", "t": 98.41}, {"w": "the", "t": 98.541}, {"w": "gap", "t": 98.619}, {"w": "is", "t": 99.296}, {"w": "under", "t": 99.452}, {"w": "the", "t": 99.621}, {"w": "limit", "t": 99.7}]}, {"slide": 28, "text": "Touching shapes break the rule, and equality passes.", "start": 101.128, "end": 104.904, "pause_after": 1.4500000000000002, "words": [{"w": "Touching", "t": 101.128}, {"w": "shapes", "t": 101.467}, {"w": "break", "t": 101.975}, {"w": "the", "t": 102.365}, {"w": "rule", "t": 102.469}, {"w": "and", "t": 103.459}, {"w": "equality", "t": 103.563}, {"w": "passes", "t": 104.175}]}, {"slide": 29, "text": "Space rules compare two shapes.", "start": 106.826, "end": 108.883, "pause_after": 0.55, "words": [{"w": "Space", "t": 106.826}, {"w": "rules", "t": 107.191}, {"w": "compare", "t": 107.477}, {"w": "two", "t": 108.024}, {"w": "shapes", "t": 108.258}]}, {"slide": 29, "text": "But a single shape can break a rule all by itself.", "start": 109.92, "end": 113.201, "pause_after": 0.55, "words": [{"w": "But", "t": 109.92}, {"w": "a", "t": 109.998}, {"w": "single", "t": 110.05}, {"w": "shape", "t": 110.376}, {"w": "can", "t": 110.858}, {"w": "break", "t": 111.014}, {"w": "a", "t": 111.313}, {"w": "rule", "t": 111.352}, {"w": "all", "t": 112.173}, {"w": "by", "t": 112.355}, {"w": "itself", "t": 112.55}]}, {"slide": 29, "text": "How thin is too thin?", "start": 114.238, "end": 115.514, "pause_after": 1.3, "words": [{"w": "How", "t": 114.238}, {"w": "thin", "t": 114.394}, {"w": "is", "t": 114.681}, {"w": "too", "t": 114.811}, {"w": "thin", "t": 115.085}]}, {"slide": 29, "text": "Lab 04 measures each region's smallest extent.", "start": 117.397, "end": 121.238, "pause_after": 3.0, "words": [{"w": "Lab", "t": 117.397}, {"w": "04", "t": 117.658}, {"w": "measures", "t": 118.361}, {"w": "each", "t": 119.09}, {"w": "region's", "t": 119.311}, {"w": "smallest", "t": 120.079}, {"w": "extent", "t": 120.704}]}]}, "lang": "en", "subs": {"fr": ["Trois.", "Les écarts de M1 sont un, trois et huit.", "Les trois sont sous neuf, donc les trois paires cassent.", "Baissez plutôt la limite à un, et aucune paire ne casse du tout.", "La limite décide à quel point la vérification est stricte.", "À vous dans le lab du navigateur.", "Choisissez deux bords face à face et lisez l'écart.", "Le badge de verdict vous dit conforme ou violation.", "La mesure apparaît dès que la paire est complète.", "Essayez A et B d'abord, puis B et D.", "Faites glisser le curseur de limite et regardez les marqueurs basculer.", "La table de trace liste chaque paire candidate, une par ligne.", "Chaque ligne montre l'écart, la limite et le verdict.", "Sur le parcours Python, appelez la fonction match space sur la couche M1.", "Vérifiez qu'exactement un marqueur revient.", "Il doit nommer A et B, avec un écart de un et une limite de deux.", "Le vérificateur recalcule chaque réponse à partir des formes.", "Les mêmes règles s'appliquent dans les deux parcours.", "Ensuite essayez l'exemple du contact et attendez un marqueur avec un écart zéro.", "Retenez.", "Les voisins partagent une couche et une bande de hauteur.", "Des hauteurs qui se touchent ne comptent pas.", "L'écart se mesure entre les bords face à face.", "Un marqueur n'apparaît que quand l'écart est sous la limite.", "Les formes en contact enfreignent la règle, et l'égalité passe.", "Les règles d'espace comparent deux formes.", "Mais une seule forme peut enfreindre une règle à elle seule.", "À partir de quand est-ce trop mince ?", "Le Lab 04 mesure la plus petite étendue de chaque région."], "zh": ["三个。", "M1 层上的间距是一、三和八。", "三个都小于九，所以三对都违反。", "把限制降到一，就没有一对违反了。", "限制决定检查有多严格。", "该你在浏览器实验里动手了。", "选两条相对的边，读出间距。", "判定徽章告诉你通过还是违反。", "一旦这一对选全，测量就出现。", "先试 A 和 B，再试 B 和 D。", "拖动限制滑块，看标记翻转。", "追踪表每行列出一对候选图形。", "每行显示间距、限制和判定。", "在 Python 路径上，对 M1 层调用匹配间距函数。", "检查是否恰好返回一个标记。", "它应该写明 A 和 B，间距一，限制二。", "检查程序会从形状重新计算每个答案。", "两条路径适用同样的规则。", "然后试试相接的例子，期望得到一个间距为零的标记。", "记住。", "邻居共有一层和一段高度。", "相接的高度不算数。", "间距量的是相对边之间。", "只有间距小于限制时才出现标记。", "相接的图形违反规则，而相等可以通过。", "间距规则比较两个图形。", "但单独一个图形也能自己违反规则。", "多薄才算太薄？", "实验 04 测量每个区域的最小跨度。"]}, "storageKey": "lab03-pattern-lesson-speed"});
+</script>
+</body>
+</html>

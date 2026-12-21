@@ -1,0 +1,120 @@
+{
+ "scene": "pattern",
+ "pageTitle": {
+  "en": "Lab 03 · Part 1 · How close is too close?",
+  "fr": "Lab 03 · Partie 1 · À quelle distance est-ce trop proche ?"
+ },
+ "eyebrow": {
+  "en": "learn_pattern_matching · Lab 03 · animated lesson",
+  "fr": "learn_pattern_matching · Lab 03 · leçon animée"
+ },
+ "title": {
+  "en": "How close is too close?",
+  "fr": "À quelle distance est-ce trop proche ?"
+ },
+ "lede": {
+  "en": "Part 1 of 5 (slides 1-5). Lab 02 gave you every edge of every shape; this part compares the facing edges of two shapes on the same layer and meets the min space rule. One mid-part Pause & Predict checkpoint, then the closing guess on the A-B gap (answered in Part 2).",
+  "fr": "Partie 1 sur 5 (diapositives 1-5). Le Lab 02 vous a donné chaque bord de chaque forme ; cette partie compare les bords face à face de deux formes d'une même couche et rencontre la règle min space. Un point « Pause et prédis » en milieu de partie, puis le devinement final sur l'écart A-B (répondu en partie 2)."
+ },
+ "anchors": {
+  "chip":    { "slide": 2, "en": "chip",    "fr": "puce" },
+  "five":    { "slide": 2, "en": "Five",    "fr": "Cinq" },
+  "min":     { "slide": 3, "en": "min",     "fr": "min" },
+  "twoM1":   { "slide": 3, "en": "two#0",   "fr": "deux#0" },
+  "twoM2":   { "slide": 3, "en": "two#1",   "fr": "deux#1" },
+  "look":    { "slide": 4, "en": "Look",    "fr": "Regardez" },
+  "sideEnd": { "slide": 4, "en": "side#1",  "fr": "côte#1", "edge": "end" },
+  "right":   { "slide": 4, "en": "right",   "fr": "droit" },
+  "gap":     { "slide": 4, "en": "gap",     "fr": "écart" },
+  "small":   { "slide": 5, "en": "small",   "fr": "petit" }
+ },
+ "initial": { "camera": "full", "focus": "all", "markers": 0 },
+ "timeline": [
+  { "at": "@chip",         "camera": "chip" },
+  { "at": "@min",          "focus": "M1" },
+  { "at": "@look",         "camera": "A,B", "hl": ["A", "B"] },
+  { "at": "@sideEnd-0.2",  "dim": 0.25 },
+  { "at": "@right",        "dim": 1, "edges": ["A:right", "B:left"] },
+  { "at": "@small-0.5",    "dim": 0.25 }
+ ],
+ "show": [
+  { "show": "highlight", "from": "@look", "to": "end", "ids": ["A", "B"] }
+ ],
+ "widgets": { "counter": { "x": 3, "y": 78 } },
+ "overlays": [
+  { "from": "start", "to": "slide:2", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "How close is **too close**?", "fr": "À quelle distance est-ce **trop proche** ?" } },
+  { "from": "slide:2", "to": "slide:3", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "The chip from **Lab 02**", "fr": "La puce du **Lab 02**" },
+   "sub": { "en": "{five rectangles, three layers@five}", "fr": "{cinq rectangles, trois couches@five}" } },
+  { "from": "@min", "to": "slide:4", "x": 3, "y": 4, "type": "term",
+   "text": { "en": "Min space", "fr": "Min space" },
+   "sub": { "en": "the minimum gap a layer allows", "fr": "l'écart minimum qu'une couche impose" } },
+  { "from": "@twoM1", "to": "slide:4", "x": 3, "y": 30, "type": "tags",
+   "items": [
+    { "text": { "en": "M1: two", "fr": "M1 : deux" }, "at": "@twoM1" },
+    { "text": { "en": "M2: two", "fr": "M2 : deux" }, "at": "@twoM2" }
+   ] },
+  { "from": "slide:4", "to": "slide:5", "x": 3, "y": 4, "type": "headline", "size": 3.6,
+   "text": { "en": "Facing **edges**", "fr": "Les bords **face à face**" },
+   "sub": { "en": "{the gap between them@gap}", "fr": "{l'écart entre eux@gap}" } },
+  { "from": "@sideEnd+0.5", "to": "@right", "type": "question", "q": 0 },
+  { "from": "@small", "to": "slide:5:end", "x": 0, "y": 30, "type": "bigq",
+   "text": { "en": "Small, but how small?", "fr": "Petit, mais à quel point ?" } },
+  { "from": "slide:5:end+0.3", "to": "end", "type": "question" }
+ ],
+ "questions": [
+  { "at": "@sideEnd+0.5",
+   "text": { "en": "Which edges face each other?", "fr": "Quels bords se font face ?" },
+   "hint": { "en": "A and B sit side by side on M1.", "fr": "A et B sont côte à côte sur M1." },
+   "options": [
+    { "label": { "en": "The right edge of A and the left edge of B", "fr": "Le bord droit de A et le bord gauche de B" },
+     "reply": { "en": "Right. The gap runs between them.", "fr": "Exact. L'écart court entre eux." },
+     "correct": true,
+     "reaction": { "anim": { "kind": "pulse", "target": "A" } } },
+    { "label": { "en": "The top edges", "fr": "Les bords du haut" },
+     "reply": { "en": "No. The gap is horizontal.", "fr": "Non. L'écart est horizontal." },
+     "correct": false,
+     "reaction": { "anim": { "kind": "shake", "target": "B" } } },
+    { "label": { "en": "The corners", "fr": "Les coins" },
+     "reply": { "en": "No. Not the corners: the facing vertical edges.", "fr": "Non. Pas les coins : les bords verticaux face à face." },
+     "correct": false,
+     "reaction": { "anim": { "kind": "shake", "target": "A" } } }
+   ] }
+ ],
+ "question": {
+  "at": "slide:5:end+0.3",
+  "text": { "en": "Is the gap between A and B **smaller than two**, or larger?", "fr": "L'écart entre A et B est-il **plus petit que deux**, ou plus grand ?" },
+  "hint": { "en": "A ends at ten. B starts at eleven.", "fr": "A finit à dix. B commence à onze." },
+  "options": [
+   { "label": { "en": "Smaller", "fr": "Plus petit" },
+    "reply": { "en": "Right. The gap is one. Part 2 measures it.", "fr": "Exact. L'écart est de un. La partie 2 le mesure." },
+    "correct": true,
+    "reaction": { "anim": { "kind": "pulse", "target": "B" } } },
+   { "label": { "en": "Larger", "fr": "Plus grand" },
+    "reply": { "en": "No. Part 2 measures it: the gap is one.", "fr": "Non. La partie 2 le mesure : l'écart est de un." },
+    "correct": false,
+    "reaction": { "anim": { "kind": "shake", "target": "A" } } },
+   { "label": { "en": "Exactly two", "fr": "Exactement deux" },
+    "reply": { "en": "No. It is one, under two. Part 2 shows the measurement.", "fr": "Non. Il est de un, sous deux. La partie 2 montre la mesure." },
+    "correct": false,
+    "reaction": { "anim": { "kind": "shake", "target": "B" } } }
+  ]
+ },
+ "chapters": [
+  { "at": "start",   "title": { "en": "How close?", "fr": "Trop proche ?" } },
+  { "at": "slide:3", "title": { "en": "The rule", "fr": "La règle" } },
+  { "at": "slide:4", "title": { "en": "Facing edges", "fr": "Les bords face à face" } }
+ ],
+ "claims": [
+  { "space": ["A", "B"], "value": 1, "limit": 2 }
+ ],
+ "pausing": { "between": 0.55, "scene": 0.9, "question": 1.3, "tail": 3.0 },
+ "pauses": [
+  { "after": "@sideEnd", "sec": 3.0 }
+ ],
+ "note": {
+  "en": "Data: lessons/part-1/data/tiny-patterns.json, the Lab 03 checker's --json with rules scoped to min_space only (N+1 ban: no min_width/min_enclosure, so the engine derives no Lab 04 width marker and no width key is used). The single claim (A-B gap 1 < limit 2) is recomputed by the engine from the shapes. Mid-part checkpoint sits after slide 4 sentence 2 ('They sit side by side.'), BEFORE sentence 3 names the facing edges (pre-reveal rule); a designed 3 s pause carries it.",
+  "fr": "Données : lessons/part-1/data/tiny-patterns.json, le --json du vérificateur du Lab 03 avec rules limité à min_space (interdiction N+1 : pas de min_width/min_enclosure, donc le moteur ne dérive aucun marqueur de largeur du Lab 04 et aucune clé width n'est utilisée). L'unique claim (écart A-B 1 < limite 2) est recalculé par le moteur à partir des formes. Le point de mi-parcours se situe après la phrase 2 de la diapositive 4 (« Elles sont côte à côte »), AVANT que la phrase 3 ne nomme les bords face à face (règle pré-révélation) ; une pause conçue de 3 s le porte."
+ }
+}

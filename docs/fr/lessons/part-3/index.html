@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab 03 · Partie 3 · Le verdict et le marqueur</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* v5.3: follow the site-wide light/dark theme (localStorage "site-theme", written by the page that frames this
+   lesson). Same-origin pages hear the "storage" event, so a toggle on the site flips this page live too. */
+try { var __t = localStorage.getItem("site-theme"); if (__t === "dark" || __t === "light") document.documentElement.dataset.theme = __t; } catch (e) {}
+window.addEventListener("storage", function (e) { if (e.key === "site-theme") document.documentElement.dataset.theme = (e.newValue === "dark" || e.newValue === "light") ? e.newValue : ""; });
+</script>
+<style>@font-face{font-family:'Fraunces';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/fraunces-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Source Sans 3';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Source Sans 3';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Source Sans 3';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format('woff2')}</style>
+<meta name="lesson:title" content="Le verdict et le marqueur">
+<meta name="lesson:duration" content="123.5">
+<meta name="lesson:engine" content="5.9">
+<style>
+/* lesson.css — styles for the animated lesson player (lesson-engine.js).
+   Layout: one reading column. A 16:9 stage carries the lesson; captions and transport sit under it,
+   then chapters and the "your turn" bench. Group colours follow the course labs: the group holding
+   the first node name is blue, the next green, then amber and rose; cut edges are red. */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #17201c;
+  --muted: #56625c;
+  --line: #d6ddd8;
+  --stage: #fbfcfa;
+  --edge: #7a8780;
+  --g0: #1d4ed8;
+  --g1: #0f6b5c;
+  --g2: #b45309;
+  --g3: #9f1239;
+  --cut: #dc2626;
+  --heavy: #b45309;
+  --copper: #a8662a;
+  --unplaced: #94a3b8;
+  --tint0: rgba(29, 78, 216, 0.07);
+  --tint1: rgba(15, 107, 92, 0.08);
+  --said: #17201c;
+  --unsaid: #9aa49f;
+  --mark: #fde68a;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+    --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+    --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+    --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+    --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+  --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+  --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+  --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+  --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }   /* v5.4: the canvas itself follows the theme — an embedded page never falls back to the default white in dark mode */
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px; margin: 0;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 22px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.lede a, .note a { color: inherit; }
+
+/* ---------- player ---------- */
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--stage); container-type: inline-size; overflow: hidden; }
+.stage svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.ov { position: absolute; opacity: 0; will-change: opacity, transform; }
+.ov [data-a] { display: inline-block; opacity: 0; }
+
+.hl { font-family: var(--display); font-weight: 700; font-size: 4.3cqw; line-height: 1.08; letter-spacing: -0.01em; max-width: 60cqw; }
+.hl b, .tag b, .sub b, .qcard b { color: var(--g0); font-weight: 700; }
+.red { color: var(--cut); }
+.sub { font-family: var(--body); font-size: 2.1cqw; color: var(--muted); font-weight: 600; margin-top: .6cqw; }
+.term { display: grid; gap: .4cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; box-shadow: 0 .6cqw 2cqw rgba(0,0,0,.06); }
+.term .t { font-family: var(--display); font-size: 3.4cqw; font-weight: 700; }
+.term .d { font-size: 1.9cqw; color: var(--muted); }
+.chip { display: inline-block; font-family: var(--mono); font-size: 2.2cqw; font-weight: 500; padding: .5cqw 1.3cqw; border-radius: 99px; border: 2px solid var(--ink); background: var(--surface); }
+.tag { font-family: var(--body); font-weight: 700; font-size: 2.2cqw; background: var(--surface); border: 1px solid var(--line); border-radius: .9cqw; padding: .6cqw 1.2cqw; }
+.tags { display: grid; gap: 1cqw; justify-items: start; }
+.tag .n, .num { font-family: var(--mono); color: var(--heavy); }
+.label { font-family: var(--display); font-weight: 700; font-size: 2.8cqw; }
+.label.c0 { color: var(--g0); } .label.c1 { color: var(--g1); } .label.c2 { color: var(--g2); } .label.c3 { color: var(--g3); }
+.vocab { display: grid; gap: .8cqw; font-size: 2cqw; }
+.vocab div { background: var(--surface); border: 1px solid var(--line); border-radius: .8cqw; padding: .5cqw 1.1cqw; }
+.vocab b { font-family: var(--display); font-size: 2.3cqw; margin-right: .6cqw; }
+.eq { font-family: var(--mono); font-size: 3.4cqw; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 1cqw; padding: 1cqw 1.6cqw; white-space: nowrap; }
+.eq .red { font-weight: 700; }
+.stamp { font-family: var(--display); font-weight: 700; font-size: 6cqw; color: var(--cut); border: .45cqw solid var(--cut); border-radius: 1cqw; padding: .2cqw 1.6cqw; rotate: -9deg; letter-spacing: .06em; text-transform: uppercase; background: color-mix(in srgb, var(--stage) 80%, transparent); }
+.bigq { width: 100cqw; }
+.bigq .q { font-family: var(--display); font-size: 16cqw; font-weight: 700; line-height: 1; color: var(--muted); text-align: center; }
+.bigq .hl { max-width: none; text-align: center; font-size: 3.6cqw; }
+.cmp { display: grid; gap: 1cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.4cqw; padding: 2cqw 2.4cqw; width: 62cqw; box-shadow: 0 .8cqw 3cqw rgba(0,0,0,.08); }
+.cmp .row { display: grid; grid-template-columns: 1.4fr .7fr 1.3fr; align-items: baseline; gap: 1.4cqw; font-size: 2.3cqw; }
+.cmp .row .k { font-family: var(--mono); font-size: 3cqw; font-weight: 500; }
+.cmp .bad .k { color: var(--cut); }
+.cmp .good .k { color: var(--g1); }
+/* v5.4 UX: the "Pause & Guess" card is centered in the stage by its overlay — .ov-question spans the whole stage
+   with 12px padding and flex-centers the card, so the storyboard's x/y can no longer push it off the frame. */
+.ov-question { inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+/* while the auto-pause pins the card, ONLY the asked card (.live, set by the engine) paints above the other
+   checkpoint cards and catches the pointer (scroll a too-tall card, select text); every other card stays
+   click-through, exactly as before — before v5.5 the rule matched every .qcard, so the invisible (opacity-0)
+   later-DOM cards stacked on top of the pinned one and ate its clicks */
+.stage.asking .ov-question.live { z-index: 6; }
+.stage.asking .ov-question.live .qcard { pointer-events: auto; }
+/* v5.4 UX: the card can never be taller than the stage minus the overlay's 24px padding — it scrolls internally
+   (overflow-y) instead of clipping off the bottom edge; vertical spacing tightened a touch for 3-option cards */
+.qcard { background: var(--surface); border: 2px solid var(--ink); border-radius: 1.4cqw; padding: 1.3cqw 2cqw; width: 44cqw; display: grid; gap: .5cqw; max-height: calc(100% - 24px); overflow-y: auto; }
+.qcard .e { font-family: var(--mono); font-size: 1.7cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--heavy); }
+.qcard .q { font-family: var(--display); font-size: 3.1cqw; font-weight: 700; line-height: 1.12; }
+.qcard .h { font-size: 1.8cqw; color: var(--muted); }
+.qbtns { display: none; gap: .8cqw; flex-wrap: wrap; }
+.stage.asking .ov-question.live .qbtns { display: flex; }
+.qbtns .btn { font-size: 1.8cqw; padding: .55cqw 1.2cqw; }
+.qans { color: var(--ink); font-size: 1.9cqw; }
+.qans:empty { display: none; }
+/* v5.4: after an answer the options fold away and Continue ▶ stands out — playback auto-resumes in 2.5 s */
+.qcard.answered .qbtns { display: none; }
+/* v5.4 UX: option buttons render in uniform neutral text before the guess — even if a storyboard label still
+   carried markup, nothing inside a .qbtns button may take the accent colour (the engine also escapes labels) */
+.qcard .qbtns .btn :is(b, strong, .red, .num) { color: inherit; font-weight: inherit; }
+.qrow { display: flex; gap: .9cqw; justify-content: flex-end; }
+.qcard.answered .qrow .qcont { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* v5.4 UX: crisp hover/focus on the checkpoint option & action buttons (Skip/Continue too, and the bench copy):
+   an ~11% accent-tinted background + accent border + 1px lift, 120ms — the vars swap, so both themes get it */
+.qbtns .btn, .qrow .btn, .bench-opts .btn { transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease; }
+.qbtns .btn:hover, .qbtns .btn:focus-visible,
+.qrow .btn:hover, .qrow .btn:focus-visible,
+.bench-opts .btn:hover, .bench-opts .btn:focus-visible {
+  background: color-mix(in srgb, var(--g0) 11%, var(--surface));
+  border-color: var(--g0); color: var(--ink); cursor: pointer; transform: translateY(-1px);
+}
+/* v5.5 UX: correct/wrong styling appears only AFTER a click (the picked option, plus the right one when the
+   pick is wrong) — before that all options are neutral; the tinted background makes the highlight unmistakable
+   and these rules sit after the hover rules, so they win the equal-specificity tie */
+.qbtns .btn.good { border-color: var(--g1); color: var(--g1); background: color-mix(in srgb, var(--g1) 14%, var(--surface)); }
+.qbtns .btn.bad { border-color: var(--cut); color: var(--cut); background: color-mix(in srgb, var(--cut) 12%, var(--surface)); }
+.thumbs { display: flex; gap: 2cqw; }
+.thumb { background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1cqw; display: grid; gap: .4cqw; justify-items: center; width: 22cqw; position: relative; }
+.thumb svg { width: 100%; height: auto; display: block; }
+.thumb .c { font-family: var(--mono); font-size: 1.75cqw; font-weight: 500; white-space: nowrap; }
+.thumb.best { border: 2px solid var(--g1); }
+.thumb .ok { position: absolute; top: -1.6cqw; right: -1.2cqw; background: var(--g1); color: #fff; font-weight: 700; font-size: 1.7cqw; border-radius: 99px; padding: .3cqw 1cqw; }
+
+.counter { display: grid; justify-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: .9cqw 1.6cqw; min-width: 15cqw; }
+.counter .l, .balance .l { font-family: var(--mono); font-size: 1.6cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.counter .v { font-family: var(--mono); font-size: 6.2cqw; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter.bad .v { color: var(--cut); }
+.counter.good .v { color: var(--g1); }
+.balance { display: grid; gap: .8cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.2cqw 1.6cqw; width: 19cqw; }
+.bars { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.6cqw; height: 15cqw; align-items: end; }
+.bar { background: var(--g0); border-radius: .5cqw .5cqw 0 0; height: 0; display: flex; justify-content: center; align-items: flex-start; color: #fff; font-family: var(--mono); font-size: 2cqw; padding-top: .3cqw; }
+.bar.c1 { background: var(--g1); } .bar.c2 { background: var(--g2); } .bar.c3 { background: var(--g3); }
+.cap { position: absolute; left: -.6cqw; right: -.6cqw; height: 0; border-top: .3cqw dashed var(--cut); opacity: 0; }
+.cap span { position: absolute; right: 0; top: -2.6cqw; font-family: var(--mono); font-size: 1.5cqw; color: var(--cut); }
+.verdict { font-weight: 700; font-size: 1.9cqw; min-height: 1.2em; }
+.verdict.no { color: var(--cut); }
+.verdict.yes { color: var(--g1); }
+.banner { position: absolute; left: 2cqw; top: 2cqw; display: none; gap: 1cqw; align-items: center; pointer-events: auto; font-size: 1.9cqw; }
+.stage.free .banner { display: flex; }
+.banner b { font-family: var(--display); font-size: 2.6cqw; }
+
+/* svg pieces */
+.node rect { transition: fill .45s, stroke .45s; }
+.g0 rect { fill: var(--g0); stroke: var(--g0); }
+.g1 rect { fill: var(--g1); stroke: var(--g1); }
+.g2 rect { fill: var(--g2); stroke: var(--g2); }
+.g3 rect { fill: var(--g3); stroke: var(--g3); }
+.nu rect { fill: var(--unplaced); stroke: var(--unplaced); }
+.ncell rect { fill: var(--surface); stroke: var(--copper); stroke-width: 3; }
+.node text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; }
+.ncell text { fill: var(--ink); }
+.node { cursor: pointer; }
+.node:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.main { stroke: var(--edge); stroke-linecap: round; transition: stroke .35s; }
+.wire { stroke: var(--copper); stroke-width: 2.2; stroke-linecap: round; }
+.edge.cut .main { stroke: var(--cut); stroke-dasharray: 10 7; }
+.edge.heavy .main { stroke: var(--heavy); }
+.edge.pulse .main { animation: lesson-pulse 1s ease-in-out 2; }
+@keyframes lesson-pulse { 50% { stroke-width: 12; } }
+.wl rect { fill: var(--stage); stroke: var(--line); transition: fill .3s, stroke .3s; }
+.wl text { fill: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.edge.cut .wl rect { stroke: var(--cut); }
+.edge.flash .wl rect { fill: var(--mark); stroke: var(--heavy); }
+.chipbody { fill: none; stroke: var(--copper); stroke-width: 3; }
+.pin { fill: var(--copper); }
+.divider { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 8; }
+.tint0 { fill: var(--tint0); }
+.tint1 { fill: var(--tint1); }
+
+/* captions */
+.captions { padding: 14px 18px; border-top: 1px solid var(--line); min-height: 3.6em; font-size: 19px; line-height: 1.45; }
+.captions span { color: var(--unsaid); transition: color .15s; }
+.captions span.said { color: var(--said); }
+.player.nocc .captions { display: none; }
+
+/* transport */
+.transport { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 14px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid var(--line); }
+.play { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+.scrub { display: grid; gap: 4px; min-width: 0; }
+.scrub input { width: 100%; accent-color: var(--g0); }
+.time { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button, .tbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tbtn { border: 1px solid var(--line); border-radius: 8px; }
+.tbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+/* v5.6: questions toggle + volume cluster */
+.qbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+.volbox { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; background: var(--surface); }
+.volbox .vbtn { border: 0; background: none; cursor: pointer; font-size: 14px; padding: 4px 2px; line-height: 1; }
+.volbox .vol { width: 90px; accent-color: var(--g0); }
+.volval { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--g0); outline-offset: 2px; }
+/* v5.8 (2026-12-15), mobile-responsive player (tested at 375–390 px width, 390x844 portrait):
+   the control bar reflows into a clean 2-row layout — the seek/scrub bar spans the FULL width on
+   top (with a 24px thumb so it is grabbable), the play button + grouped option controls sit below
+   with >= 40px tap targets; the volume cluster compacts (64px slider) and wraps cleanly — the
+   mute button and the GainNode boost chain are untouched. */
+@media (max-width: 640px) {
+  body { padding-block: 14px 32px; }
+  .wrap { gap: 14px; }
+  .transport { grid-template-columns: auto 1fr; grid-template-areas: "scrub scrub" "play opts"; row-gap: 10px; padding: 10px 12px 12px; }
+  .transport .play { grid-area: play; width: 44px; height: 44px; }
+  .scrub { grid-area: scrub; }
+  /* larger, easier-to-grab scrub thumb on touch screens */
+  .scrub input { -webkit-appearance: none; appearance: none; height: 30px; background: transparent; cursor: pointer; }
+  .scrub input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--line); }
+  .scrub input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: var(--g0); border: 2px solid var(--surface); }
+  .scrub input::-moz-range-track { height: 8px; border-radius: 4px; background: var(--line); }
+  .scrub input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--g0); border: 2px solid var(--surface); }
+  .opts { grid-area: opts; justify-content: flex-start; gap: 8px; }
+  .opts .seg button, .opts .tbtn, .opts .sbtn, .volbox .vbtn, .subsel select { min-width: 40px; min-height: 40px; padding: 8px 12px; font-size: 14px; }
+  .subsel { font-size: 14px; }
+  /* compact volume cluster: mute + a 64px slider + value wrap cleanly instead of overflowing;
+     the slider still drives the same log curve / GainNode boost (engine untouched) */
+  .volbox { padding: 2px 6px; }
+  .volbox .vol { width: 64px; height: 30px; }
+  .captions { font-size: 16px; padding: 10px 12px; min-height: 3.2em; }
+  /* v5.8: Pause & Predict card on a phone — near full stage width, full-width tappable option
+     buttons (>= 44px tall), readable cqw-scaled text, and an internal scroll fallback so a tall
+     card never clips off the stage (the overlay keeps 8px padding, the card caps at 100% - 16px) */
+  .ov-question { padding: 8px; }
+  .qcard { width: 94cqw; max-height: calc(100% - 16px); padding: 3cqw 4cqw; gap: 1.6cqw; border-radius: 4cqw; }
+  .qcard .e { font-size: 3cqw; }
+  .qcard .q { font-size: 5.4cqw; }
+  .qcard .h, .qcard .qans { font-size: 3.6cqw; }
+  .qbtns { flex-direction: column; gap: 1.6cqw; }
+  .qbtns .btn { width: 100%; min-height: 44px; font-size: 4.2cqw; padding: 2cqw 3cqw; border-radius: 3cqw; }
+  .qrow { gap: 2cqw; }
+  .qrow .btn { flex: 1; min-height: 44px; font-size: 4.2cqw; padding: 2cqw 3cqw; border-radius: 3cqw; }
+}
+
+/* chapters + bench */
+.chapters { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chapters button { width: 100%; display: grid; grid-template-columns: 4.5em 1fr; gap: 10px; text-align: left; background: none; border: 0; border-left: 3px solid var(--line); padding: 6px 12px; font: inherit; color: var(--muted); cursor: pointer; }
+.chapters button .ts { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.chapters button[aria-current="true"] { border-left-color: var(--g0); color: var(--ink); font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: start; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+h2 { font-family: var(--display); font-size: 24px; margin: 0 0 8px; }
+.bench { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.bench.pulse { animation: lesson-benchin 1.2s ease 2; }
+@keyframes lesson-benchin { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--g0) 35%, transparent); } }
+.bench p { margin: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: 600 15px var(--body); padding: 8px 14px; border-radius: 9px; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.seedbox { width: 5.5em; font: 500 15px var(--mono); padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.feedback { border-left: 3px solid var(--g1); padding: 4px 0 4px 12px; }
+.feedback:empty { display: none; }
+.readout { font-family: var(--mono); font-size: 14.5px; background: var(--bg); border-radius: 8px; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+.note { font-size: 14px; color: var(--muted); max-width: 70ch; }
+.ok { color: var(--g1); font-weight: 700; } .no { color: var(--cut); font-weight: 700; }
+.norec .node rect, .norec .main, .norec .wl rect { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .node rect, .main, .wl rect, .captions span { transition: none !important; }
+  .edge.pulse .main, .bench.pulse { animation: none; }
+}
+
+/* ---------- floorplan scene (B*-tree + floor of blocks) ----------
+   Block colours come from the lab (one fixed colour per block id, the course's paper palette) and are set inline.
+   Tree links: left child = solid ("next door"), right child = dashed ("upstairs"). The skyline is amber. */
+:root { --sky: #d97706; --waste: rgba(220, 38, 38, 0.10); --over: rgba(220, 38, 38, 0.13); --gridline: #e3e8e4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; } }
+:root[data-theme="dark"] { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; }
+.fp-gridlines line { stroke: var(--gridline); stroke-width: 1; }
+.fp-outline { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 9 6; opacity: .55; }
+.fp-outline-lab { font-family: var(--mono); font-size: 14px; fill: var(--muted); text-anchor: end; }
+.fp-floorline { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.fp-axis text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-axis .fp-axis-y { text-anchor: end; }
+.fp-overzone { fill: url(#fp-over); stroke: none; transition: opacity .3s; }
+.fp-over-line { stroke: var(--cut); stroke-width: 2.4; opacity: .55; }
+.fp-hatch-bg { fill: var(--waste); }
+.fp-hatch-line { stroke: var(--cut); stroke-width: 2; opacity: .35; }
+.fp-waste { fill: url(#fp-hatch); }
+.fpb rect { stroke-width: 2; fill-opacity: .92; }
+.fpb .fp-bid { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpb .fp-dim { fill: #fff; font-family: var(--mono); font-size: 12.5px; text-anchor: middle; dominant-baseline: central; opacity: .9; pointer-events: none; }
+.fpb.out rect { stroke: var(--cut); stroke-width: 4; stroke-dasharray: 7 4; }
+.fpb.hl rect, .fpn.hl circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-sky { fill: none; stroke: var(--sky); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.fp-bbox { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; }
+.fp-bboxlab rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.fp-bboxlab text { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.fp-coords circle { fill: var(--ink); }
+.fp-coords text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.fp-edge { stroke: var(--edge); stroke-width: 3; stroke-linecap: round; }
+.fp-edge.right { stroke-dasharray: 8 6; }
+.fpn circle { stroke-width: 3; }
+.fpn .fp-ring { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.fpn.hl .fp-ring { opacity: 1; }
+.fpn text { font-family: var(--body); font-weight: 700; font-size: 20px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpk { cursor: pointer; }
+.fpk:focus-visible { outline: none; }
+.fpk:focus-visible rect, .fpk:focus-visible circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-badges circle { fill: var(--ink); }
+.fp-badges text { fill: var(--bg); font-family: var(--mono); font-size: 12.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.fp-link rect { fill: var(--surface); stroke: var(--line); }
+.fp-link text { font-family: var(--body); font-size: 13px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-legal { font-family: var(--body); font-weight: 700; font-size: 1.9cqw; background: var(--surface); border: 2px solid var(--line); border-radius: .9cqw; padding: .4cqw 1.1cqw; white-space: nowrap; }
+.fp-legal.yes { color: var(--g1); border-color: var(--g1); }
+.fp-legal.no { color: var(--cut); border-color: var(--cut); }
+.fp-counter { min-width: 17cqw; }
+.fp-thumb svg { max-height: 16cqw; }
+.fp-ops .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.norec .fp-overzone { transition: none !important; }
+
+/* ---------- placement scene (v5) ---------- */
+.pl-chip { fill: var(--tint0); stroke: none; }
+.pl-gridlines line { stroke: var(--line); stroke-width: 1; opacity: .55; }
+/* v5.1 heat grid: the GCell lattice and one tile per GCell, painted from the deposit replay */
+.pl-glines line { stroke: var(--heavy); stroke-width: 1.4; stroke-dasharray: 6 4; opacity: .6; }
+.pl-tile { stroke: none; }
+.pl-tilering { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.pl-tilering.hl { opacity: 1; }
+.pl-wall { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; opacity: .5; transition: stroke .15s, opacity .15s; }
+.pl-wall.hit { stroke: var(--cut); opacity: 1; }
+.pl-axis text { font-family: var(--mono); font-size: 12px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.pl-axis .pl-axis-y { text-anchor: end; }
+.pl-net rect { fill: var(--edge); fill-opacity: .05; stroke: var(--edge); stroke-width: 1.6; }
+.pl-net line { stroke: var(--copper); stroke-width: 2.4; stroke-linecap: round; opacity: .8; }
+.pl-net text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-net.hot rect { stroke: var(--heavy); stroke-width: 2.6; fill: var(--heavy); fill-opacity: .08; }
+.pl-trial { fill: none; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 6 5; }
+.plk { cursor: grab; outline: none; touch-action: none; }
+.plk rect { stroke: var(--surface); stroke-width: 1.5; }
+.plk text, .pl-ghost text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 16px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.plk .pl-ring { fill: none; stroke: var(--ink); stroke-width: 2.5; opacity: 0; }
+.plk.hl .pl-ring, .plk:focus-visible .pl-ring { opacity: 1; }
+.plk.pad rect:not(.pl-ring) { stroke: var(--ink); stroke-width: 2.5; }
+.pl-ghost rect { fill: var(--heavy); fill-opacity: .35; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-ghost.bad rect { fill: var(--cut); stroke: var(--cut); }
+.pl-ghost text { fill: var(--ink); }
+.pl-bestpos rect { fill: none; stroke-width: 2.2; stroke-dasharray: 4 4; }
+.pl-thermo .tube { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.pl-thermo text { font-family: var(--mono); font-size: 13px; fill: var(--muted); text-anchor: middle; }
+.pl-thermo text.v { font-size: 14px; font-weight: 500; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card text { font-family: var(--body); font-size: 18px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card .delta { font-family: var(--mono); font-size: 21px; font-weight: 500; }
+.pl-card .delta.worse, .pl-card .verdict.no { fill: var(--cut); }
+.pl-card .delta.better, .pl-card .verdict.yes { fill: var(--g1); }
+.pl-card .delta.free, .pl-card .verdict.free { fill: var(--muted); }
+.pl-card .verdict { font-weight: 700; font-size: 22px; text-anchor: end; }
+.pl-dice .track { fill: var(--line); fill-opacity: .55; stroke: var(--edge); stroke-width: 1.2; }
+.pl-dice .pfill { fill: var(--g1); opacity: .75; }
+.pl-dice .pfill.sure { opacity: .3; }
+.pl-dice text { font-family: var(--body); font-size: 15.5px; fill: var(--muted); }
+.pl-dice text.u { font-family: var(--mono); font-size: 13.5px; text-anchor: middle; fill: var(--ink); }
+.pl-dice .marker line { stroke: var(--ink); stroke-width: 2.5; }
+.pl-dice .marker circle { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.pl-dice .marker.yes circle { fill: var(--g1); } .pl-dice .marker.no circle { fill: var(--cut); }
+.pl-tally text { font-family: var(--body); font-size: 17px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; white-space: pre; }
+.pl-tally text.kinds { font-size: 15px; font-weight: 400; fill: var(--muted); }
+.pl-chart .axis, .pl-spread .axis { stroke: var(--edge); stroke-width: 1.5; }
+.pl-chart .cur { fill: none; stroke: var(--g0); stroke-width: 2.4; stroke-linejoin: round; }
+.pl-chart .best { fill: none; stroke: var(--g1); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-chart .dot { fill: var(--g0); stroke: var(--surface); stroke-width: 2; }
+.pl-chart .startline { stroke: var(--edge); stroke-width: 1; stroke-dasharray: 3 5; }
+.pl-chart text, .pl-spread text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); }
+.pl-chart .tick { text-anchor: end; dominant-baseline: central; }
+.pl-chart .tick.x, .pl-spread .tick.x { text-anchor: start; dominant-baseline: auto; }
+.pl-chart .tick.x.end { text-anchor: end; } .pl-spread .tick.x.mid { text-anchor: middle; }
+.pl-chart .lab.start { text-anchor: end; }
+.pl-chart .lab.bestl { fill: var(--g1); font-weight: 500; }
+.pl-spread .d { fill: var(--edge); }
+.pl-spread .d.hot { fill: var(--heavy); stroke: var(--surface); stroke-width: 1.5; }
+.pl-spread .median { stroke: var(--g0); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-spread .lab.med { fill: var(--g0); }
+.pl-spread .lab.hot { fill: var(--heavy); font-weight: 500; font-size: 13.5px; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-spread .lab.endl { text-anchor: end; }
+.pl-spread .lead { stroke: var(--heavy); stroke-width: 1.2; }
+.pl-spread .scap { font-family: var(--body); font-size: 15px; fill: var(--ink); }
+.pl-counter { min-width: 17cqw; }
+.pl-ops label { display: inline-flex; gap: 6px; align-items: center; font-size: 14.5px; }
+.pl-seed { width: 5.5em; font: inherit; padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.pl-thumb svg { width: 11cqw; }
+.pl-piles rect { fill: none; stroke: var(--cut); stroke-width: 3; }
+.pl-piles circle { fill: var(--cut); stroke: var(--surface); stroke-width: 2; }
+.pl-piles text { fill: #fff; font-family: var(--mono); font-weight: 500; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.pl-land .ground { fill: var(--tint1); stroke: none; }
+.pl-land .line { fill: none; stroke: var(--g1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-land .ball { fill: var(--heavy); stroke: var(--surface); stroke-width: 2.5; }
+.pl-land .lab { font-family: var(--body); font-size: 15.5px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+
+/* ---------- inside the all-parts player ---------- */
+html.embedded body { background: transparent; padding: 0; margin: 0; }
+html.embedded .wrap { padding: 14px 16px 6px; }   /* v5.4: clean padding when framed by the player (was 0) */
+/* v5.4: the part-title header is a surface card in BOTH themes, so dark mode keeps a readable heading on a
+   dark surface instead of pale text on the transparent (white-default) canvas */
+html.embedded .wrap > header { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+html.embedded .wrap > header .eyebrow { display: none; }
+html.embedded .wrap > header h1 { font-size: clamp(20px, 2.6vw, 28px); margin-top: 0; }
+
+/* ---------- subtitles menu ---------- */
+.subsel { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.subsel select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; }
+.captions:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; letter-spacing: .02em; }
+
+/* ---------- sounds button ---------- */
+.sbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.sbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.sbtn[aria-pressed="false"] { color: var(--muted); }
+.opts { flex-wrap: wrap; }
+
+/* ---------- v5.7 routing scene (detailed-routing labs: track grid, blockages, pins, access points) ---------- */
+.rt-chip { fill: color-mix(in srgb, var(--stage) 82%, transparent); stroke: var(--copper); stroke-width: 3; }
+.rt-line { stroke: var(--line); stroke-width: 1; opacity: .8; }
+.rt-dot { fill: var(--edge); opacity: .55; }
+.rt-block { fill: color-mix(in srgb, var(--cut) 26%, var(--stage)); stroke: var(--cut); stroke-width: 2.4; stroke-dasharray: 8 5; }
+.rt-block.on { fill: color-mix(in srgb, var(--cut) 45%, var(--stage)); stroke-width: 3.4; }
+.rt-block.bad { fill: color-mix(in srgb, var(--cut) 60%, var(--stage)); }
+.rt-pin { cursor: pointer; }
+.rt-pin .rt-pinbody { fill: var(--g0); stroke: var(--ink); stroke-width: 2; }
+.rt-pin.sel .rt-pinbody { fill: var(--g2); stroke-width: 3.4; }
+.rt-pin .rt-pinlabel { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 17px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.rt-accbox { fill: var(--g1); stroke: var(--ink); stroke-width: 1.6; }
+.rt-accbox.blocked { fill: var(--cut); }
+.rt-acclabel { fill: var(--ink); font-family: var(--mono); font-size: 15px; font-weight: 500; }
+.rt-arrowline { stroke: var(--heavy); stroke-width: 3; }
+.rt-arrowhead { fill: var(--heavy); }
+.rt-arrow.hot .rt-arrowline { stroke: var(--cut); stroke-width: 5; }
+.rt-arrow.hot .rt-arrowhead { fill: var(--cut); }
+.rt-ring { stroke: var(--g2); }
+.rt-react.ok { stroke: var(--g1); }
+.rt-react.bad { stroke: var(--cut); }
+.rt-react.okfill { fill: var(--g1); stroke: none; }
+.rt-react.badfill { fill: var(--cut); stroke: none; }
+
+/* ---------- v5.9 pattern scene (DRC-style layout pattern matching: layers, rules, markers) ----------
+   Layer fills come from the lab (the course core's palette: M1 #2a6f97, M2 #bc4749, VIA #6a994e), set as
+   presentation attributes in the engine, so the CSS classes below only add strokes and effects. */
+.pt-chip { fill: color-mix(in srgb, var(--stage) 82%, transparent); stroke: var(--copper); stroke-width: 3; }
+.pt-grid line { stroke: var(--line); stroke-width: 1; opacity: .5; }
+.pt-shape { cursor: pointer; }
+.pt-shape rect { fill-opacity: .85; stroke-width: 2; }
+.pt-shape text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 17px; text-anchor: middle; dominant-baseline: central; pointer-events: none; paint-order: stroke; stroke: rgba(0, 0, 0, .25); stroke-width: 3px; }
+.pt-shape.hl rect { stroke: var(--ink); stroke-width: 4; fill-opacity: 1; }
+.pt-shape:focus-visible { outline: none; }
+.pt-shape:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.pt-shape rect.bad { stroke: var(--cut); stroke-width: 4; }
+.pt-edge { stroke: var(--heavy); stroke-width: 5; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.pt-medge { stroke: var(--heavy); stroke-width: 5; stroke-linecap: round; }
+.pt-marrow { stroke: var(--ink); stroke-width: 2.5; }
+.pt-mhead { fill: var(--ink); }
+.pt-mval { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pt-note { font-family: var(--body); font-size: 14px; font-weight: 600; fill: var(--muted); text-anchor: middle; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pt-badge rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.pt-badge text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.pt-badge.ok rect { stroke: var(--g1); fill: color-mix(in srgb, var(--g1) 14%, var(--surface)); }
+.pt-badge.ok text { fill: var(--g1); font-weight: 700; }
+.pt-badge.no rect { stroke: var(--cut); fill: color-mix(in srgb, var(--cut) 12%, var(--surface)); }
+.pt-badge.no text { fill: var(--cut); font-weight: 700; }
+.pt-marker .pt-badge rect { fill: var(--cut); stroke: var(--cut); }
+.pt-marker .pt-badge text { fill: #fff; font-weight: 700; }
+.pt-marker.ok .pt-badge rect { fill: var(--g1); stroke: var(--g1); }
+.pt-mpole { stroke: var(--cut); stroke-width: 2.5; }
+.pt-marker.ok .pt-mpole { stroke: var(--g1); }
+.pt-react { fill: none; stroke-width: 5; }
+.pt-react.ok { stroke: var(--g1); }
+.pt-react.bad { stroke: var(--cut); }
+.pt-modes .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+</style>
+</head>
+<body>
+<div id="lesson-root"></div>
+<audio id="lesson-audio" preload="metadata" src="lesson-fr.m4a"></audio>
+<script src="../lesson-engine.js"></script>
+<script>
+LessonEngine.mount({"sb": {"scene": "pattern", "pageTitle": {"en": "Lab 03 · Part 3 · The verdict and the marker", "fr": "Lab 03 · Partie 3 · Le verdict et le marqueur"}, "eyebrow": {"en": "learn_pattern_matching · Lab 03 · animated lesson", "fr": "learn_pattern_matching · Lab 03 · leçon animée"}, "title": {"en": "The verdict and the marker", "fr": "Le verdict et le marqueur"}, "lede": {"en": "Part 3 of 5 (slides 12-17). Part 2 asked whether the B-D gap was smaller than two; this part answers it, then teaches the comparison that decides every pair, what passing pairs leave behind, and the marker a breaking pair produces. Two mid-part Pause & Predict checkpoints, then the closing guess on the A-V pair (answered in Part 4).", "fr": "Partie 3 sur 5 (diapositives 12-17). La partie 2 demandait si l'écart B-D était plus petit que deux ; cette partie y répond, puis enseigne la comparaison qui décide de chaque paire, ce que les paires qui passent laissent derrière elles et le marqueur qu'une paire en infraction produit. Deux points « Pause et prédis » en milieu de partie, puis le devinement final sur la paire A-V (répondu en partie 4)."}, "anchors": {"gap": {"slide": 12, "en": "gap", "fr": "écart"}, "passes": {"slide": 12, "en": "passes#0", "fr": "passe#0"}, "eight": {"slide": 12, "en": "eight#1", "fr": "huit#1"}, "comparison": {"slide": 13, "en": "comparison", "fr": "comparaison"}, "everything": {"slide": 13, "en": "everything", "fr": "tout", "edge": "end"}, "smaller": {"slide": 13, "en": "smaller", "fr": "petit"}, "nothing": {"slide": 14, "en": "nothing", "fr": "rien"}, "matcher": {"slide": 15, "en": "matcher", "fr": "matcher"}, "markerEnd": {"slide": 15, "en": "marker#0", "fr": "marqueur#0", "edge": "end"}, "layer": {"slide": 15, "en": "layer", "fr": "couche"}, "left": {"slide": 15, "en": "left", "fr": "gauche"}, "gapRec": {"slide": 15, "en": "gap", "fr": "écart"}, "limitRec": {"slide": 15, "en": "limit", "fr": "limite"}, "marker": {"slide": 16, "en": "marker#0", "fr": "marqueur#0"}, "names": {"slide": 16, "en": "names", "fr": "nomme"}, "via": {"slide": 17, "en": "via", "fr": "via"}}, "initial": {"camera": "B,D", "focus": "M1", "markers": 0, "gap": ["B", "D"]}, "timeline": [{"at": "@eight", "camera": "A,D", "gap": ["A", "D"]}, {"at": "@comparison", "camera": "chip", "gap": "none"}, {"at": "@everything-0.2", "dim": 0.25}, {"at": "@smaller", "dim": 1}, {"at": "@matcher", "camera": "A,B", "gap": ["A", "B"]}, {"at": "@markerEnd-0.2", "dim": 0.25}, {"at": "@layer", "dim": 1}, {"at": "@marker", "markers": 1}, {"at": "slide:17", "dim": 0.25}, {"at": "@via", "camera": "chip", "focus": "all", "hl": ["V", "A"], "gap": "none", "markers": 0}], "show": [{"show": "counter", "from": "@marker", "to": "@via"}, {"show": "highlight", "from": "@via", "to": "end", "ids": ["V", "A"]}], "widgets": {"counter": {"x": 3, "y": 78}}, "overlays": [{"from": "start", "to": "slide:13", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "No: the gap is **three**", "fr": "Non : l'écart est de **trois**"}, "sub": {"en": "{three is more than two, so it passes@passes}", "fr": "{trois est plus que deux, donc la paire passe@passes}"}}, {"from": "@eight", "to": "slide:13", "x": 62, "y": 10, "type": "tag", "text": {"en": "A and D: gap eight", "fr": "A et D : écart de huit"}}, {"from": "slide:13", "to": "slide:14", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "The **comparison**", "fr": "La **comparaison**"}}, {"from": "@everything+0.5", "to": "@smaller", "type": "question", "q": 0}, {"from": "@smaller", "to": "slide:14", "x": 50, "y": 10, "type": "eq", "text": {"en": "gap < limit", "fr": "écart < limite"}}, {"from": "slide:14", "to": "slide:15", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "Passing pairs leave **nothing**", "fr": "Une paire qui passe ne laisse **rien**"}}, {"from": "@nothing", "to": "slide:15", "x": 3, "y": 22, "type": "stamp", "text": {"en": "no marker", "fr": "pas de marqueur"}}, {"from": "slide:15", "to": "slide:16", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "The **marker**", "fr": "Le **marqueur**"}}, {"from": "@markerEnd+0.5", "to": "@layer", "type": "question", "q": 1}, {"from": "@layer", "to": "slide:16", "x": 30, "y": 5, "type": "vocab", "items": [{"k": {"en": "Layer", "fr": "Couche"}, "text": {"en": "M1", "fr": "M1"}, "at": "@layer"}, {"k": {"en": "Shapes", "fr": "Formes"}, "text": {"en": "left first", "fr": "la gauche d'abord"}, "at": "@left"}]}, {"from": "@gapRec", "to": "slide:16", "x": 62, "y": 5, "type": "vocab", "items": [{"k": {"en": "Value", "fr": "Valeur"}, "text": {"en": "the gap", "fr": "l'écart"}, "at": "@gapRec"}, {"k": {"en": "Limit", "fr": "Limite"}, "text": {"en": "the rule", "fr": "la règle"}, "at": "@limitRec"}]}, {"from": "slide:16", "to": "slide:17", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "**One** marker on this chip", "fr": "**Un** marqueur sur cette puce"}, "sub": {"en": "{A and B, gap one, limit two@names}", "fr": "{A et B, écart de un, limite de deux@names}"}}, {"from": "@via", "to": "slide:17:end", "x": 0, "y": 30, "type": "bigq", "text": {"en": "A and V: checked?", "fr": "A et V : vérifiée ?"}}, {"from": "slide:17:end+0.3", "to": "end", "type": "question"}], "questions": [{"at": "@everything+0.5", "text": {"en": "When does a pair break the rule?", "fr": "Quand une paire enfreint-elle la règle ?"}, "hint": {"en": "Think about the gap and the limit.", "fr": "Pensez à l'écart et à la limite."}, "options": [{"label": {"en": "When its gap is smaller than the limit", "fr": "Quand son écart est plus petit que la limite"}, "reply": {"en": "Right. Gap under the limit breaks the rule.", "fr": "Exact. Un écart sous la limite enfreint la règle."}, "correct": true, "reaction": {"anim": {"kind": "pulse", "target": "B"}}}, {"label": {"en": "When its gap is larger than the limit", "fr": "Quand son écart est plus grand que la limite"}, "reply": {"en": "No. A larger gap passes.", "fr": "Non. Un écart plus grand passe."}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "D"}}}, {"label": {"en": "When the two shapes are on different layers", "fr": "Quand les deux formes sont sur des couches différentes"}, "reply": {"en": "No. Different layers never form a pair.", "fr": "Non. Des couches différentes ne forment jamais une paire."}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "A"}}}]}, {"at": "@markerEnd+0.5", "text": {"en": "A and B break the rule. What does the marker record?", "fr": "A et B enfreignent la règle. Qu'enregistre le marqueur ?"}, "hint": {"en": "Think about what the matcher just measured.", "fr": "Pensez à ce que le matcher vient de mesurer."}, "options": [{"label": {"en": "The layer, the two shapes, the gap and the limit", "fr": "La couche, les deux formes, l'écart et la limite"}, "reply": {"en": "Right. The next sentences list each field.", "fr": "Exact. Les phrases suivantes listent chaque champ."}, "correct": true, "reaction": {"anim": {"kind": "pulse", "target": "A"}}}, {"label": {"en": "Only the two shapes", "fr": "Seulement les deux formes"}, "reply": {"en": "No. It also records the gap and the limit.", "fr": "Non. Il enregistre aussi l'écart et la limite."}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "B"}}}, {"label": {"en": "Only the gap", "fr": "Seulement l'écart"}, "reply": {"en": "No. Four fields: layer, shapes, gap, limit.", "fr": "Non. Quatre champs : couche, formes, écart, limite."}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "A"}}}]}], "question": {"at": "slide:17:end+0.3", "text": {"en": "Does the pair A and V get **checked**?", "fr": "La paire A et V est-elle **vérifiée** ?"}, "hint": {"en": "Think about the layer of each shape.", "fr": "Pensez à la couche de chaque forme."}, "options": [{"label": {"en": "Yes", "fr": "Oui"}, "reply": {"en": "No. Different layers never pair. Part 4 explains.", "fr": "Non. Des couches différentes ne s'apparient jamais. La partie 4 explique."}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "V"}}}, {"label": {"en": "No", "fr": "Non"}, "reply": {"en": "Right. V is on the via layer, A on M1. Part 4 explains the skip.", "fr": "Exact. V est sur la couche via, A sur M1. La partie 4 explique ce saut."}, "correct": true, "reaction": {"anim": {"kind": "pulse", "target": "V"}}}, {"label": {"en": "Only if they touch", "fr": "Seulement si elles se touchent"}, "reply": {"en": "No. Layers decide first, not distance.", "fr": "Non. Les couches décident d'abord, pas la distance."}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "A"}}}]}, "chapters": [{"at": "start", "title": {"en": "The answer", "fr": "La réponse"}}, {"at": "slide:13", "title": {"en": "The comparison", "fr": "La comparaison"}}, {"at": "slide:15", "title": {"en": "The marker", "fr": "Le marqueur"}}], "claims": [{"space": ["B", "D"], "value": 3, "limit": 2}, {"space": ["A", "D"], "value": 8, "limit": 2}, {"space": ["A", "B"], "value": 1, "limit": 2}, {"markers": 1}], "pausing": {"between": 0.55, "scene": 0.9, "question": 1.3, "tail": 3.0}, "pauses": [{"after": "@gap", "sec": 1.2}, {"after": "@everything", "sec": 3.0}, {"after": "@markerEnd", "sec": 3.0}, {"after": "@marker", "sec": 1.2}], "note": {"en": "Data: lessons/part-3/data/tiny-patterns.json, the Lab 03 checker's --json with rules scoped to min_space only (N+1 ban: no min_width/min_enclosure, no width key, no width claim; the engine derives the single space marker {A,B} value 1 limit 2 and its both-ways marker check passes). Claims: B-D gap 3 vs limit 2, A-D gap 8 vs limit 2, A-B gap 1 < limit 2, and 1 marker, all recomputed by the engine from the shapes. Two mid-part checkpoints sit in designed 3 s pauses: q0 after slide 13 sentence 1 ('Here is the comparison that decides everything.'), BEFORE sentence 2 states the breaking condition; q1 after slide 15 sentence 1 ('When a pair breaks the rule, the matcher records a marker.'), BEFORE sentences 2-5 list the marker fields. The scene dims to 0.25 under every card so no card covers a shape.", "fr": "Données : lessons/part-3/data/tiny-patterns.json, le --json du vérificateur du Lab 03 avec rules limité à min_space (interdiction N+1 : pas de min_width/min_enclosure, aucune clé width, aucun claim de largeur ; le moteur dérive l'unique marqueur d'espace {A,B} valeur 1 limite 2 et sa vérification des marqueurs dans les deux sens passe). Claims : écart B-D 3 face à limite 2, écart A-D 8 face à limite 2, écart A-B 1 < limite 2, et 1 marqueur, tous recalculés par le moteur à partir des formes. Deux points de mi-parcours dans des pauses conçues de 3 s : q0 après la phrase 1 de la diapositive 13 (« Voici la comparaison qui décide de tout. »), AVANT que la phrase 2 n'énonce la condition d'infraction ; q1 après la phrase 1 de la diapositive 15 (« Quand une paire enfreint la règle, le matcher enregistre un marqueur. »), AVANT que les phrases 2-5 ne listent les champs du marqueur. La scène descend à 0,25 sous chaque carte pour qu'aucune carte ne couvre une forme."}, "pattern": {"chip": {"x0": 0, "y0": 0, "x1": 24, "y1": 16}, "layers": ["M1", "M2", "VIA"], "colors": {"M1": "#2a6f97", "M2": "#bc4749", "VIA": "#6a994e"}, "shapes": [{"id": "A", "layer": "M1", "x0": 2, "y0": 2, "x1": 10, "y1": 6}, {"id": "B", "layer": "M1", "x0": 11, "y0": 2, "x1": 15, "y1": 5}, {"id": "D", "layer": "M1", "x0": 18, "y0": 2, "x1": 19, "y1": 8}, {"id": "C", "layer": "M2", "x0": 4, "y0": 8, "x1": 14, "y1": 12}, {"id": "V", "layer": "VIA", "x0": 5, "y0": 3, "x1": 7, "y1": 5}], "rules": {"min_space": {"M1": 2, "M2": 2}}, "markers": [{"type": "space", "layer": "M1", "shapes": ["A", "B"], "value": 1, "limit": 2}], "measurements": [{"type": "space", "shapes": ["A", "B"], "value": 1, "limit": 2}, {"type": "space", "shapes": ["A", "D"], "value": 8, "limit": 2}, {"type": "space", "shapes": ["B", "D"], "value": 3, "limit": 2}]}}, "timing": {"lang": "fr", "slides": [12, 17], "source": "edge-tts", "voice": "fr-FR-RemyMultilingualNeural", "rate": "-4%", "words": "exact", "duration": 123.518, "sentences": [{"slide": 12, "text": "Non.", "start": 0.102, "end": 0.454, "pause_after": 0.55, "words": [{"w": "Non", "t": 0.102}]}, {"slide": 12, "text": "L'écart entre B et D est de trois.", "start": 2.524, "end": 4.451, "pause_after": 1.2, "words": [{"w": "L'écart", "t": 2.524}, {"w": "entre", "t": 3.019}, {"w": "B", "t": 3.331}, {"w": "et", "t": 3.553}, {"w": "D", "t": 3.644}, {"w": "est", "t": 3.826}, {"w": "de", "t": 3.891}, {"w": "trois", "t": 4.021}]}, {"slide": 12, "text": "B finit à quinze, et D commence à dix-huit.", "start": 6.676, "end": 9.319, "pause_after": 0.55, "words": [{"w": "B", "t": 6.676}, {"w": "finit", "t": 6.923}, {"w": "à", "t": 7.223}, {"w": "quinze", "t": 7.314}, {"w": "et", "t": 8.03}, {"w": "D", "t": 8.095}, {"w": "commence", "t": 8.226}, {"w": "à", "t": 8.616}, {"w": "dix-huit", "t": 8.681}]}, {"slide": 12, "text": "Trois est plus que deux, donc cette paire passe.", "start": 10.898, "end": 13.489, "pause_after": 0.55, "words": [{"w": "Trois", "t": 10.898}, {"w": "est", "t": 11.185}, {"w": "plus", "t": 11.263}, {"w": "que", "t": 11.562}, {"w": "deux", "t": 11.744}, {"w": "donc", "t": 12.278}, {"w": "cette", "t": 12.526}, {"w": "paire", "t": 12.747}, {"w": "passe", "t": 12.955}]}, {"slide": 12, "text": "D est plus à droite que B, donc ses écarts sont plus larges.", "start": 15.048, "end": 18.42, "pause_after": 0.55, "words": [{"w": "D", "t": 15.048}, {"w": "est", "t": 15.296}, {"w": "plus", "t": 15.387}, {"w": "à", "t": 15.686}, {"w": "droite", "t": 15.751}, {"w": "que", "t": 16.103}, {"w": "B", "t": 16.272}, {"w": "donc", "t": 16.832}, {"w": "ses", "t": 17.079}, {"w": "écarts", "t": 17.21}, {"w": "sont", "t": 17.626}, {"w": "plus", "t": 17.782}, {"w": "larges", "t": 17.965}]}, {"slide": 12, "text": "L'écart entre A et D est de huit.", "start": 19.99, "end": 21.891, "pause_after": 0.55, "words": [{"w": "L'écart", "t": 19.99}, {"w": "entre", "t": 20.459}, {"w": "A", "t": 20.758}, {"w": "et", "t": 20.902}, {"w": "D", "t": 21.006}, {"w": "est", "t": 21.201}, {"w": "de", "t": 21.279}, {"w": "huit", "t": 21.422}]}, {"slide": 12, "text": "Cette paire passe aussi.", "start": 23.444, "end": 24.59, "pause_after": 1.4500000000000002, "words": [{"w": "Cette", "t": 23.444}, {"w": "paire", "t": 23.744}, {"w": "passe", "t": 23.952}, {"w": "aussi", "t": 24.199}]}, {"slide": 13, "text": "Voici la comparaison qui décide de tout.", "start": 27.054, "end": 29.255, "pause_after": 3.0, "words": [{"w": "Voici", "t": 27.054}, {"w": "la", "t": 27.523}, {"w": "comparaison", "t": 27.64}, {"w": "qui", "t": 28.252}, {"w": "décide", "t": 28.421}, {"w": "de", "t": 28.812}, {"w": "tout", "t": 28.968}]}, {"slide": 13, "text": "Une paire enfreint la règle seulement quand son écart est plus petit que la limite.", "start": 33.27, "end": 36.994, "pause_after": 0.55, "words": [{"w": "Une", "t": 33.27}, {"w": "paire", "t": 33.504}, {"w": "enfreint", "t": 33.739}, {"w": "la", "t": 34.051}, {"w": "règle", "t": 34.155}, {"w": "seulement", "t": 34.468}, {"w": "quand", "t": 34.859}, {"w": "son", "t": 35.054}, {"w": "écart", "t": 35.223}, {"w": "est", "t": 35.614}, {"w": "plus", "t": 35.692}, {"w": "petit", "t": 35.874}, {"w": "que", "t": 36.2}, {"w": "la", "t": 36.33}, {"w": "limite", "t": 36.421}]}, {"slide": 13, "text": "Si l'écart est plus grand, la paire passe.", "start": 38.548, "end": 40.957, "pause_after": 0.55, "words": [{"w": "Si", "t": 38.548}, {"w": "l'écart", "t": 38.795}, {"w": "est", "t": 39.147}, {"w": "plus", "t": 39.225}, {"w": "grand", "t": 39.42}, {"w": "la", "t": 40.032}, {"w": "paire", "t": 40.202}, {"w": "passe", "t": 40.423}]}, {"slide": 13, "text": "La limite vient de la couche de la paire.", "start": 42.53, "end": 44.444, "pause_after": 1.4500000000000002, "words": [{"w": "La", "t": 42.53}, {"w": "limite", "t": 42.738}, {"w": "vient", "t": 43.116}, {"w": "de", "t": 43.324}, {"w": "la", "t": 43.415}, {"w": "couche", "t": 43.507}, {"w": "de", "t": 43.767}, {"w": "la", "t": 43.871}, {"w": "paire", "t": 43.988}]}, {"slide": 14, "text": "Une paire qui passe ne laisse rien derrière elle.", "start": 46.908, "end": 49.03, "pause_after": 0.55, "words": [{"w": "Une", "t": 46.908}, {"w": "paire", "t": 47.129}, {"w": "qui", "t": 47.377}, {"w": "passe", "t": 47.546}, {"w": "ne", "t": 47.82}, {"w": "laisse", "t": 47.95}, {"w": "rien", "t": 48.158}, {"w": "derrière", "t": 48.353}, {"w": "elle", "t": 48.731}]}, {"slide": 14, "text": "Pas de marqueur et pas d'enregistrement.", "start": 50.602, "end": 52.503, "pause_after": 0.55, "words": [{"w": "Pas", "t": 50.602}, {"w": "de", "t": 50.784}, {"w": "marqueur", "t": 50.889}, {"w": "et", "t": 51.357}, {"w": "pas", "t": 51.435}, {"w": "d'enregistrement", "t": 51.592}]}, {"slide": 14, "text": "Seule une paire en infraction produit un marqueur.", "start": 54.08, "end": 56.541, "pause_after": 0.55, "words": [{"w": "Seule", "t": 54.08}, {"w": "une", "t": 54.406}, {"w": "paire", "t": 54.562}, {"w": "en", "t": 54.809}, {"w": "infraction", "t": 54.874}, {"w": "produit", "t": 55.46}, {"w": "un", "t": 55.812}, {"w": "marqueur", "t": 55.89}]}, {"slide": 14, "text": "Donc la plupart des paires sont vite oubliées.", "start": 58.11, "end": 60.285, "pause_after": 1.4500000000000002, "words": [{"w": "Donc", "t": 58.11}, {"w": "la", "t": 58.475}, {"w": "plupart", "t": 58.605}, {"w": "des", "t": 59.009}, {"w": "paires", "t": 59.165}, {"w": "sont", "t": 59.412}, {"w": "vite", "t": 59.555}, {"w": "oubliées", "t": 59.803}]}, {"slide": 15, "text": "Quand une paire enfreint la règle, le matcher enregistre un marqueur.", "start": 62.752, "end": 66.177, "pause_after": 3.0, "words": [{"w": "Quand", "t": 62.752}, {"w": "une", "t": 62.934}, {"w": "paire", "t": 63.156}, {"w": "enfreint", "t": 63.39}, {"w": "la", "t": 63.69}, {"w": "règle", "t": 63.794}, {"w": "le", "t": 64.458}, {"w": "matcher", "t": 64.536}, {"w": "enregistre", "t": 64.914}, {"w": "un", "t": 65.46}, {"w": "marqueur", "t": 65.513}]}, {"slide": 15, "text": "Le marqueur nomme la couche de la paire.", "start": 70.192, "end": 72.054, "pause_after": 0.55, "words": [{"w": "Le", "t": 70.192}, {"w": "marqueur", "t": 70.361}, {"w": "nomme", "t": 70.791}, {"w": "la", "t": 70.986}, {"w": "couche", "t": 71.104}, {"w": "de", "t": 71.377}, {"w": "la", "t": 71.468}, {"w": "paire", "t": 71.585}]}, {"slide": 15, "text": "Il nomme les deux formes, la forme de gauche d'abord.", "start": 73.622, "end": 76.487, "pause_after": 0.55, "words": [{"w": "Il", "t": 73.622}, {"w": "nomme", "t": 73.83}, {"w": "les", "t": 74.039}, {"w": "deux", "t": 74.156}, {"w": "formes", "t": 74.325}, {"w": "la", "t": 75.067}, {"w": "forme", "t": 75.263}, {"w": "de", "t": 75.536}, {"w": "gauche", "t": 75.666}, {"w": "d'abord", "t": 75.888}]}, {"slide": 15, "text": "Il enregistre l'écart qu'il a mesuré.", "start": 78.036, "end": 79.963, "pause_after": 0.55, "words": [{"w": "Il", "t": 78.036}, {"w": "enregistre", "t": 78.257}, {"w": "l'écart", "t": 78.752}, {"w": "qu'il", "t": 79.156}, {"w": "a", "t": 79.364}, {"w": "mesuré", "t": 79.416}]}, {"slide": 15, "text": "Il enregistre la limite qui a été enfreinte.", "start": 81.514, "end": 83.832, "pause_after": 1.4500000000000002, "words": [{"w": "Il", "t": 81.514}, {"w": "enregistre", "t": 81.735}, {"w": "la", "t": 82.269}, {"w": "limite", "t": 82.36}, {"w": "qui", "t": 82.738}, {"w": "a", "t": 82.946}, {"w": "été", "t": 83.012}, {"w": "enfreinte", "t": 83.246}]}, {"slide": 16, "text": "Les paires sont vérifiées dans l'ordre où les formes sont listées.", "start": 86.3, "end": 89.126, "pause_after": 0.55, "words": [{"w": "Les", "t": 86.3}, {"w": "paires", "t": 86.534}, {"w": "sont", "t": 86.769}, {"w": "vérifiées", "t": 86.925}, {"w": "dans", "t": 87.394}, {"w": "l'ordre", "t": 87.55}, {"w": "où", "t": 87.915}, {"w": "les", "t": 87.993}, {"w": "formes", "t": 88.123}, {"w": "sont", "t": 88.436}, {"w": "listées", "t": 88.592}]}, {"slide": 16, "text": "Sur notre puce, exactement une paire enfreint la règle.", "start": 90.69, "end": 93.802, "pause_after": 0.55, "words": [{"w": "Sur", "t": 90.69}, {"w": "notre", "t": 91.003}, {"w": "puce", "t": 91.328}, {"w": "exactement", "t": 91.979}, {"w": "une", "t": 92.565}, {"w": "paire", "t": 92.721}, {"w": "enfreint", "t": 92.956}, {"w": "la", "t": 93.268}, {"w": "règle", "t": 93.385}]}, {"slide": 16, "text": "Donc exactement un marqueur apparaît.", "start": 95.368, "end": 97.334, "pause_after": 1.2, "words": [{"w": "Donc", "t": 95.368}, {"w": "exactement", "t": 95.72}, {"w": "un", "t": 96.332}, {"w": "marqueur", "t": 96.397}, {"w": "apparaît", "t": 96.826}]}, {"slide": 16, "text": "Il nomme A et B, avec un écart de un et une limite de deux.", "start": 99.544, "end": 102.747, "pause_after": 0.55, "words": [{"w": "Il", "t": 99.544}, {"w": "nomme", "t": 99.739}, {"w": "A", "t": 99.948}, {"w": "et", "t": 100.026}, {"w": "B", "t": 100.117}, {"w": "avec", "t": 100.664}, {"w": "un", "t": 100.976}, {"w": "écart", "t": 101.055}, {"w": "de", "t": 101.419}, {"w": "un", "t": 101.614}, {"w": "et", "t": 101.745}, {"w": "une", "t": 101.836}, {"w": "limite", "t": 102.005}, {"w": "de", "t": 102.331}, {"w": "deux", "t": 102.487}]}, {"slide": 16, "text": "Ce marqueur unique est le résultat que notre vérificateur attend.", "start": 104.318, "end": 107.482, "pause_after": 1.4500000000000002, "words": [{"w": "Ce", "t": 104.318}, {"w": "marqueur", "t": 104.539}, {"w": "unique", "t": 104.904}, {"w": "est", "t": 105.23}, {"w": "le", "t": 105.295}, {"w": "résultat", "t": 105.399}, {"w": "que", "t": 105.907}, {"w": "notre", "t": 106.05}, {"w": "vérificateur", "t": 106.362}, {"w": "attend", "t": 107.105}]}, {"slide": 17, "text": "Le via V est sur la même puce que A.", "start": 109.944, "end": 111.858, "pause_after": 0.55, "words": [{"w": "Le", "t": 109.944}, {"w": "via", "t": 110.165}, {"w": "V", "t": 110.387}, {"w": "est", "t": 110.543}, {"w": "sur", "t": 110.621}, {"w": "la", "t": 110.803}, {"w": "même", "t": 110.921}, {"w": "puce", "t": 111.181}, {"w": "que", "t": 111.442}, {"w": "A", "t": 111.637}]}, {"slide": 17, "text": "Pensez à la couche de chaque forme.", "start": 113.422, "end": 115.232, "pause_after": 0.55, "words": [{"w": "Pensez", "t": 113.422}, {"w": "à", "t": 113.852}, {"w": "la", "t": 113.891}, {"w": "couche", "t": 114.008}, {"w": "de", "t": 114.281}, {"w": "chaque", "t": 114.451}, {"w": "forme", "t": 114.711}]}, {"slide": 17, "text": "Pause et devinez : la paire A et V est-elle vérifiée ?", "start": 116.804, "end": 119.604, "pause_after": 3.0, "words": [{"w": "Pause", "t": 116.804}, {"w": "et", "t": 117.104}, {"w": "devinez", "t": 117.169}, {"w": "la", "t": 117.963}, {"w": "paire", "t": 118.119}, {"w": "A", "t": 118.406}, {"w": "et", "t": 118.497}, {"w": "V", "t": 118.575}, {"w": "est-elle", "t": 118.731}, {"w": "vérifiée", "t": 119.005}]}]}, "lang": "fr", "subs": {"en": ["No.", "The gap between B and D is three.", "B ends at fifteen, and D starts at eighteen.", "Three is more than two, so this pair passes.", "D sits further right than B, so its gaps are wider.", "The gap between A and D is eight.", "That pair passes as well.", "Here is the comparison that decides everything.", "A pair breaks the rule only when its gap is smaller than the limit.", "If the gap is larger, the pair passes.", "The limit comes from the layer of the pair.", "A pair that passes leaves nothing behind.", "No marker and no record.", "Only a breaking pair produces a marker.", "So most pairs are quickly forgotten.", "When a pair breaks the rule, the matcher records a marker.", "The marker names the layer of the pair.", "It names the two shapes, with the left shape first.", "It records the gap it measured.", "It records the limit that was broken.", "Pairs are checked in the order the shapes are listed.", "On our chip, exactly one pair breaks the rule.", "So exactly one marker appears.", "It names A and B, with gap one and limit two.", "That single marker is the result our checker expects.", "The via V sits on the same chip as A.", "Think about the layer of each shape.", "Pause and guess: does the pair A and V get checked?"], "zh": ["不小于。", "B 和 D 之间的间距是三。", "B 结束于十五，D 开始于十八。", "三大于二，所以这一对通过。", "D 比 B 更靠右，所以它的间距更宽。", "A 和 D 之间的间距是八。", "这一对也通过。", "这就是决定一切的比较。", "一对图形只有在间距小于限制时才违反规则。", "如果间距更大，这一对就通过。", "限制来自这一对所在的层。", "通过的一对不留下任何东西。", "没有标记，也没有记录。", "只有违规的一对才产生标记。", "所以大多数对很快就被忘记。", "当一对违反规则时，匹配器记录一个标记。", "标记写明这一对所在的层。", "它写明两个图形，左边的图形在前。", "它记录测量到的间距。", "它记录被违反的限制。", "各对按图形列出的顺序检查。", "在我们的芯片上，恰好有一对违反规则。", "所以恰好出现一个标记。", "它写明 A 和 B，间距一，限制二。", "这唯一的标记就是我们的检查程序所期望的结果。", "过孔 V 和 A 在同一块芯片上。", "想想每个图形所在的层。", "暂停猜一猜：A 和 V 这一对会被检查吗？"]}, "storageKey": "lab03-pattern-lesson-speed"});
+</script>
+</body>
+</html>
