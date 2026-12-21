@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Build the bilingual (English / French) Lab 03 GitHub Pages site (single-layer edge-pair, pattern matching) into docs/.
+"""Build the trilingual (English / French / Chinese) Lab 03 GitHub Pages site (single-layer edge-pair, pattern matching) into docs/.
 
     docs/            English page + English lab
     docs/fr/         French page + French lab (language switch on every page)
+    docs/zh/         Chinese page + Chinese lab
 
 This is a lessons-only site: there is no slide video, no video parts, no subtitles file, no slide deck. The media are
-the animated lessons of the lesson-animator (docs/lessons/, docs/fr/lessons/, one player with all five parts),
-built by that skill, not here. They survive a rebuild, and the page shows the player (an iframe) only when
-docs/lessons/index.html exists, so the site builds before the first lesson is made.
+the animated lessons of the lesson-animator (docs/lessons/, docs/fr/lessons/, docs/zh/lessons/, one player with all
+five parts per language), built by that skill, not here. They survive a rebuild, and the page shows the player (an
+iframe) only when docs/<lang>/lessons/index.html exists, so the site builds before the first lesson is made.
+
+Every shell and every lab page carries the EN | FR | 中文 switcher (nav.langs / the lab header nav) that rewrites the
+URL language segment to the same page/lab and keeps the Light/Dark theme (localStorage["site-theme"]).
 
 Sources
     English: your eda-learning clone (with the Lab 03 upgrade applied)
@@ -19,13 +23,19 @@ Sources
         i18n/fr/lab_strings.py                                                French text for the lab page, the shared challenge
                                                                               chrome, the model's level names, and the button-name
                                                                               references inside the lab's own French strings
-    Chinese (subtitles only, to be checked by a native reader): i18n/zh/module01-03-single-layer-edge-pair/transcript.md
-        i18n/strings.py                                     page text in both languages
-        site_src/img/lab-en.png, lab-fr.png                 the lab screenshot (tools/capture_lab.py)
+    Chinese: this repo
+        i18n/zh/module01-03-single-layer-edge-pair/transcript.md              Chinese narration (same sentences)
+        i18n/zh/EXAMPLES.md, quiz.json                                         Track A guide and quiz
+        i18n/zh/lab_strings.py                                                Chinese text for the lab page and the shared chrome
+        i18n/zh/lab_strings_zh.json                                           the ZH copy of the lab's own strings module
+    All languages:
+        i18n/strings.py                                     page text in the three languages
+        site_src/img/lab-<lang>.png                         the lab screenshot (tools/capture_lab.py)
 
-The lab's strings module (single-layer-edge-pair-strings.js) already carries its English and French copies in one
-file (STRINGS.en / STRINGS.fr, same shape — checked by tools/strings_shape.mjs on every build). The French lab gets
-the same file with DEFAULT_LANG patched to "fr", so no second strings file can drift.
+The lab's strings module (single-layer-edge-pair-strings.js) carries its English and French copies in one file
+(STRINGS.en / STRINGS.fr, from the clone). build_site.py injects the site-owned ZH copy (i18n/zh/lab_strings_zh.json)
+into every language copy, so each built copy holds STRINGS.en / .fr / .zh with the same shape (checked on every build
+by tools/strings_shape.mjs), and patches DEFAULT_LANG to the page's language, so no second strings file can drift.
 
 The module's quiz.json keeps the course generator's format ("questions"); the site's quiz.js reads "items". The build
 normalizes one into the other (normalize_quiz) and publishes the normalized file, so the clone is never edited.
@@ -44,6 +54,7 @@ import argparse
 import html
 import importlib.util
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -54,11 +65,15 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "site_src"
 FR_ROOT = HERE / "i18n/fr"
 FR_MODULE = FR_ROOT / "module01-03-single-layer-edge-pair"
+ZH_ROOT = HERE / "i18n/zh"
+ZH_MODULE = ZH_ROOT / "module01-03-single-layer-edge-pair"
 MODULE_REL = Path("courses/learn_pattern_matching/module01-03-single-layer-edge-pair")
 TOOL_REL = Path("platform/tools/single-layer-edge-pair")
 TOOL = "single-layer-edge-pair"
-STRINGS_JS = "single-layer-edge-pair-strings.js"   # every word of the lab; EN and FR live in this one file
+STRINGS_JS = "single-layer-edge-pair-strings.js"   # every word of the lab; EN, FR and ZH live in this one file
 ASSET_REL = Path("platform/assets")
+LANG_DIR = {"en": "", "fr": "fr/", "zh": "zh/"}   # the language segment of a page's URL
+LANG_LABEL = {"en": "EN", "fr": "FR", "zh": "中文"}
 
 # The five lessons, as (first slide, last slide) of transcript.md (slides = narration sections; no PDF in this lab).
 # Titles: i18n/strings.py (part_titles); the lessons themselves are in lessons/part-N/storyboard.json (Stage 5b).
@@ -151,7 +166,7 @@ def lessons_html(t: dict, out: Path) -> tuple[str, str]:
 
 # ---------------------------------------------------------------- browser lab
 
-def copy_lab(repo: Path, out: Path, t: dict, other_lab: str) -> None:
+def copy_lab(repo: Path, out: Path, t: dict, lang: str) -> None:
     tool, assets = repo / TOOL_REL, repo / ASSET_REL
     dest_tool, dest_assets = out / "tools" / TOOL, out / "assets"
     dest_tool.mkdir(parents=True, exist_ok=True)
@@ -176,11 +191,22 @@ def copy_lab(repo: Path, out: Path, t: dict, other_lab: str) -> None:
         if name.endswith(".css"):
             css = (dest_assets / name).read_text(encoding="utf-8")
             if GOOGLE_FONTS.search(css):
-                fonts_prefix = "../fonts/" if out.name != "fr" else "../../fonts/"
+                # the CSS lives in docs/<lang>/assets/, the fonts in docs/fonts/ (one more level for fr/zh)
+                fonts_prefix = "../fonts/" if lang == "en" else "../../fonts/"
                 css = fontface_css(fonts_prefix) + GOOGLE_FONTS.sub("", css)
                 (dest_assets / name).write_text(css, encoding="utf-8")
 
-    # Standalone header with the language switch (platform nav/search are not deployed here).
+    # Standalone header with the trilingual language switch (platform nav/search are not deployed here).
+    # Each lab copy lives at docs/<lang>/tools/<tool>/index.html; the links are strict relative paths from this page
+    # (GitHub Pages serves the site under a project subpath, so root-absolute hrefs 404 there).
+    docs_root = out if lang == "en" else out.parent
+    here = (out / "tools" / TOOL).resolve()
+    lab_href = {l: Path(os.path.relpath(docs_root / LANG_DIR[l] / "tools" / TOOL / "index.html", here)).as_posix()
+                for l in LANG_DIR}
+    langs_nav = "".join(
+        f'<a href="{lab_href[l]}" hreflang="{l}" lang="{l}"{" class=\"is-active\"" if l == lang else ""}>'
+        f'{LANG_LABEL[l]}</a>'
+        for l in ("en", "fr", "zh"))
     page = (dest_tool / "index.html").read_text(encoding="utf-8")
     page = re.sub(r'\s*<script src="\.\./\.\./assets/site\.js"></script>', "", page)
     page = re.sub(
@@ -190,7 +216,7 @@ def copy_lab(repo: Path, out: Path, t: dict, other_lab: str) -> None:
         '      <nav class="site-nav" aria-label="Site">\n'
         f'        <a href="../../index.html">{t["lab_nav_home"]}</a>\n'
         f'        <a href="../../index.html#lessons">{t["lab_nav_lessons"]}</a>\n'
-        f'        <a href="{other_lab}" hreflang="{t["switch_lang"]}" lang="{t["switch_lang"]}">{t["switch_text"]}</a>\n'
+        f'        {langs_nav}\n'
         '      </nav>\n    </div>\n  </header>',
         page,
         flags=re.S,
@@ -222,42 +248,73 @@ def copy_lab(repo: Path, out: Path, t: dict, other_lab: str) -> None:
     (dest_tool / "index.html").write_text(page, encoding="utf-8")
 
 
-def translate_lab(out: Path) -> None:
-    """Apply i18n/fr/lab_strings.py to the French copy; fail if the lab drifted. Then make the French copy of the
-    lab's own strings module the default language (DEFAULT_LANG "en" -> "fr") and align the button names its
-    French texts quote with the translated shared chrome (the clone's French copy was written against the
-    English chrome; the site translates the chrome, so the site's French copy quotes the French buttons)."""
-    table = load_module(FR_ROOT / "lab_strings.py", "lab_strings")
+def translate_lab(out: Path, lang: str) -> None:
+    """Apply i18n/<lang>/lab_strings.py to the lab copy of this language (fr, zh): exact (file, English snippet,
+    translation) replacements for the lab page (index.html), the shared challenge chrome (assets/clustering-ui.js)
+    and the model's challenge level names. If a snippet is no longer found (the lab changed in eda-learning), the
+    build stops, so a half-translated lab is never published. Paths are relative to the language's docs/ dir.
+    Challenge ids, CSS classes, shape names and numbers stay as they are."""
+    root = FR_ROOT if lang == "fr" else ZH_ROOT
+    table = load_module(root / "lab_strings.py", f"lab_strings_{lang}")
     missing = []
     files: dict[str, str] = {}
-    for rel, en, fr in table.STRINGS:
+    for rel, en, other in table.STRINGS:
         path = out / rel
         text = files.get(rel) or path.read_text(encoding="utf-8")
         if en not in text:
             missing.append(f"{rel}: {en[:70]}")
             continue
-        files[rel] = text.replace(en, fr)
+        files[rel] = text.replace(en, other)
     if missing:
-        die("French lab strings not found (the lab changed in eda-learning?). Update "
-            "i18n/fr/lab_strings.py:\n  " + "\n  ".join(missing))
+        die(f"{lang} lab strings not found (the lab changed in eda-learning?). Update i18n/{lang}/lab_strings.py:\n  "
+            + "\n  ".join(missing))
     for rel, text in files.items():
         (out / rel).write_text(text, encoding="utf-8")
 
-    # The lab's own strings module: one file carries STRINGS.en and STRINGS.fr. Check they have the same shape,
-    # then patch the French copy's default language and its quoted button names (lab_strings.JS_PATCH).
+
+def patch_lab_strings(out: Path, lang: str) -> None:
+    """The lab's own strings module: one file carries STRINGS.en and STRINGS.fr (from the clone). Inject the
+    site-owned ZH copy (i18n/zh/lab_strings_zh.json) so every built copy holds en/fr/zh with the same shape
+    (tools/strings_shape.mjs checks all three), and patch DEFAULT_LANG to this page's language. The lab UI file
+    (single-layer-edge-pair.js) also learns ?lang=fr|zh. Finally apply the language's JS_PATCH (the clone's
+    translated texts quote the English chrome buttons; the site translates the chrome, so the site's copy quotes
+    the translated buttons). The clone's files are never edited."""
+    root = FR_ROOT if lang == "fr" else ZH_ROOT
+    table = load_module(root / "lab_strings.py", f"lab_strings_{lang}") if lang != "en" else None
     strings_js = out / "tools" / TOOL / STRINGS_JS
+    lab_js = out / "tools" / TOOL / f"{TOOL}.js"
     if not shutil.which("node"):
         die("node is needed to check the lab's strings module")
+    text = strings_js.read_text(encoding="utf-8")
+    if f'export const DEFAULT_LANG = "{lang}";' not in text:
+        en = 'export const DEFAULT_LANG = "en";'
+        if en not in text:
+            die(f"{lang} strings-module patch not found (the lab changed in eda-learning?): {en[:70]}")
+        text = text.replace(en, f'export const DEFAULT_LANG = "{lang}";')
+    # inject the ZH copy just before the closing brace of STRINGS (the file ends with "};\n")
+    zh = json.loads((ZH_ROOT / "lab_strings_zh.json").read_text(encoding="utf-8"))
+    i = text.rfind("\n};")
+    if i == -1 or "  zh: " in text:
+        die(f"{STRINGS_JS} does not end with the expected STRINGS closing brace")
+    text = text[:i] + "\n  zh: " + json.dumps(zh, ensure_ascii=False, indent=2) + ",\n};" + text[i + 3:]
+    if table:
+        for en, other in table.JS_PATCH:
+            if en not in text:
+                die(f"{lang} strings-module patch not found (the lab changed in eda-learning?): {en[:70]}")
+            text = text.replace(en, other)
+    strings_js.write_text(text, encoding="utf-8")
+    # the lab UI: accept ?lang=fr and ?lang=zh (DEFAULT_LANG covers the page's own language)
+    lab = lab_js.read_text(encoding="utf-8")
+    en = 'const LANG = new URLSearchParams(location.search).get("lang") === "fr" ? "fr" : DEFAULT_LANG;'
+    if en not in lab:
+        die(f"{lang} lab UI patch not found (the lab changed in eda-learning?): {en[:70]}")
+    lab = lab.replace(en, 'const q = new URLSearchParams(location.search).get("lang");\n'
+                           'const LANG = q === "fr" || q === "zh" ? q : DEFAULT_LANG;')
+    lab_js.write_text(lab, encoding="utf-8")
     check = subprocess.run(["node", str(HERE / "tools/strings_shape.mjs"), str(strings_js)], capture_output=True, text=True)
     if check.returncode:
-        die(f"{STRINGS_JS} does not hold same-shape EN and FR copies (the lab changed in eda-learning?):\n{check.stdout}{check.stderr}")
-    text = strings_js.read_text(encoding="utf-8")
-    patches = [("export const DEFAULT_LANG = \"en\";", "export const DEFAULT_LANG = \"fr\";")] + list(table.JS_PATCH)
-    for en, fr in patches:
-        if en not in text:
-            die(f"French strings-module patch not found (the lab changed in eda-learning?): {en[:70]}")
-        text = text.replace(en, fr)
-    strings_js.write_text(text, encoding="utf-8")
+        die(f"{STRINGS_JS} does not hold same-shape EN, FR and ZH copies (the lab changed in eda-learning?):\n"
+            f"{check.stdout}{check.stderr}")
 
 
 # ---------------------------------------------------------------- page
@@ -316,9 +373,12 @@ def build_language(repo: Path, out: Path, lang: str, base: str) -> dict:
     """Build one language into `out`. `base` is the path from `out` to the shared docs/ root."""
     t = LANGS[lang]
     en_module = repo / MODULE_REL
-    transcript = en_module / "transcript.md" if lang == "en" else FR_MODULE / "transcript.md"
-    examples_md = en_module / "EXAMPLES.md" if lang == "en" else FR_ROOT / "EXAMPLES.md"
-    quiz_path = en_module / "quiz.json" if lang == "en" else FR_ROOT / "quiz.json"
+    if lang == "en":
+        transcript, examples_md, quiz_path = en_module / "transcript.md", en_module / "EXAMPLES.md", en_module / "quiz.json"
+    elif lang == "fr":
+        transcript, examples_md, quiz_path = FR_MODULE / "transcript.md", FR_ROOT / "EXAMPLES.md", FR_ROOT / "quiz.json"
+    else:
+        transcript, examples_md, quiz_path = ZH_MODULE / "transcript.md", ZH_ROOT / "EXAMPLES.md", ZH_ROOT / "quiz.json"
 
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy2(transcript, out / "transcript.md")
@@ -335,11 +395,16 @@ def build_language(repo: Path, out: Path, lang: str, base: str) -> dict:
         lab_img = (f'<a href="tools/{TOOL}/index.html"><img src="img/lab-starter.webp" loading="lazy" '
                    f'alt="{esc(t["lab_img_alt"])}"></a>')
 
-    # Browser lab (French copy is translated).
-    other_lab = (f"../../fr/tools/{TOOL}/index.html" if lang == "en" else f"../../../tools/{TOOL}/index.html")
-    copy_lab(repo, out, t, other_lab)
-    if lang == "fr":
-        translate_lab(out)
+    # Browser lab (the fr and zh copies are translated; every copy gets the trilingual strings module).
+    copy_lab(repo, out, t, lang)
+    if lang != "en":
+        translate_lab(out, lang)
+    patch_lab_strings(out, lang)
+
+    # Trilingual switcher: EN | FR | 中文, strict relative hrefs from this page (GitHub Pages subpath safe).
+    langs_nav = (f'<nav class="langs" aria-label="{t["langs_label"]}">' + "".join(
+        f'<a href="{base}{LANG_DIR[l]}index.html" hreflang="{l}" lang="{l}"'
+        f'{" class=\"on\"" if l == lang else ""}>{LANG_LABEL[l]}</a>' for l in ("en", "fr", "zh")) + "</nav>")
 
     nav_lessons, lessons = lessons_html(t, out)
     files = "\n".join(f'<a href="{base}{f}" download><code>{Path(f).name}</code><small>{esc(d)}</small></a>'
@@ -347,6 +412,7 @@ def build_language(repo: Path, out: Path, lang: str, base: str) -> dict:
     fill = {k: v for k, v in t.items() if isinstance(v, str)}
     fill.update({
         "base": base,
+        "LANGS_NAV": langs_nav,
         "quiz_intro": t["quiz_intro"].format(n=len(quiz["items"])),
         "NAV_LESSONS": nav_lessons, "LESSONS": lessons, "LAB_IMG": lab_img,
         "LAB_ITEMS": "\n".join(f"<li>{esc(x)}</li>" for x in t["lab_items"]),
@@ -397,7 +463,9 @@ def main() -> int:
         if (keep / rel).is_dir():
             (out / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(keep / rel), str(out / rel))
-    report = {"en": build_language(repo, out, "en", ""), "fr": build_language(repo, out / "fr", "fr", "../")}
+    report = {"en": build_language(repo, out, "en", ""),
+              "fr": build_language(repo, out / "fr", "fr", "../"),
+              "zh": build_language(repo, out / "zh", "zh", "../")}
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file()) / 1e6
     for lang, r in report.items():
         print(f"[{lang}] lesson player: {'yes' if r['lessons'] else 'not built yet (section hidden)'}, lab screenshot: {'yes' if r['image'] else 'no'}")

@@ -3,7 +3,7 @@
 Module `courses/learn_pattern_matching/module01-03-single-layer-edge-pair` and tool
 `platform/tools/single-layer-edge-pair` of [yongfu-li/eda-learning](https://github.com/yongfu-li/eda-learning),
 upgraded in the teacher clone `eda-learning-lab03` (uncommitted, on `main`) and published by this site repo in
-English and French. Lab number: **Lab 03** (verified from the lab page crumb; module01-03 = Lab 03 because Lab 01
+English, French and Chinese (the ZH layer was completed in a later pass; see the Tests table). Lab number: **Lab 03** (verified from the lab page crumb; module01-03 = Lab 03 because Lab 01
 is the intro). The site is **lessons only**: no slide video and no deck — five animated lessons, the browser lab,
 Track A, the quiz and the transcript. Every number below was printed by running code on 2026-12-21 (checker, node,
 Playwright, the site tests, ffprobe on the built audio); the stage-by-stage record is in
@@ -19,7 +19,7 @@ Playwright, the site tests, ffprobe on the built audio); the stage-by-stage reco
 | Golden checker | none (`examples/` held only `tiny_patterns.json`) | `examples/single_layer_edge_pair_check.py`: **69 PASS, 0 FAIL, 0 DELTA, 0 SKIP**; `--vs-node` **87 PASS, 0 DELTA** (15 match probes identical JS-vs-Python + hardcoded STARTER/RULES/CHIP diffed against the JSON); 6 deliberately wrong implementations in `examples/wrong/` all FAIL with exit 1 |
 | Example instances | 1 (`tiny_patterns.json`) | + 6 trap instances `examples/ex_*.json`, each flipping exactly one idea (touching violates · y-touching is not a neighbor · equality passes · pair order + [left,right] · layer filter/no-rule layer · the limit flips verdicts), all carrying **min_space only** (N+1 ban) |
 | Browser lab | 24 lines, 8 challenges, **8/8 auto-pass with zero learner edits** (Gate 0, empirical); N+1 widgets for Labs 04–10 injected by the shared framework | Rewritten as pure model + strings + UI on `createChallengeLab` (deliberately **not** `createInteractivePatternLab`): **10 challenges**, learner build artifact = the recorded marker list (pick → measure → record), every check behind a `userActed` gate, **0 pass on load / Start / Reset / reveal**; 5 pedagogy widgets as pure views (min_space slider + flip badge, pair trace table, match replay stepper, live rule checklist, hatched keep-out zones) |
-| Site | none | EN + FR GitHub Pages site, lessons only: 5 animated lessons (EN/FR voices, EN/FR/ZH subtitles, one player per language), the browser lab, Track A (checker + example files), the 8-item quiz, the full transcript, Light/Dark theme toggle synced into the lab and the lesson player |
+| Site | none | EN + FR + ZH GitHub Pages site, lessons only: 5 animated lessons (EN/FR/ZH voices, cross-language subtitles, one player per language), the browser lab in three languages (same-shape `STRINGS.en/.fr/.zh`, 0/N anti-gaming in every language), Track A (checker + example files), the 8-item quiz, the full transcript, Light/Dark theme toggle synced into the lab and the lesson player, and an `EN | FR | 中文` switcher on every shell, lab page and player (strict relative links, GitHub Pages subpath safe) |
 
 ## Concepts taught
 
@@ -58,39 +58,42 @@ Not touched: `common/`, `platform/assets/*`, other modules, `courses/learn_patte
 ### This site repo
 
 `build_site.py`, `site_src/` (page template, CSS, quiz script, self-hosted fonts, lab screenshots),
-`i18n/strings.py`, `i18n/fr/` (French transcript, EXAMPLES.md, quiz.json, `lab_strings.py`),
-`i18n/zh/module01-03-single-layer-edge-pair/transcript.md` (subtitles only),
+`i18n/strings.py` (EN + FR + ZH), `i18n/fr/` (French transcript, EXAMPLES.md, quiz.json, `lab_strings.py`),
+`i18n/zh/` (Chinese transcript, EXAMPLES.md, quiz.json, `lab_strings.py`, `lab_strings_zh.json` — the site-owned
+ZH copy of the lab's strings module),
 `tools/{test_site.py, test_lab_site.py, check_sentences.py, strings_shape.mjs, capture_lab.py}`,
-`lessons/part-1..5/` (one `storyboard.json` + `README.md` + checker `--json` data per part), `build/lessons/`
-(voice-build artifacts), `docs/` (the built site, EN + `docs/fr/`), `ai-workflow/README.md` (this record's
-companion). Outside every repo: `../../tools/lab03-notes/` (Gate 0 audit + probes, `LESSON_PLANS.md`,
+`lessons/part-1..5/` (one `storyboard.json` with EN + FR + ZH texts and anchors + `README.md` + checker `--json`
+data per part), `build/lessons/` (voice-build artifacts), `docs/` (the built site, EN + `docs/fr/` + `docs/zh/`),
+`ai-workflow/README.md` (this record's companion). Outside every repo: `../../tools/lab03-notes/` (Gate 0 audit + probes, `LESSON_PLANS.md`,
 `stage3_facts.py`, logs, `UPGRADE_NOTES.md`).
 
 ## The five animated lessons
 
 One interactive page per part (`docs/lessons/part-N/`, `docs/fr/lessons/part-N/`) plus one player listing all
-five (`docs/lessons/index.html`, `docs/fr/lessons/index.html`), built with the `lesson-animator` skill v5.9
-**`pattern` scene**: layered rectangles on the chip floor, gap-measurement overlays with verdict badges, marker
-badges + counter, pair try-it bench, word-timed text, mid-part Pause & Predict cards and a part-end "Pause and
-guess" card. One storyboard per part (`lessons/part-N/storyboard.json`) drives EN and FR; ZH is subtitles-only
-(`subs-zh.json` against the EN timing). Every part replays the checker's `--json` data (`--data`, `rules` scoped
+five (`docs/lessons/index.html`, `docs/fr/lessons/index.html`, `docs/zh/lessons/index.html`), built with the
+`lesson-animator` skill v5.9 **`pattern` scene**: layered rectangles on the chip floor, gap-measurement overlays
+with verdict badges, marker badges + counter, pair try-it bench, word-timed text, mid-part Pause & Predict cards
+and a part-end "Pause and guess" card. One storyboard per part (`lessons/part-N/storyboard.json`) drives EN, FR
+and ZH (every text and anchor carries a `zh` key; CJK anchors resolve exactly like Latin ones — `norm()` keeps
+Han characters). Every part replays the checker's `--json` data (`--data`, `rules` scoped
 to **min_space only** — space-only keys, no `width` key, no Width bench mode, per the N+1 ban) and the engine's
 both-ways marker check passes (`window.__lesson.pattern.dataDiffer = 0` on every built page).
 
-- Voices: **`en-US-AndrewMultilingualNeural`** (EN) and **`fr-FR-RemyMultilingualNeural`** (FR), both
-  `--rate=-4%` (edge-tts, word-exact WordBoundary timings — `"words": "exact"` in the timing file of every part,
-  both languages). ZH has no voice: subtitles only.
+- Voices: **`en-US-AndrewMultilingualNeural`** (EN), **`fr-FR-RemyMultilingualNeural`** (FR) and
+  **`zh-CN-YunxiNeural`** (ZH), all `--rate=-4%` (edge-tts, word-exact WordBoundary timings — `"words": "exact"`
+  in the timing file of every part, all three languages; per-sentence cache in `.cache/voice/` and
+  `.cache/voice/zh/`). Every built page carries the other two languages as subtitle tracks.
 
 ## Part lengths (ffprobe on the built audio, Stage 6, 2026-12-21)
 
-| Part | Title | Sentences | Slides | EN | FR |
-|---|---|---|---|---|---|
-| 1 | How close is too close? | 27 | 1–5 | 107.3 s | 114.9 s |
-| 2 | Who is a neighbor? | 30 | 6–11 | 120.2 s | 132.2 s |
-| 3 | The verdict and the marker | 28 | 12–17 | 113.7 s | 123.5 s |
-| 4 | Traps and the trade-off | 28 | 18–23 | 111.9 s | 122.2 s |
-| 5 | Your turn, and what comes next | 29 | 24–29 | 124.6 s | 136.0 s |
-| | **Total** | **142** | 29 | **577.7 s (~9.6 min)** | **628.8 s (~10.5 min)** |
+| Part | Title | Sentences | Slides | EN | FR | ZH |
+|---|---|---|---|---|---|---|
+| 1 | How close is too close? | 27 | 1–5 | 107.3 s | 114.9 s | 118.0 s |
+| 2 | Who is a neighbor? | 30 | 6–11 | 120.2 s | 132.2 s | 132.9 s |
+| 3 | The verdict and the marker | 28 | 12–17 | 113.7 s | 123.5 s | 127.5 s |
+| 4 | Traps and the trade-off | 28 | 18–23 | 111.9 s | 122.2 s | 123.6 s |
+| 5 | Your turn, and what comes next | 29 | 24–29 | 124.6 s | 136.0 s | 136.5 s |
+| | **Total** | **142** | 29 | **577.7 s (~9.6 min)** | **628.8 s (~10.5 min)** | **638.5 s (~10.6 min)** |
 
 ## Challenges and how they were solved (Gate 0 findings, all closed)
 
@@ -111,14 +114,16 @@ both-ways marker check passes (`window.__lesson.pattern.dataDiffer = 0` on every
 
 ## Tests
 
-Stage 6 runs (2026-12-21; site served with `serve.py docs 8090` on 127.0.0.1, server stopped after):
+Stage 6 runs (2026-12-21) and the ZH-layer pass (site served with `serve.py docs 8090` on 127.0.0.1, server
+stopped after):
 
 | Test | Command | Result |
 |---|---|---|
 | Sentences EN / FR / ZH | `tools/check_sentences.py` (runs first in the build) | 29 slides; EN 142, FR 142, ZH 142; clean |
 | Site build | `~/eda-venv/bin/python build_site.py --repo ../eda-learning-lab03` | built `docs/` (13.3 MB); lesson player yes, lab screenshot yes, both languages |
-| Site | `tools/test_site.py` | **197 checks, 0 failed** (en 92, fr 92, static 13) — includes the player (5 of 5 parts) and, per lesson page × language: no console error, `errors` empty, `pattern.dataDiffer = 0`, subtitles menu (other language + 中文), Sounds button, audio 200, 0 external requests |
-| Lab on the built site | `tools/test_lab_site.py` | **174 ok, 0 FAIL** (en 87, fr 87: 10 positive, 43 negative anti-gaming each, plus page/metrics/widget checks; widget purity; 0 console errors) |
+| Site | `tools/test_site.py` | **324 checks, 0 failed** (en 99, fr 99, zh 99, static 27) — includes the player (5 of 5 parts per language), the trilingual switcher on every shell/lab/player (hash kept, lands on the right language), per lesson page × language: no console error, `errors` empty, `pattern.dataDiffer = 0`, subtitles menu (all three languages), Sounds button, audio 200, 0 external requests; static: same-shape en/fr/zh strings in every lab copy, per-language `DEFAULT_LANG`, translated chrome and level names, normalized quiz ×3, no root-absolute href/src/data-base (GitHub Pages subpath) |
+| Lab on the built site | `tools/test_lab_site.py` | **261 ok, 0 FAIL** (en 87, fr 87, zh 87: 10 positive, 43 negative anti-gaming each, plus page/metrics/widget checks; widget purity; 0 console errors) |
+| Lessons | `check_lesson.py` on all 15 built part pages | **0 errors, 0 warnings** (en/fr/zh × 5 parts; claims match the lab rules, pattern data all equal, ZH anchors resolve, checkpoints inside the audio) |
 | Module checker (clone, re-run at Stage 6) | `~/eda-venv/bin/python -B examples/single_layer_edge_pair_check.py` | **69 PASS, 0 FAIL, 0 DELTA, 0 SKIP** |
 
 Earlier stages (recorded in UPGRADE_NOTES.md): checker `--vs-node` 87 PASS 0 DELTA; 6 wrong implementations all
@@ -126,7 +131,8 @@ exit 1; `stage3_facts.py` 57 PASS (every spoken number recomputed); `lint_transc
 `test_model_vs_checker.py` 161 PASS (incl. 5/5 tampers caught); clone `test_lab_playwright.py` 85 PASS.
 
 **Still to do by the user:** play a part in Firefox/Chrome, switch voice and subtitles mid-part, let the next
-part start by itself, and have a native reader review the ZH subtitles before publishing.
+part start by itself, and have a native reader review the ZH transcript and ZH UI strings before publishing
+(the ZH transcript carries the machine-translation notice).
 
 ## Findings for the teacher
 

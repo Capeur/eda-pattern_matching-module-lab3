@@ -17,7 +17,8 @@ import { drawPatternMatching, hitShape } from "../../assets/pattern-matching-cor
 import * as M from "./single-layer-edge-pair-lab-model.js";
 import { STRINGS, DEFAULT_LANG } from "./single-layer-edge-pair-strings.js";
 
-const LANG = new URLSearchParams(location.search).get("lang") === "fr" ? "fr" : DEFAULT_LANG;
+const q = new URLSearchParams(location.search).get("lang");
+const LANG = q === "fr" || q === "zh" ? q : DEFAULT_LANG;
 const S = STRINGS[LANG];
 
 /** Fill a "{placeholder}" template from a map (numbers come from the model, not the strings). */

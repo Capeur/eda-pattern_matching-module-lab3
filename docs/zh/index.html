@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 03 — 单层边对（间距）· EDA 图案匹配</title>
+  <meta name="description" content="EDA 图案匹配课程的 Lab 03：同一层上两个图形之间的 min_space 规则，用五个简短的动画课讲述，附交互式浏览器实验、Python 检查器和测验。">
+  <link rel="alternate" hreflang="en" href="../index.html">
+  <link rel="alternate" hreflang="fr" href="../fr/index.html">
+  <link rel="alternate" hreflang="zh" href="../zh/index.html">
+  <link rel="preload" href="../fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../page.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <span class="crumb">EDA 图案匹配 · <strong>Lab 03</strong></span>
+      <nav class="toc" aria-label="本页目录">
+        <a href="#lessons">课程</a>
+        <a href="#lab">交互实验</a>
+        <a href="#implement">实现</a>
+        <a href="#quiz">测验</a>
+        <a href="#transcript">文稿</a>
+        <nav class="langs" aria-label="语言"><a href="../index.html" hreflang="en" lang="en">EN</a><a href="../fr/index.html" hreflang="fr" lang="fr">FR</a><a href="../zh/index.html" hreflang="zh" lang="zh" class="on">中文</a></nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" data-dark="深色" data-light="浅色" aria-label="切换浅色 / 深色主题" title="浅色 / 深色主题（记住；也适用于课程和实验）">深色</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="hero">
+        <p class="eyebrow">Lab 03 · 图案匹配</p>
+        <h1>单层边对（间距）</h1>
+        <p class="lead">五个矩形分布在一块小芯片的三层上。间距规则规定同一层上两个图形可以多近：测量它们相对边之间的间距，与该层的限制比较，并在间距低于限制时记录一个标记。本实验用五个简短的课程讲述这个故事，然后让你自己测量、记录和检查。</p>
+      </div>
+    </div>
+
+    <section id="lessons">
+    <div class="wrap wrap-wide">
+      <div class="card lessons-head">
+        <h2>动画课程</h2>
+        <p>五个简短的课程，在浏览器中实时绘制，由语音讲述。第一个会自动加载，下一个会自动开始；出现问题时暂停并猜一猜。语音跟随本页语言，每节课下方的字幕菜单还提供另外两种语言。</p>
+      </div>
+      <div class="card lessons-card">
+        <iframe class="lesson-player" src="lessons/index.html" title="动画课程" allow="autoplay" style="width:100%;border:0;min-height:700px"></iframe>
+      </div>
+      <script>
+addEventListener("message", (e) => { const f = document.querySelector(".lesson-player");
+  if (f && e.source === f.contentWindow && e.data && e.data.lessonPlayer && e.data.ev === "height") f.style.height = e.data.h + 16 + "px"; });
+      </script>
+    </div>
+  </section>
+
+    <div class="wrap">
+    <section id="lab">
+      <h2>交互实验</h2>
+      <div class="card lab-grid">
+        <a href="tools/single-layer-edge-pair/index.html"><img src="img/lab-starter.webp" loading="lazy" alt="单层边对浏览器实验：带五个图形的芯片、间距测量器和挑战面板"></a>
+        <div>
+          <p>在浏览器中直接运行和玩耍：</p>
+          <ul>
+            <li>在芯片上选择两个图形（或使用它们的按钮）：测量器显示它们相对边之间的间距和判定徽章——通过或违规。</li>
+<li>自己记录标记：十个挑战检查你记录的列表，从不检查一个替你运行匹配的按钮。</li>
+<li>拖动 min_space 滑块，看判定翻转；阅读成对追踪表、匹配回放步进器和实时规则检查列表。</li>
+<li>加载时、从预设或从学习揭示都不会通过——画布上的斜线排除带显示了规则。</li>
+          </ul>
+          <p>十个挑战，从入门到挑战，检查你构建的结果，而不是你按的按钮。每个标记都来自你自己的测量，操作之后的编辑会取消该操作的学分。</p>
+          <div class="btns"><a class="btn primary" href="tools/single-layer-edge-pair/index.html">打开实验</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="implement">
+      <h2>实现（A 路径）</h2>
+      <p>自己编写 <code>projects_overlap</code>、<code>horiz_gap</code> 和 <code>match_space</code>，根据编写的规则，并与基准结果核对。下面的命令在 <a href="https://github.com/yongfu-li/eda-learning">课程仓库</a>中运行，从 <code>courses/learn_pattern_matching/module01-03-single-layer-edge-pair/</code>。</p>
+      <div class="files">
+        <a href="../examples/tiny_patterns.json" download><code>tiny_patterns.json</code><small>标准芯片：三层上的五个图形，带 min_space 规则</small></a>
+<a href="../examples/single_layer_edge_pair_check.py" download><code>single_layer_edge_pair_check.py</code><small>基准自检；--impl 检查你的代码，--vs-node 与 JavaScript 比较，--json 供课程使用</small></a>
+<a href="../examples/ex_touching.json" download><code>ex_touching.json</code><small>相接违反：间距 0 低于限制</small></a>
+<a href="../examples/ex_ytouch.json" download><code>ex_ytouch.json</code><small>y 方向相接不算邻居：没有严格重叠，没有间距</small></a>
+<a href="../examples/ex_equal_limit.json" download><code>ex_equal_limit.json</code><small>间距恰好等于限制时通过</small></a>
+<a href="../examples/ex_multi_pair.json" download><code>ex_multi_pair.json</code><small>成对顺序和标记图形 [左, 右]</small></a>
+<a href="../examples/ex_cross_layer.json" download><code>ex_cross_layer.json</code><small>层过滤先执行：跨层永远不组成对</small></a>
+<a href="../examples/ex_limit_flip.json" download><code>ex_limit_flip.json</code><small>限制翻转判定：min_space 4 给出两个标记</small></a>
+      </div>
+      <div class="card md">
+        <h1>示例 — Lab 03：单层边对（间距）</h1>
+<p><strong>目标。</strong> 给定命名层上的矩形和每层的 <code>min_space</code> 规则，找出所有<strong>同层邻居图形</strong>中相对的竖直边距离小于限制的每一对，
+并为每个违规对产生一个<strong>间距标记</strong>。在标准芯片上（<code>examples/tiny_patterns.json</code>，实验 02 中引入——正如你在实验 02 中所见，
+每个矩形都有四条边）答案恰好是<strong>一个</strong>标记：<code>{A, B}</code>，间距 <strong>1</strong>，限制 <strong>2</strong>。</p>
+<p>以下所有内容都由检查器产生；你自己运行：</p>
+<pre><code class="language-bash">python3 examples/single_layer_edge_pair_check.py --show        # 每个表，带完整细节
+python3 examples/single_layer_edge_pair_check.py --vs-node     # + 与 JS 核心 0-DELTA 一致性
+</code></pre>
+<h2>API（要实现什么）</h2>
+<pre><code class="language-python">def projects_overlap(a, b) -&gt; bool:
+    &quot;&quot;&quot;严格的 y 区间重叠：a['y0'] &lt; b['y1'] and b['y0'] &lt; a['y1']。
+    Y 相接（b['y0'] == a['y1']）不是重叠。&quot;&quot;&quot;
+
+def horiz_gap(a, b) -&gt; int | None:
+    &quot;&quot;&quot;相对的竖直边之间的间距；y 投影错开时为 None。
+    a 在 b 左边时为 b.x0 - a.x1（a.x1 &lt;= b.x0）；否则取镜像；
+    x 相接或 x 重叠时为 0。&quot;&quot;&quot;
+
+def match_space(shapes, min_space, layer=&quot;M1&quot;) -&gt; list[dict]:
+    &quot;&quot;&quot;`layer` 上所有间距标记（见下面的确切规则）。&quot;&quot;&quot;
+</code></pre>
+<p>图形是 <code>{"id", "layer", "x0", "y0", "x1", "y1"}</code> 字典（整数坐标——检查器拒绝非整数输入）。<code>min_space</code> 把层名映射到限制，
+例如 <code>{"M1": 2, "M2": 2}</code>。用 <code>python3 examples/single_layer_edge_pair_check.py --impl my_impl.py</code> 检查你的文件；
+缺失的函数会报告为 <code>SKIP</code>。</p>
+<h2>确切规则</h2>
+<ol>
+<li><strong>层过滤先行。</strong> 只有 <code>layer ==</code> 所请求层的图形才会被配对；跨层对永远不组成。没有 <code>min_space</code> 规则的层产生 <code>[]</code>（跳过）。</li>
+<li><strong>对的顺序。</strong> 对按输入顺序迭代（<code>i &lt; j</code>），在该层的图形中按输入顺序。</li>
+<li><strong>候选对。</strong> y 投影必须<strong>严格</strong>重叠：<code>a.y0 &lt; b.y1 and b.y0 &lt; a.y1</code>。Y 相接不是重叠，所以 y 相接的图形<strong>不是邻居</strong>。</li>
+<li><strong>间距。</strong> 没有 y 重叠时 <code>horiz_gap</code> 返回 <code>None</code>；a 在 b 左边时（<code>a.x1 &lt;= b.x0</code>）为 <code>b.x0 - a.x1</code>；否则取镜像；
+   <strong>x 相接或 x 重叠时为 0</strong>。</li>
+<li><strong>判定。</strong> 只有当 <code>gap &lt; min_space[layer]</code> 时才产生标记——<strong>严格</strong>：间距恰好等于限制时<strong>通过</strong>。由于相接给出间距 0
+   且 <code>0 &lt; limit</code>，<strong>相接违反</strong>。</li>
+<li><strong>标记图形。</strong> 按 <code>x0</code> 排序为 <code>[左, 右]</code>（平局：输入顺序），与输入顺序无关。</li>
+<li><strong>标记模式。</strong> <code>{"type": "space", "layer": layer, "shapes": [left, right], "value": gap, "limit": min_space[layer]}</code>；
+   标记<strong>列表</strong>跟随输入对顺序（<code>i &lt; j</code>）。</li>
+</ol>
+<h2>伪代码</h2>
+<pre><code class="language-text">match_space(shapes, min_space, layer):
+    limit = min_space[layer]                      # 该层没有规则 -&gt; []
+    if limit is missing: return []
+    layer_shapes = shapes on `layer`, in input order
+    markers = []
+    for i, a in enumerate(layer_shapes):
+        for b in layer_shapes[i+1:]:              # 输入对顺序 (i &lt; j)
+            if not (a.y0 &lt; b.y1 and b.y0 &lt; a.y1): # 严格 y 重叠；y 相接被排除
+                continue
+            gap = b.x0 - a.x1  if a.x1 &lt;= b.x0
+                else a.x0 - b.x1  if b.x1 &lt;= a.x0
+                else 0                            # x 相接 / x 重叠 -&gt; 0（违规）
+            if gap &lt; limit:                        # 严格：gap == limit 通过
+                left, right = by x0 (tie: input order)
+                markers.append({type: &quot;space&quot;, layer, shapes: [left, right],
+                                value: gap, limit: limit})
+    return markers
+</code></pre>
+<h2>基准表（从 <code>python3 examples/single_layer_edge_pair_check.py --show</code> 粘贴）</h2>
+<p>标准芯片（<code>tiny_patterns.json</code>）：A M1 (2,2)-(10,6) · B M1 (11,2)-(15,5) · D M1 (18,2)-(19,8) ·
+C M2 (4,8)-(14,12) · V VIA (5,3)-(7,5)；<code>min_space</code> {M1: 2, M2: 2}。</p>
+<table>
+<thead>
+<tr>
+<th>对（M1）</th>
+<th>y 重叠</th>
+<th>间距</th>
+<th>限制</th>
+<th>判定</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A–B</td>
+<td>严格是</td>
+<td>1</td>
+<td>2</td>
+<td><strong>标记</strong> 值 1</td>
+<td>1 &lt; 2（检查器 <code>gap/gap_ab</code>、<code>match/canonical_m1</code>）</td>
+</tr>
+<tr>
+<td>A–D</td>
+<td>严格是</td>
+<td>8</td>
+<td>2</td>
+<td>通过</td>
+<td>8 ≥ 2（<code>gap/gap_ad</code>）</td>
+</tr>
+<tr>
+<td>B–D</td>
+<td>严格是</td>
+<td>3</td>
+<td>2</td>
+<td>通过</td>
+<td>3 ≥ 2（<code>gap/gap_bd</code>）</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>表</th>
+<th>预期</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>match/canonical_m1</code></td>
+<td>恰好 1 个标记 <code>{type: space, layer: M1, shapes: [A, B], value: 1, limit: 2}</code></td>
+<td>只有 A–B 违规</td>
+</tr>
+<tr>
+<td><code>match/canonical_m2</code></td>
+<td><code>[]</code></td>
+<td>一个 M2 图形（C）：没有对</td>
+</tr>
+<tr>
+<td><code>match/canonical_via</code></td>
+<td><code>[]</code></td>
+<td>VIA 没有 <code>min_space</code> 规则：跳过</td>
+</tr>
+<tr>
+<td><code>match/canonical_m1_reversed</code></td>
+<td>同一个标记 <code>[A, B]</code></td>
+<td>反转输入什么都不改变（按 x0 的 [左, 右]）</td>
+</tr>
+<tr>
+<td><code>match/p1_touching</code></td>
+<td>1 个标记 <code>[P, Q]</code> 值 <strong>0</strong> 限制 2</td>
+<td>x 相接 → 间距 0 → 0 &lt; 2 违规</td>
+</tr>
+<tr>
+<td><code>match/p2_ytouch</code></td>
+<td><code>[]</code></td>
+<td>y 相接（Q.y0 == P.y1）不是严格重叠；间距 1 从未测量</td>
+</tr>
+<tr>
+<td><code>match/p3_equal_limit</code></td>
+<td><code>[]</code></td>
+<td>间距 2 == 限制 2 通过（严格 <code>&lt;</code>）</td>
+</tr>
+<tr>
+<td><code>match/p4_reversed</code></td>
+<td>1 个标记 <code>[L, R]</code> 值 1</td>
+<td>输入顺序 [R, L] 仍产生 [左, 右]</td>
+</tr>
+<tr>
+<td><code>match/p5_multi_pair</code></td>
+<td>2 个标记 <code>[S1,S2]</code> v1 然后 <code>[S2,S3]</code> v1</td>
+<td>列表顺序 = 输入对顺序 (i&lt;j)</td>
+</tr>
+<tr>
+<td><code>match/p6_cross_m1</code> / <code>p6_cross_m2</code></td>
+<td><code>[]</code> / <code>[]</code></td>
+<td>重叠的 A（M1）× C（M2）跨层永远不配对</td>
+</tr>
+<tr>
+<td><code>match/p7_no_rule</code></td>
+<td><code>[]</code></td>
+<td>没有规则的层被跳过</td>
+</tr>
+<tr>
+<td><code>match/p8_x_overlap</code></td>
+<td>1 个标记 <code>[A, X]</code> 值 0</td>
+<td>x 重叠也给出间距 0 → 违规</td>
+</tr>
+<tr>
+<td><code>match/p9_disjoint_y</code></td>
+<td><code>[]</code></td>
+<td>y 投影不相交 → 没有相对边对</td>
+</tr>
+</tbody>
+</table>
+<p>额外的示例文件（每个恰好翻转一个想法；都在 <code>examples/</code> 中）：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>想法</th>
+<th>检查器结果（M1）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ex_touching.json</code></td>
+<td>相接违反</td>
+<td>1 个标记 <code>[P,Q]</code> 值 0 限制 2</td>
+</tr>
+<tr>
+<td><code>ex_ytouch.json</code></td>
+<td>y 相接不是邻居</td>
+<td><code>[]</code>（间距 1 本会违规）</td>
+</tr>
+<tr>
+<td><code>ex_equal_limit.json</code></td>
+<td>相等通过</td>
+<td><code>[]</code>（间距 2 == 限制 2）</td>
+</tr>
+<tr>
+<td><code>ex_multi_pair.json</code></td>
+<td>对顺序 + [左, 右]</td>
+<td>2 个标记 <code>[S1,S2]</code> v1、<code>[S2,S3]</code> v1</td>
+</tr>
+<tr>
+<td><code>ex_cross_layer.json</code></td>
+<td>层过滤先行</td>
+<td>M1 <code>[]</code>（A–B 间距 4 通过），M2 <code>[]</code>，VIA <code>[]</code>（无规则）</td>
+</tr>
+<tr>
+<td><code>ex_limit_flip.json</code></td>
+<td>限制翻转判定</td>
+<td>min_space 4 → 2 个标记 <code>[A,B]</code> v1、<code>[B,D]</code> v3</td>
+</tr>
+</tbody>
+</table>
+<p>min_space 权衡（滑块的想法），标准 M1 图形，来自 <code>sweep/limit_sweep</code>：</p>
+<table>
+<thead>
+<tr>
+<th>min_space</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标记</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>（间距是 1、8、3：一对恰好当它的间距 &lt; 限制时违规。）</p>
+<h2>试试这些</h2>
+<pre><code class="language-bash"># 带完整细节的全部自检
+python3 examples/single_layer_edge_pair_check.py --show
+
+# 检查你自己的实现（SKIP = 函数尚未编写）
+python3 examples/single_layer_edge_pair_check.py --impl my_impl.py
+
+# 与浏览器实验的 JavaScript 核心 0-DELTA 一致性（需要 node）
+python3 examples/single_layer_edge_pair_check.py --vs-node
+
+# lesson-animator pattern 场景的数据文件（Stage 5b --data 输入）
+python3 examples/single_layer_edge_pair_check.py --json &gt; /tmp/pattern-data.json
+python3 examples/single_layer_edge_pair_check.py --json --data examples/ex_touching.json
+
+# 证明这些表会咬人：每个 wrong/ 文件都必须 FAIL（退出码 1）
+python3 examples/single_layer_edge_pair_check.py --impl examples/wrong/wrong_ytouch_counts.py
+python3 examples/single_layer_edge_pair_check.py --impl examples/wrong/wrong_constant_answer.py
+</code></pre>
+<p><code>examples/wrong/</code> 画廊——每个文件恰好破坏一条规则，检查器会抓住它：</p>
+<table>
+<thead>
+<tr>
+<th>错误文件</th>
+<th>缺陷</th>
+<th>抓住它的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wrong_ytouch_counts.py</code></td>
+<td>非严格 y 重叠 (<code>&lt;=</code>)</td>
+<td><code>p2_ytouch</code>、<code>ex_ytouch_m1</code>、<code>gap_ytouch</code>、<code>ov_ytouch</code>、测验 q6</td>
+</tr>
+<tr>
+<td><code>wrong_touching_passes.py</code></td>
+<td>跳过间距 0 的对</td>
+<td><code>p1_touching</code>、<code>p8_x_overlap</code>、<code>ex_touching_m1</code>、测验 q5</td>
+</tr>
+<tr>
+<td><code>wrong_equal_fails.py</code></td>
+<td><code>gap &lt;= limit</code> 产生</td>
+<td><code>p3_equal_limit</code>、<code>ex_equal_limit_m1</code>、<code>limit_sweep</code>、测验 q7</td>
+</tr>
+<tr>
+<td><code>wrong_input_order.py</code></td>
+<td>图形按输入顺序</td>
+<td><code>p4_reversed</code>、<code>canonical_m1_reversed</code>、测验 q8</td>
+</tr>
+<tr>
+<td><code>wrong_cross_layer.py</code></td>
+<td>没有层过滤</td>
+<td><code>canonical_m1</code>/<code>canonical_m2</code>（多余的 A–V 标记）、<code>p6_cross_*</code>、<code>ex_cross_*</code>、测验 q3</td>
+</tr>
+<tr>
+<td><code>wrong_constant_answer.py</code></td>
+<td>死记基准，输入被忽略</td>
+<td>20 个 match 表 + <code>limit_sweep</code> + 测验 q5–q8</td>
+</tr>
+</tbody>
+</table>
+<h2>starters 提示（问 <em>为什么</em>）</h2>
+<ul>
+<li>用一句话解释为什么 B–D（间距 3）不产生标记而 A–B（间距 1）产生。</li>
+<li>为什么 <code>ex_ytouch.json</code> 不产生标记，即使它的 x 间距是 1？</li>
+<li>为什么相接（间距 0）违反，而间距恰好等于限制时通过？</li>
+<li>当输入图形反转时，标记列表有什么变化——什么不变？</li>
+<li>在 <code>ex_limit_flip.json</code> 上，min_space 为 2、4 和 9 时哪些对违规？为什么？</li>
+</ul>
+<h2>下一个实验</h2>
+<p>间距规则比较<strong>两个</strong>图形。但一个图形也能自己违反规则——多薄才算太薄？
+实验 04 测量每个区域的最小跨度。</p>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2>测验</h2>
+      <p>8 个关于本实验的快速问题。为每个问题选择一个答案，然后检查。</p>
+      <div class="card quiz" id="quiz-root"
+           data-check="检查我的答案" data-reset="重置" data-pass="通过"
+           data-fail="再试一次" data-true="正确" data-false="错误"></div>
+      <script type="application/json" id="quiz-data">{"id": "module01-03-single-layer-edge-pair", "title": "Lab 03 quiz (zh)", "passing_score": 0.67, "items": [{"id": "q1", "type": "multiple_choice", "prompt": "在标准芯片上，M1 层上 A 和 B 之间的水平间距是多少？", "choices": ["1", "2", "0", "8"], "answer": 0, "explain": "A.x1 = 10 且 B.x0 = 11，y 投影严格重叠，所以间距是 11 - 10 = 1（检查器：gap/gap_ab）。"}, {"id": "q2", "type": "multiple_choice", "prompt": "标准芯片上 M1 层的 min_space 是多少？", "choices": ["2", "1", "3", "0"], "answer": 0, "explain": "tiny_patterns.json 的 rules 块设定 min_space M1 = 2（检查器：quiz/q2 从 JSON 重新计算）。"}, {"id": "q3", "type": "multiple_choice", "prompt": "match_space 为标准芯片的 M1 层返回多少个间距标记？", "choices": ["1", "0", "3", "2"], "answer": 0, "explain": "只有 A-B 违规（间距 1 < 2）；B-D 间距 3 和 A-D 间距 8 通过，所以恰好 1 个标记：{A,B} 值 1 限制 2（检查器：match/canonical_m1）。"}, {"id": "q4", "type": "multiple_choice", "prompt": "标准芯片上 M1 层 B 和 D 之间的水平间距是多少？", "choices": ["3", "1", "8", "2"], "answer": 0, "explain": "B.x1 = 15 且 D.x0 = 18，所以间距是 18 - 15 = 3；3 >= min_space 2 通过，所以这一对不产生标记（检查器：gap/gap_bd）。"}, {"id": "q5", "type": "multiple_choice", "prompt": "ex_touching.json：两个 M1 图形在 x 方向相接（间距 0）且 y 投影重叠，min_space 是 2。match_space 返回什么？", "choices": ["一个值 0 的标记", "无标记：相接被允许", "一个值 2 的标记", "无标记：没有 y 重叠"], "answer": 0, "explain": "horiz_gap 对 x 相接返回 0（不是 None）；标记测试是 gap < limit 且 0 < 2，所以相接违反：一个标记，值 0，限制 2（检查器：match/p1_touching、match/ex_touching_m1）。"}, {"id": "q6", "type": "multiple_choice", "prompt": "ex_ytouch.json：Q 的下边与 P 的上边相接（Q.y0 == P.y1）且 x 间距本会是 1；min_space 是 2。match_space 在 M1 上返回多少个标记？", "choices": ["0", "1", "2", "3"], "answer": 0, "explain": "y 重叠测试是严格的（a.y0 < b.y1 且 b.y0 < a.y1）；Q.y0 == P.y1 通不过它，所以图形不是邻居且不测量间距：0 个标记（检查器：match/p2_ytouch、match/ex_ytouch_m1）。"}, {"id": "q7", "type": "multiple_choice", "prompt": "ex_equal_limit.json：间距恰好是 2且 min_space 是 2。match_space 在 M1 上返回多少个标记？", "choices": ["0", "1", "2", "3"], "answer": 0, "explain": "只有当 gap < limit（严格）时才产生标记；间距 2 == 限制 2 通过，所以 0 个标记（检查器：match/p3_equal_limit、match/ex_equal_limit_m1）。"}, {"id": "q8", "type": "multiple_choice", "prompt": "你的代码按输入顺序 [R, L] 收到一个违规对（R 在 L 右边）。在标记中，shapes 列表是什么？", "choices": ["L 然后 R（按 x0 左边在前）", "R 然后 L（输入顺序）", "R 然后 R", "无标记"], "answer": 0, "explain": "标记图形无论输入顺序如何都按 x0 排序为 [左, 右]，所以标记读作 [L, R]（检查器：match/p4_reversed、match/canonical_m1_reversed）。"}]}</script>
+    </section>
+
+    <section id="transcript">
+      <details class="card transcript">
+        <summary>完整旁白文稿</summary>
+        <h3>多近才算太近？</h3><p>多近才算太近？这就是本实验要回答的问题。实验 02 给了你每个图形的每条边。现在我们比较两个图形相对的边。一对违规图形可能让整块芯片失败。学完之后，你就能自己测量间距并读取标记。</p>
+<h3>来自实验 02 的芯片</h3><p>这就是实验 02 里的那块芯片。五个矩形分布在三层上。A、B 和 D 在 M1 层，C 在 M2 层，V 是过孔。每一层都有自己的颜色，所以各层很容易区分。我们将每次比较 M1 层上的两个图形。</p>
+<h3>间距规则</h3><p>同一层上的图形必须保持距离。这条规则叫作最小间距。它为每一层设定一个最小间距。M1 层的最小间距是二。M2 层也是二。靠得太近的一对图形就违反规则。</p>
+<h3>相对的边</h3><p>看看 M1 层上的 A 和 B。它们并排放在一起。A 的右边面对 B 的左边。这就是这一对图形相对的边。它们之间的距离叫作间距。这个间距就是我们要测量的。</p>
+<h3>暂停猜一猜</h3><p>A 结束于十。B 开始于十一。间距很小，但有多小？暂停猜一猜：间距小于二，还是大于二？</p>
+<h3>更小：间距是一</h3><p>更小。A 和 B 之间的间距是一。不过在评判任何一对之前，我们得先问谁算邻居。两个条件决定一对图形是否存在。我们一次看一个条件。</p>
+<h3>同层优先</h3><p>第一个条件是层。两个图形必须在同一层上。C 在 M2 层，所以 C 永远不与 A 或 B 配对。配对只在一层之内形成。层过滤最先执行，在任何测量之前。</p>
+<h3>共享高度</h3><p>第二个条件是高度。从每个图形正下方投下影子。两个影子必须共有一段高度。A 覆盖的高度是二到六。B 覆盖的高度是二到五。它们的影子共有二到五这一段，叫作投影重叠。</p>
+<h3>相接的高度不算数</h3><p>相接不等于共有。如果一个图形恰好结束在另一个开始的地方，影子只会相接。这样一对不算邻居对。没有共有高度，就没有间距可测量。</p>
+<h3>测量间距</h3><p>间距是水平距离。取 B 的左边，减去 A 的右边。十一减十得一。这个差值就是 A 和 B 之间的间距。同样的减法适用于任何相对的一对。如果 B 在 A 的左边，我们就反向相减。</p>
+<h3>暂停猜一猜</h3><p>现在看看 M1 层上的 B 和 D。它们也是并排的。它们的高度也重叠。暂停猜一猜：B 和 D 之间的间距小于二吗？</p>
+<h3>不：间距是三</h3><p>不小于。B 和 D 之间的间距是三。B 结束于十五，D 开始于十八。三大于二，所以这一对通过。D 比 B 更靠右，所以它的间距更宽。A 和 D 之间的间距是八。这一对也通过。</p>
+<h3>比较</h3><p>这就是决定一切的比较。一对图形只有在间距小于限制时才违反规则。如果间距更大，这一对就通过。限制来自这一对所在的层。</p>
+<h3>通过的对不留下痕迹</h3><p>通过的一对不留下任何东西。没有标记，也没有记录。只有违规的一对才产生标记。所以大多数对很快就被忘记。</p>
+<h3>标记</h3><p>当一对违反规则时，匹配器记录一个标记。标记写明这一对所在的层。它写明两个图形，左边的图形在前。它记录测量到的间距。它记录被违反的限制。</p>
+<h3>这块芯片上一个标记</h3><p>各对按图形列出的顺序检查。在我们的芯片上，恰好有一对违反规则。所以恰好出现一个标记。它写明 A 和 B，间距一，限制二。这唯一的标记就是我们的检查程序所期望的结果。</p>
+<h3>暂停猜一猜</h3><p>过孔 V 和 A 在同一块芯片上。想想每个图形所在的层。暂停猜一猜：A 和 V 这一对会被检查吗？</p>
+<h3>不：不同层永不配对</h3><p>不会。V 在过孔层，A 在 M1 层。不同层永远不配对。过孔层根本没有间距规则。没有规则的层会被完全跳过。</p>
+<h3>陷阱一：相接</h3><p>现在说三个陷阱，第一个是相接。两个图形可以恰好边对边相接。相接是它们能达到的最近距离。它们的间距是零。零小于二，所以相接违反规则。相接的一对会得到一个间距为零的标记。</p>
+<h3>陷阱二：相等</h3><p>第二个陷阱是相等。恰好等于限制的间距可以通过。比较是严格的。只有更小的间距才违反规则。间距二对限制二，可以通过。</p>
+<h3>陷阱三：量错边</h3><p>第三个陷阱是量错边。间距量的是相对的竖直边之间。不是角之间，也不是对角线。量角的距离会给出错误答案。</p>
+<h3>权衡</h3><p>限制是一个权衡。调高它，更多对就会违反。限制为四时，A 和 B 仍然违反。B 和 D 现在也违反，因为三小于四。这样就有两个标记。调低它，一些对又开始通过。</p>
+<h3>暂停猜一猜</h3><p>想想 M1 层上的三个间距。暂停猜一猜：限制为九时，M1 层会得到几个标记？</p>
+<h3>三个标记</h3><p>三个。M1 层上的间距是一、三和八。三个都小于九，所以三对都违反。把限制降到一，就没有一对违反了。限制决定检查有多严格。</p>
+<h3>该你了：浏览器实验</h3><p>该你在浏览器实验里动手了。选两条相对的边，读出间距。判定徽章告诉你通过还是违反。一旦这一对选全，测量就出现。先试 A 和 B，再试 B 和 D。</p>
+<h3>该你了：滑块和表格</h3><p>拖动限制滑块，看标记翻转。追踪表每行列出一对候选图形。每行显示间距、限制和判定。</p>
+<h3>该你了：Python 路径</h3><p>在 Python 路径上，对 M1 层调用匹配间距函数。检查是否恰好返回一个标记。它应该写明 A 和 B，间距一，限制二。检查程序会从形状重新计算每个答案。两条路径适用同样的规则。然后试试相接的例子，期望得到一个间距为零的标记。</p>
+<h3>记住</h3><p>记住。邻居共有一层和一段高度。相接的高度不算数。间距量的是相对边之间。只有间距小于限制时才出现标记。相接的图形违反规则，而相等可以通过。</p>
+<h3>接下来是什么</h3><p>间距规则比较两个图形。但单独一个图形也能自己违反规则。多薄才算太薄？实验 04 测量每个区域的最小跨度。</p>
+      </details>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">EDA 图案匹配课程的 Lab 03，来自 <a href="https://github.com/yongfu-li/eda-learning">EDA Algorithms Platform</a>（CC BY 4.0）。评审构建版，尚未合并到课程仓库。</div>
+  </footer>
+  <script>
+    // Keep the reader's place (#section) when switching language.
+    document.querySelectorAll("nav.langs a").forEach((a) =>
+      a.addEventListener("click", () => { a.href = a.getAttribute("href").split("#")[0] + location.hash; })
+    );
+    // Light/Dark theme: persisted in localStorage ("site-theme") and synced live into the same-origin
+    // lesson player, the lesson pages and the lab via the "storage" event (they carry the same bootstrap).
+    (function () {
+      var KEY = "site-theme", root = document.documentElement, btn = document.getElementById("theme-toggle");
+      function sysDark() { return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches; }
+      function apply(t) {
+        root.dataset.theme = t;
+        if (btn) btn.textContent = t === "dark" ? btn.dataset.light : btn.dataset.dark;
+      }
+      var t = null; try { t = localStorage.getItem(KEY); } catch (e) {}
+      apply(t === "dark" || t === "light" ? t : (sysDark() ? "dark" : "light"));
+      if (btn) btn.addEventListener("click", function () {
+        var next = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);   // the storage event flips the iframes; this page flips here
+      });
+      window.addEventListener("storage", function (e) {
+        if (e.key !== KEY) return;
+        var v = e.newValue;
+        apply(v === "dark" || v === "light" ? v : (sysDark() ? "dark" : "light"));
+      });
+    })();
+  </script>
+  <script src="../quiz.js"></script>
+</body>
+</html>

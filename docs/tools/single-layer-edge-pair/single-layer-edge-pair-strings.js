@@ -365,4 +365,169 @@ export const STRINGS = {
       },
     },
   },
+  zh: {
+  "starterButton": "重置工作区",
+  "idlePrompt": "选择一个挑战并点击 <strong>开始</strong>。在芯片上选择两个图形（或使用它们的按钮），读出间距，记录标记——然后 <strong>检查</strong>。在你自己操作之前没有挑战会通过：加载时、点击开始、从预设或从学习揭示都不会通过。",
+  "introBridge": "实验 02 给了你每个图形的每条边。现在我们比较同一层上两个图形相对的边。",
+  "handoffHook": "间距规则比较两个图形。但一个图形也能自己违反规则。多薄才算太薄？实验 04 测量每个区域的最小跨度。",
+  "starterNote": "<p><strong>你的任务：</strong> {bridge}</p><p>在这块芯片（{chipW}×{chipH}，图形 {shapeList}）上，层 {layer} 的间距规则是 min_space = {limit}。选择两个图形：测量器显示它们相对边之间的间距和判定。当间距低于限制时，记录标记——挑战检查 <em>你</em> 记录的标记，从不检查一个替你运行匹配的按钮。</p><p>{hook}</p>",
+  "buttons": {
+    "record": "记录标记",
+    "clear": "清除已记录的标记",
+    "reset": "重置为初始状态",
+    "reveal": "揭示基准（学习）"
+  },
+  "view": {
+    "yours": "视图：你的测量和标记",
+    "revealed": "视图：基准已揭示（学习）——重置为初始状态以清除",
+    "dirty": "视图：已使用学习视图——重置为初始状态以清除"
+  },
+  "metrics": {
+    "instance": "实例：{name} · 芯片 {chipW}×{chipH} · 规则层 {layer} · min_space {limit}",
+    "picks": "已选：{picks}——再选一个图形",
+    "picksNone": "已选：（无——点击两个图形）",
+    "measurement": {
+      "none": "测量器：（还没有对）",
+      "violation": "测量器：{a}–{b} · 间距 {gap} < 限制 {limit}——违规（记录它）",
+      "pass": "测量器：{a}–{b} · 间距 {gap} ≥ 限制 {limit}——通过（无标记）",
+      "notNeighbors": "测量器：{a}–{b} · y 投影没有严格重叠——不是邻居，没有间距",
+      "offLayer": "测量器：{a}–{b} · 并非都在层 {layer} 上——永不配对",
+      "noRule": "测量器：层 {layer} 没有 min_space 规则——跳过"
+    },
+    "markers": "已记录的标记：{n}——{list}",
+    "markersNone": "已记录的标记：0",
+    "goldenLine": "此实例的基准（仅学习——从不计数）：{list}",
+    "view": "{view}",
+    "acted": "自开始以来你的操作：{acted}",
+    "actedYes": "有",
+    "actedNo": "还没有",
+    "tip": "提示：在芯片上点击两个图形或使用图形按钮 · 记录标记会保留违规对 · 挑战只检查你自己的工作"
+  },
+  "widgets": {
+    "limit": {
+      "title": "min_space 权衡——拖动 {layer} 的限制",
+      "slider": "限制",
+      "value": "min_space = {slider}",
+      "quick": "回到 {rule}",
+      "ruleLine": "规则限制 {rule}：{count} 个标记",
+      "sliderLine": "滑块限制 {slider}：{count} 个标记——{list}",
+      "listNone": "无",
+      "badgeSame": "实时徽章：{rule} 与 {slider} 之间没有对翻转——判定相同",
+      "badgeFlip": "实时徽章：{flips}",
+      "flipToPass": "{pair}（间距 {gap}）：在 {rule} 时违规 → 在 {slider} 时通过",
+      "flipToViolation": "{pair}（间距 {gap}）：在 {rule} 时通过 → 在 {slider} 时违规"
+    },
+    "trace": {
+      "title": "成对追踪表——{layer} 上每个候选对",
+      "pair": "对",
+      "overlap": "严格 y 重叠？",
+      "gap": "间距",
+      "limit": "限制",
+      "verdict": "判定",
+      "yes": "是",
+      "no": "否",
+      "gapNone": "—",
+      "verdicts": {
+        "violation": "违规",
+        "pass": "通过",
+        "not-neighbors": "不是邻居",
+        "no-rule": "无规则"
+      }
+    },
+    "replay": {
+      "title": "匹配回放——逐对进行",
+      "prev": "← 上一个",
+      "next": "下一个 →",
+      "play": "回放",
+      "step0": "第 0/{n} 步：还没有处理对——目前标记：0",
+      "step": "第 {k}/{n} 步：对 {a}–{b}——{what}——目前标记：{m}",
+      "whatViolation": "间距 {gap} < {limit} → 标记",
+      "whatPass": "间距 {gap} ≥ {limit} → 通过",
+      "whatNotNeighbors": "没有严格 y 重叠 → 不是邻居"
+    },
+    "rules": {
+      "title": "规则检查列表——测量器下的对",
+      "idle": "选择两个图形运行检查列表",
+      "badges": {
+        "LAYER": "层",
+        "Y_OVERLAP": "Y-重叠",
+        "GAP": "间距",
+        "LIMIT": "限制"
+      },
+      "titles": {
+        "LAYER": "两个图形都在层 {layer} 上",
+        "Y_OVERLAP": "y 投影严格重叠",
+        "GAP": "已测量相对边之间的间距",
+        "LIMIT": "间距 {gap} < 限制 {limit}"
+      },
+      "ok": "成立",
+      "bad": "不成立"
+    },
+    "zone": {
+      "bandTag": "排除 {limit}",
+      "excludedTag": "不在 {layer} 上"
+    }
+  },
+  "instances": {
+    "canonical": "标准芯片（来自实验 02）",
+    "ytouch": "y 相接陷阱",
+    "touching": "x 相接陷阱",
+    "equal": "相等陷阱",
+    "limitflip": "限制 4 变体",
+    "multi": "排成一行的三个",
+    "cross": "跨层陷阱"
+  },
+  "challenges": {
+    "measure-ab": {
+      "title": "测量 A 和 B",
+      "prompt": "选择图形 A 和 B（在芯片上点击它们或使用按钮）。测量器必须显示间距 1 低于限制 2——违规。",
+      "hint": "点击 A，然后点击 B。A 结束于 x=10，B 开始于 x=11：间距是 11 − 10 = 1。"
+    },
+    "measure-bd-pass": {
+      "title": "测量 B 和 D——通过",
+      "prompt": "选择 B 和 D。测量器必须显示间距 3，它不低于限制 2——通过，无标记。",
+      "hint": "B 结束于 x=15，D 开始于 x=18：间距 3。3 ≥ 2，所以这一对通过。"
+    },
+    "record-ab": {
+      "title": "记录 A–B 标记",
+      "prompt": "测量 A 和 B，然后点击记录标记。你的列表必须恰好包含一个标记：A–B，值 1，限制 2。",
+      "hint": "选择 A，选择 B，然后记录标记。记录一个通过的对不会有任何作用。"
+    },
+    "golden-all-pairs": {
+      "title": "测量全部三对",
+      "prompt": "测量全部三个 M1 对——A–B、A–D、B–D——只记录违规的那一对。你的列表必须等于基准：一个标记，A–B 值 1 限制 2。",
+      "hint": "A–D 间距 8 和 B–D 间距 3 都通过；只有 A–B 违规。"
+    },
+    "ytouch-not-neighbor": {
+      "title": "y 相接不是邻居",
+      "prompt": "此实例的两个图形只在 y 方向相接。选择 P 和 Q：测量器必须说不是邻居（没有间距）。不要记录。",
+      "hint": "Q 开始于 y=5，恰好是 P 结束的地方——相接的高度不算重叠。"
+    },
+    "touching-violates": {
+      "title": "相接违反",
+      "prompt": "这里两个图形在 x 方向相接。选择 P 和 Q：间距 0，且 0 < 2——违规。记录标记（值 0，限制 2）。",
+      "hint": "P 结束于 x=5，Q 开始于 x=5：间距是 0，而 0 低于限制。"
+    },
+    "equal-limit-passes": {
+      "title": "相等通过",
+      "prompt": "选择 E 和 F：间距 2 等于限制 2。相等通过——测量器说通过。不要记录。",
+      "hint": "E 结束于 x=4，F 开始于 x=6：间距 2。比较是严格的：2 < 2 为假。"
+    },
+    "limit-flip": {
+      "title": "限制翻转判定",
+      "prompt": "在此实例上 M1 的限制是 4。测量全部三对并记录每一处违规：A–B（间距 1）和 B–D（间距 3）都违规；A–D（间距 8）通过。按匹配器的顺序记录：先 A–B，然后 B–D。",
+      "hint": "限制为 4 时，间距 1 和 3 都低于它；间距 8 不低于。"
+    },
+    "multi-pair-order": {
+      "title": "标记顺序跟随图形列表",
+      "prompt": "按匹配器的顺序记录两个标记——图形列表中先出现的对先记录：S1–S2，然后 S2–S3。两者都是间距 1，限制 2。",
+      "hint": "测量 S1 和 S2，记录；然后测量 S2 和 S3，记录。先记录 S2–S3 会使顺序检查失败。"
+    },
+    "cross-layer-never": {
+      "title": "跨层对永远不组成",
+      "prompt": "A 在 M1，C 在 M2——而且它们重叠。选择 A 和 C：测量器必须拒绝（并非都在 M1 上）。不要记录。",
+      "hint": "层过滤先执行：只有同层的对才会被测量。"
+    }
+  }
+},
 };

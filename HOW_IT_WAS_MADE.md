@@ -16,10 +16,10 @@ covers Lab 03 only. Teacher clone `eda-learning-lab03` was never committed or pu
   Step 7 — see `~/.vibe/skills/auto-lab/SKILL.md` "Pre-flight checks".
 - lesson-animator **`VERSION = "5.9"`** (`~/.vibe/skills/lesson-animator/scripts/build_lesson.py`),
   scene `pattern` added in commit `1c7c546` specifically for DRC layout pattern-matching labs.
-- Voices: Edge TTS `en-US-AndrewMultilingualNeural` (EN) / `fr-FR-RemyMultilingualNeural` (FR) at
-  `--rate=-4%`, word-exact WordBoundary timings, resumable per-sentence cache in
-  `build/voice/{en,fr}` (site repo `.cache/voice/`); ZH as sentence-matched subtitles
-  (`zh-CN` transcript under `i18n/zh/module01-03-single-layer-edge-pair/`).
+- Voices: Edge TTS `en-US-AndrewMultilingualNeural` (EN) / `fr-FR-RemyMultilingualNeural` (FR) /
+  **`zh-CN-YunxiNeural` (ZH)** at `--rate=-4%`, word-exact WordBoundary timings, resumable
+  per-sentence cache in `build/voice/{en,fr,zh}` (site repo `.cache/voice/`); ZH transcript under
+  `i18n/zh/module01-03-single-layer-edge-pair/` with EN=FR=ZH sentence parity (142 each).
 - Curriculum boundaries: `tools/pattern_matching-synthesis/CURRICULUM_MAP.md` (written as the
   combined Gate 0 boundary map for the joint Lab 03+04 run; injected into stage prompts by the
   runner's MAP_READ mechanism).
@@ -119,6 +119,23 @@ MAX_TURNS=120 ./run_lab.sh ... --from 5b   # stages 5b+6 (run 3, after fixes bel
 - **Stage 6 (final):** clone boundary check, `build_site.py` rebuild, both suites re-run,
   `WHAT_CHANGED.md` + `ai-workflow/README.md` written, `UPGRADE_NOTES.md` moved to
   `tools/lab03-notes/`.
+- **ZH layer completion (Gate 4 full bar, added after Stage 6 by a focused lab-localizer
+  session):** the runner's original Stage 5/5b prompts only required ZH subtitles + transcript
+  parity; the full bar (proven in `eda-global-routing-lesson06`) was added retroactively:
+  ZH text + CJK anchors in all 5 storyboards (verified via `lessonlib.find_anchor_sentence` and a
+  replica of the engine's word-token matcher against real ZH timings), ZH voice for all 5 main
+  tracks (`zh-CN-YunxiNeural`, words=exact, 142 sentences, cached retry loop), 15 part pages
+  rebuilt (`docs/{,fr,zh/}lessons/part-N`, each carrying the other two languages as `--subs`,
+  recipe from `eda-global-routing-lesson06/scripts/build_lessons.sh`), 3 cross-linked players,
+  ZH shell `docs/zh/index.html`, ZH lab `docs/zh/tools/single-layer-edge-pair/` with a same-shape
+  ZH strings copy (`tools/strings_shape.mjs` passes on all three), EN | FR | 中文 switcher on all
+  shells/players/labs (strict relative links; also fixed a pre-existing one-`../`-too-high player
+  language-link bug that would 404 on a GitHub Pages subpath), and ZH checks added to
+  `tools/test_site.py` / `tools/test_lab_site.py`. **Deviation (flagged, not faked):** this lab's
+  adaptive reactions are anim-only in EN/FR (2.5 s auto-resume, no reaction audio clips), so there
+  were no reaction clips to voice in ZH; adding ZH-only reaction audio would break
+  `check_lesson.py`'s reaction-audio parity rule. The runner's Stage 5/5b prompts were patched to
+  require the full trilingual bar natively for Lab 04 and future runs.
 
 **Runner fixes made during this run (workspace `tools/run_lab.sh`):** MAP_READ/GATE0_READ prompt
 injection (stages 2/3/4/5b and 1/2/4 respectively); Stage 2 prompt now points at the scene's
@@ -139,14 +156,17 @@ documented in UPGRADE_NOTES.md, and the pipeline resumed at `--from 5b`.
 | Spoken-facts check | `python tools/lab03-notes/stage3_facts.py` | 57 PASS, 0 FAIL |
 | Lab model vs checker | `python platform/tools/single-layer-edge-pair/tests/test_model_vs_checker.py` | 161 PASS, 0 FAIL |
 | Lab Playwright | `python platform/tools/single-layer-edge-pair/tests/test_lab_playwright.py` | 85 PASS, 0 FAIL (30 anti-gaming negatives, 10 positives incl. real canvas clicks, widget purity, FR smoke, 0 console errors) |
-| Lesson pages (per part, EN+FR) | `python ~/.vibe/skills/lesson-animator/scripts/check_lesson.py docs/lessons/part-N/index.html docs/fr/lessons/part-N/index.html` | parts 1–5: **0 errors, 0 warnings** each; claims all-equal; pattern data all-equal (dataDiffer 0); words=exact both voices |
-| Site suite (final) | `python tools/test_site.py` (serve.py docs :8090) | **197 checks, 0 failed** (EN 92, FR 92, static 13; 5/5 parts; part-1 auto-load; theme sync; subpath-safe links; 0 console errors) |
-| Lab site suite (final) | `python tools/test_lab_site.py` | **174 ok, 0 FAIL** (EN 87 + FR 87: 10 positive, 43 negative anti-gaming, page/metrics/widgets) |
+| Lesson pages (per part, EN+FR+ZH) | `python ~/.vibe/skills/lesson-animator/scripts/check_lesson.py docs/{,fr,zh}/lessons/part-N/index.html` | parts 1–5 × 3 languages (15 pages): **0 errors, 0 warnings** each; claims all-equal; pattern data all-equal (dataDiffer 0); words=exact all three voices (ZH: 142 sentences, 118.0/132.9/127.5/123.6/136.5 s) |
+| Site suite (final, trilingual) | `python tools/test_site.py` (serve.py docs :8090) | **324 checks, 0 failed** (EN 99, FR 99, ZH 99, static 27; 5/5 parts ×3; part-1 auto-load; theme sync; trilingual switcher; subpath-safe links; 0 console errors) — independently re-run by the orchestrator, exit 0 |
+| Lab site suite (final, trilingual) | `python tools/test_lab_site.py` | **261 ok, 0 FAIL** (EN/FR/ZH 87 each: 10 positive, 43 negative anti-gaming, page/metrics/widgets; 0/N on load/Start/Reset/reveal in all three languages) — independently re-run by the orchestrator, exit 0 |
+| Lab strings shape | `node tools/strings_shape.mjs` × 3 copies | same shape (en, fr, zh) |
 | Anti-gaming invariant | inside both suites | 0/N cleared on load, Start, Reset, reveal, and widget-only operation; positives pass only via genuine learner actions |
 | Clone boundaries | `git -C eda-learning-lab03 status --porcelain` | changes only in the module dir and tool dir; nothing committed |
 
-Stage 5b per-part site-suite progression: 141 → 161 → 173 → 185 → **197** checks, 0 failed at
-every part. Total lesson audio: EN 577.7 s / FR 628.8 s across 5 parts.
+Stage 5b per-part site-suite progression (EN+FR at the time): 141 → 161 → 173 → 185 → 197 checks,
+0 failed at every part; after the ZH layer completion the suite grew to **324 checks, 0 failed**
+(EN/FR/ZH 99 each + 27 static). Total lesson audio: EN 577.7 s / FR 628.8 s / ZH 638.5 s across
+5 parts (ZH: 118.0+132.9+127.5+123.6+136.5 s).
 
 ## 5. Skill Feedback Loop (Step 7)
 

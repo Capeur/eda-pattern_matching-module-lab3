@@ -20,7 +20,7 @@ args = ap.parse_args()
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for lang, prefix in (("en", ""), ("fr", "fr/")):
+    for lang, prefix in (("en", ""), ("fr", "fr/"), ("zh", "zh/")):
         pg = b.new_page(viewport={"width": 1280, "height": 1100}, device_scale_factor=1)
         pg.goto(f"{args.base.rstrip('/')}/{prefix}tools/{TOOL}/index.html", wait_until="networkidle")
         pg.add_style_tag(content="html{scroll-behavior:auto!important}")

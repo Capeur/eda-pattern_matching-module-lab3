@@ -1,0 +1,111 @@
+{
+  "id": "module01-03-single-layer-edge-pair",
+  "title": "Lab 03 quiz (zh)",
+  "passing_score": 0.67,
+  "items": [
+    {
+      "id": "q1",
+      "type": "multiple_choice",
+      "prompt": "在标准芯片上，M1 层上 A 和 B 之间的水平间距是多少？",
+      "choices": [
+        "1",
+        "2",
+        "0",
+        "8"
+      ],
+      "answer": 0,
+      "explain": "A.x1 = 10 且 B.x0 = 11，y 投影严格重叠，所以间距是 11 - 10 = 1（检查器：gap/gap_ab）。"
+    },
+    {
+      "id": "q2",
+      "type": "multiple_choice",
+      "prompt": "标准芯片上 M1 层的 min_space 是多少？",
+      "choices": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": 0,
+      "explain": "tiny_patterns.json 的 rules 块设定 min_space M1 = 2（检查器：quiz/q2 从 JSON 重新计算）。"
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "prompt": "match_space 为标准芯片的 M1 层返回多少个间距标记？",
+      "choices": [
+        "1",
+        "0",
+        "3",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "只有 A-B 违规（间距 1 < 2）；B-D 间距 3 和 A-D 间距 8 通过，所以恰好 1 个标记：{A,B} 值 1 限制 2（检查器：match/canonical_m1）。"
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "prompt": "标准芯片上 M1 层 B 和 D 之间的水平间距是多少？",
+      "choices": [
+        "3",
+        "1",
+        "8",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "B.x1 = 15 且 D.x0 = 18，所以间距是 18 - 15 = 3；3 >= min_space 2 通过，所以这一对不产生标记（检查器：gap/gap_bd）。"
+    },
+    {
+      "id": "q5",
+      "type": "multiple_choice",
+      "prompt": "ex_touching.json：两个 M1 图形在 x 方向相接（间距 0）且 y 投影重叠，min_space 是 2。match_space 返回什么？",
+      "choices": [
+        "一个值 0 的标记",
+        "无标记：相接被允许",
+        "一个值 2 的标记",
+        "无标记：没有 y 重叠"
+      ],
+      "answer": 0,
+      "explain": "horiz_gap 对 x 相接返回 0（不是 None）；标记测试是 gap < limit 且 0 < 2，所以相接违反：一个标记，值 0，限制 2（检查器：match/p1_touching、match/ex_touching_m1）。"
+    },
+    {
+      "id": "q6",
+      "type": "multiple_choice",
+      "prompt": "ex_ytouch.json：Q 的下边与 P 的上边相接（Q.y0 == P.y1）且 x 间距本会是 1；min_space 是 2。match_space 在 M1 上返回多少个标记？",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explain": "y 重叠测试是严格的（a.y0 < b.y1 且 b.y0 < a.y1）；Q.y0 == P.y1 通不过它，所以图形不是邻居且不测量间距：0 个标记（检查器：match/p2_ytouch、match/ex_ytouch_m1）。"
+    },
+    {
+      "id": "q7",
+      "type": "multiple_choice",
+      "prompt": "ex_equal_limit.json：间距恰好是 2且 min_space 是 2。match_space 在 M1 上返回多少个标记？",
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explain": "只有当 gap < limit（严格）时才产生标记；间距 2 == 限制 2 通过，所以 0 个标记（检查器：match/p3_equal_limit、match/ex_equal_limit_m1）。"
+    },
+    {
+      "id": "q8",
+      "type": "multiple_choice",
+      "prompt": "你的代码按输入顺序 [R, L] 收到一个违规对（R 在 L 右边）。在标记中，shapes 列表是什么？",
+      "choices": [
+        "L 然后 R（按 x0 左边在前）",
+        "R 然后 L（输入顺序）",
+        "R 然后 R",
+        "无标记"
+      ],
+      "answer": 0,
+      "explain": "标记图形无论输入顺序如何都按 x0 排序为 [左, 右]，所以标记读作 [L, R]（检查器：match/p4_reversed、match/canonical_m1_reversed）。"
+    }
+  ]
+}

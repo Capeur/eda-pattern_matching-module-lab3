@@ -2,167 +2,736 @@
  "scene": "pattern",
  "pageTitle": {
   "en": "Lab 03 · Part 5 · Your turn, and what comes next",
-  "fr": "Lab 03 · Partie 5 · À vous, et la suite"
+  "fr": "Lab 03 · Partie 5 · À vous, et la suite",
+  "zh": "Lab 03 · 第5部分 · 你动手，以及接下来"
  },
  "eyebrow": {
   "en": "learn_pattern_matching · Lab 03 · animated lesson",
-  "fr": "learn_pattern_matching · Lab 03 · leçon animée"
+  "fr": "learn_pattern_matching · Lab 03 · leçon animée",
+  "zh": "learn_pattern_matching · Lab 03 · 动画课"
  },
  "title": {
   "en": "Your turn, and what comes next",
-  "fr": "À vous, et la suite"
+  "fr": "À vous, et la suite",
+  "zh": "你动手，以及接下来"
  },
  "lede": {
   "en": "Part 5 of 5 (slides 24-29). Part 4 asked how many markers a limit of nine gives; this part answers it (three), then walks the browser lab and the Python track, recaps the rules, and closes with the handoff to Lab 04. Two mid-part Pause & Predict checkpoints, then the closing card that answers its own question.",
-  "fr": "Partie 5 sur 5 (diapositives 24-29). La partie 4 demandait combien de marqueurs donne une limite de neuf ; cette partie y répond (trois), puis parcourt le lab du navigateur et le parcours Python, rappelle les règles et se termine par le relais vers le Lab 04. Deux points « Pause et devinez » en milieu de partie, puis la carte finale qui répond à sa propre question."
+  "fr": "Partie 5 sur 5 (diapositives 24-29). La partie 4 demandait combien de marqueurs donne une limite de neuf ; cette partie y répond (trois), puis parcourt le lab du navigateur et le parcours Python, rappelle les règles et se termine par le relais vers le Lab 04. Deux points « Pause et devinez » en milieu de partie, puis la carte finale qui répond à sa propre question.",
+  "zh": "第 5 部分共 5 部分（第 24–29 幻灯）。第 4 部分问限制为九时得到几个标记；本部分给出答案（三个），然后走完浏览器实验和 Python 路径，回顾规则，并以到实验 04 的过渡收尾。两个中段「暂停猜一猜」检查点，最后是一张回答自己问题的结束卡。"
  },
  "anchors": {
-  "three":       { "slide": 24, "en": "three#0",    "fr": "trois#0" },
-  "gaps":        { "slide": 24, "en": "gaps",       "fr": "écarts" },
-  "s3End":       { "slide": 24, "en": "break#0",    "fr": "casse#0", "edge": "end" },
-  "lower":       { "slide": 24, "en": "lower",      "fr": "baissez" },
-  "strict24":    { "slide": 24, "en": "strict",     "fr": "stricte" },
-  "browser":     { "slide": 25, "en": "browser",    "fr": "navigateur" },
-  "pick":        { "slide": 25, "en": "pick",       "fr": "choisissez" },
-  "drag":        { "slide": 26, "en": "drag",       "fr": "glisser" },
-  "trace":       { "slide": 26, "en": "trace",      "fr": "trace" },
-  "python":      { "slide": 27, "en": "python",     "fr": "python" },
-  "should":      { "slide": 27, "en": "should",     "fr": "doit" },
-  "remember":    { "slide": 28, "en": "remember",   "fr": "retenez" },
-  "rememberEnd": { "slide": 28, "en": "remember",   "fr": "retenez", "edge": "end" },
-  "neighbors":   { "slide": 28, "en": "neighbors",  "fr": "voisins" },
-  "measured":    { "slide": 28, "en": "measured",   "fr": "mesure" },
-  "appears":     { "slide": 28, "en": "appears",    "fr": "apparaît" },
-  "touching25":  { "slide": 28, "en": "touching#1", "fr": "contact" },
-  "equality":    { "slide": 28, "en": "equality",   "fr": "égalité" },
-  "single":      { "slide": 29, "en": "single",     "fr": "seule#0" }
+  "three": {
+   "slide": 24,
+   "en": "three#0",
+   "fr": "trois#0",
+   "zh": "三#0"
+  },
+  "gaps": {
+   "slide": 24,
+   "en": "gaps",
+   "fr": "écarts",
+   "zh": "间距"
+  },
+  "s3End": {
+   "slide": 24,
+   "en": "break#0",
+   "fr": "casse#0",
+   "edge": "end",
+   "zh": "违反#0"
+  },
+  "lower": {
+   "slide": 24,
+   "en": "lower",
+   "fr": "baissez",
+   "zh": "降到"
+  },
+  "strict24": {
+   "slide": 24,
+   "en": "strict",
+   "fr": "stricte",
+   "zh": "严格"
+  },
+  "browser": {
+   "slide": 25,
+   "en": "browser",
+   "fr": "navigateur",
+   "zh": "浏览器"
+  },
+  "pick": {
+   "slide": 25,
+   "en": "pick",
+   "fr": "choisissez",
+   "zh": "选两条"
+  },
+  "drag": {
+   "slide": 26,
+   "en": "drag",
+   "fr": "glisser",
+   "zh": "拖动"
+  },
+  "trace": {
+   "slide": 26,
+   "en": "trace",
+   "fr": "trace",
+   "zh": "追踪表"
+  },
+  "python": {
+   "slide": 27,
+   "en": "python",
+   "fr": "python",
+   "zh": "Python"
+  },
+  "should": {
+   "slide": 27,
+   "en": "should",
+   "fr": "doit",
+   "zh": "应该"
+  },
+  "remember": {
+   "slide": 28,
+   "en": "remember",
+   "fr": "retenez",
+   "zh": "记住"
+  },
+  "rememberEnd": {
+   "slide": 28,
+   "en": "remember",
+   "fr": "retenez",
+   "edge": "end",
+   "zh": "记住"
+  },
+  "neighbors": {
+   "slide": 28,
+   "en": "neighbors",
+   "fr": "voisins",
+   "zh": "邻居"
+  },
+  "measured": {
+   "slide": 28,
+   "en": "measured",
+   "fr": "mesure",
+   "zh": "相对边之间"
+  },
+  "appears": {
+   "slide": 28,
+   "en": "appears",
+   "fr": "apparaît",
+   "zh": "出现"
+  },
+  "touching25": {
+   "slide": 28,
+   "en": "touching#1",
+   "fr": "contact",
+   "zh": "相接#1"
+  },
+  "equality": {
+   "slide": 28,
+   "en": "equality",
+   "fr": "égalité",
+   "zh": "相等"
+  },
+  "single": {
+   "slide": 29,
+   "en": "single",
+   "fr": "seule#0",
+   "zh": "单独"
+  }
  },
- "initial": { "camera": "chip", "focus": "M1", "markers": 0 },
+ "initial": {
+  "camera": "chip",
+  "focus": "M1",
+  "markers": 0
+ },
  "timeline": [
-  { "at": "@three+0.5",      "hl": ["A", "B", "D"] },
-  { "at": "@s3End-0.2",      "dim": 0.25 },
-  { "at": "@lower",          "dim": 1 },
-  { "at": "@browser",        "camera": "A,B", "gap": ["A", "B"], "hl": [] },
-  { "at": "@drag",           "gap": "none", "camera": "chip" },
-  { "at": "@python",         "camera": "A,B", "markers": 1 },
-  { "at": "@remember",       "camera": "chip", "focus": "all" },
-  { "at": "@rememberEnd-0.2", "dim": 0.25 },
-  { "at": "@neighbors",      "dim": 1 },
-  { "at": "slide:29",        "dim": 0.25 }
+  {
+   "at": "@three+0.5",
+   "hl": [
+    "A",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "at": "@s3End-0.2",
+   "dim": 0.25
+  },
+  {
+   "at": "@lower",
+   "dim": 1
+  },
+  {
+   "at": "@browser",
+   "camera": "A,B",
+   "gap": [
+    "A",
+    "B"
+   ],
+   "hl": []
+  },
+  {
+   "at": "@drag",
+   "gap": "none",
+   "camera": "chip"
+  },
+  {
+   "at": "@python",
+   "camera": "A,B",
+   "markers": 1
+  },
+  {
+   "at": "@remember",
+   "camera": "chip",
+   "focus": "all"
+  },
+  {
+   "at": "@rememberEnd-0.2",
+   "dim": 0.25
+  },
+  {
+   "at": "@neighbors",
+   "dim": 1
+  },
+  {
+   "at": "slide:29",
+   "dim": 0.25
+  }
  ],
- "widgets": { "counter": { "x": 3, "y": 78 } },
+ "widgets": {
+  "counter": {
+   "x": 3,
+   "y": 78
+  }
+ },
  "overlays": [
-  { "from": "start", "to": "@s3End+0.4", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "**Three** markers at nine", "fr": "**Trois** marqueurs à neuf" } },
-  { "from": "@gaps", "to": "slide:25", "x": 62, "y": 4, "type": "tag",
-   "text": { "en": "gaps: one, three, eight", "fr": "écarts : un, trois, huit" } },
-  { "from": "@s3End+0.5", "to": "@lower", "type": "question", "q": 0 },
-  { "from": "@lower", "to": "slide:25", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "Limit one: **no pair** breaks", "fr": "Limite un : **aucune** paire ne casse" } },
-  { "from": "@strict24", "to": "slide:25", "x": 3, "y": 13, "type": "tag",
-   "text": { "en": "the limit sets the strictness", "fr": "la limite fixe la rigueur" } },
-  { "from": "slide:25", "to": "slide:26", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "Your turn: the **browser lab**", "fr": "À vous : le **lab du navigateur**" },
-   "sub": { "en": "{pick two facing edges@pick}", "fr": "{choisissez deux bords face à face@pick}" } },
-  { "from": "slide:26", "to": "slide:27", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "The slider and the **table**", "fr": "Le curseur et la **table**" } },
-  { "from": "slide:26", "to": "slide:27", "x": 62, "y": 4, "type": "tags",
+  {
+   "from": "start",
+   "to": "@s3End+0.4",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "**Three** markers at nine",
+    "fr": "**Trois** marqueurs à neuf",
+    "zh": "**三个**标记（限制九时）"
+   }
+  },
+  {
+   "from": "@gaps",
+   "to": "slide:25",
+   "x": 62,
+   "y": 4,
+   "type": "tag",
+   "text": {
+    "en": "gaps: one, three, eight",
+    "fr": "écarts : un, trois, huit",
+    "zh": "间距：一、三、八"
+   }
+  },
+  {
+   "from": "@s3End+0.5",
+   "to": "@lower",
+   "type": "question",
+   "q": 0
+  },
+  {
+   "from": "@lower",
+   "to": "slide:25",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "Limit one: **no pair** breaks",
+    "fr": "Limite un : **aucune** paire ne casse",
+    "zh": "限制一：**没有**一对违规"
+   }
+  },
+  {
+   "from": "@strict24",
+   "to": "slide:25",
+   "x": 3,
+   "y": 13,
+   "type": "tag",
+   "text": {
+    "en": "the limit sets the strictness",
+    "fr": "la limite fixe la rigueur",
+    "zh": "限制决定严格程度"
+   }
+  },
+  {
+   "from": "slide:25",
+   "to": "slide:26",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "Your turn: the **browser lab**",
+    "fr": "À vous : le **lab du navigateur**",
+    "zh": "你动手：**浏览器实验**"
+   },
+   "sub": {
+    "en": "{pick two facing edges@pick}",
+    "fr": "{choisissez deux bords face à face@pick}",
+    "zh": "{选两条相对的边@pick}"
+   }
+  },
+  {
+   "from": "slide:26",
+   "to": "slide:27",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "The slider and the **table**",
+    "fr": "Le curseur et la **table**",
+    "zh": "滑块和**表格**"
+   }
+  },
+  {
+   "from": "slide:26",
+   "to": "slide:27",
+   "x": 62,
+   "y": 4,
+   "type": "tags",
    "items": [
-    { "text": { "en": "drag the limit", "fr": "faites glisser la limite" }, "at": "@drag" },
-    { "text": { "en": "every candidate pair", "fr": "chaque paire candidate" }, "at": "@trace" }
-   ] },
-  { "from": "slide:27", "to": "slide:28", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "Your turn: the **Python track**", "fr": "À vous : le parcours **Python**" },
-   "sub": { "en": "{one marker: A and B, gap one, limit two@should}", "fr": "{un marqueur : A et B, écart un, limite deux@should}" } },
-  { "from": "slide:28", "to": "slide:29", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "**Remember**", "fr": "**Retenez**" } },
-  { "from": "@rememberEnd+0.5", "to": "@neighbors", "type": "question", "q": 1 },
-  { "from": "@neighbors", "to": "slide:29", "x": 62, "y": 4, "type": "vocab",
+    {
+     "text": {
+      "en": "drag the limit",
+      "fr": "faites glisser la limite",
+      "zh": "拖动限制"
+     },
+     "at": "@drag"
+    },
+    {
+     "text": {
+      "en": "every candidate pair",
+      "fr": "chaque paire candidate",
+      "zh": "每个候选对"
+     },
+     "at": "@trace"
+    }
+   ]
+  },
+  {
+   "from": "slide:27",
+   "to": "slide:28",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "Your turn: the **Python track**",
+    "fr": "À vous : le parcours **Python**",
+    "zh": "你动手：**Python 路径**"
+   },
+   "sub": {
+    "en": "{one marker: A and B, gap one, limit two@should}",
+    "fr": "{un marqueur : A et B, écart un, limite deux@should}",
+    "zh": "{一个标记：A 和 B，间距一，限制二@should}"
+   }
+  },
+  {
+   "from": "slide:28",
+   "to": "slide:29",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "**Remember**",
+    "fr": "**Retenez**",
+    "zh": "**记住**"
+   }
+  },
+  {
+   "from": "@rememberEnd+0.5",
+   "to": "@neighbors",
+   "type": "question",
+   "q": 1
+  },
+  {
+   "from": "@neighbors",
+   "to": "slide:29",
+   "x": 62,
+   "y": 4,
+   "type": "vocab",
    "items": [
-    { "k": { "en": "Neighbors", "fr": "Voisins" }, "text": { "en": "same layer, shared height", "fr": "même couche et hauteur" }, "at": "@neighbors" },
-    { "k": { "en": "Gap", "fr": "Écart" }, "text": { "en": "between facing edges", "fr": "entre bords face à face" }, "at": "@measured" },
-    { "k": { "en": "Marker", "fr": "Marqueur" }, "text": { "en": "only under the limit", "fr": "sous la limite" }, "at": "@appears" }
-   ] },
-  { "from": "@touching25", "to": "slide:29", "x": 3, "y": 13, "type": "vocab",
+    {
+     "k": {
+      "en": "Neighbors",
+      "fr": "Voisins",
+      "zh": "邻居"
+     },
+     "text": {
+      "en": "same layer, shared height",
+      "fr": "même couche et hauteur",
+      "zh": "同层、共享高度"
+     },
+     "at": "@neighbors"
+    },
+    {
+     "k": {
+      "en": "Gap",
+      "fr": "Écart",
+      "zh": "间距"
+     },
+     "text": {
+      "en": "between facing edges",
+      "fr": "entre bords face à face",
+      "zh": "相对边之间"
+     },
+     "at": "@measured"
+    },
+    {
+     "k": {
+      "en": "Marker",
+      "fr": "Marqueur",
+      "zh": "标记"
+     },
+     "text": {
+      "en": "only under the limit",
+      "fr": "sous la limite",
+      "zh": "只有在限制之下"
+     },
+     "at": "@appears"
+    }
+   ]
+  },
+  {
+   "from": "@touching25",
+   "to": "slide:29",
+   "x": 3,
+   "y": 13,
+   "type": "vocab",
    "items": [
-    { "k": { "en": "Touching", "fr": "Contact" }, "text": { "en": "gap zero violates", "fr": "écart zéro enfreint" }, "at": "@touching25" },
-    { "k": { "en": "Equality", "fr": "Égalité" }, "text": { "en": "passes", "fr": "passe" }, "at": "@equality" }
-   ] },
-  { "from": "slide:29", "to": "end", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "What comes **next**", "fr": "La **suite**" },
-   "sub": { "en": "{one shape can break a rule alone@single}", "fr": "{une forme seule peut enfreindre une règle@single}" } },
-  { "from": "slide:29:end+0.3", "to": "end", "type": "question" }
+    {
+     "k": {
+      "en": "Touching",
+      "fr": "Contact",
+      "zh": "相接"
+     },
+     "text": {
+      "en": "gap zero violates",
+      "fr": "écart zéro enfreint",
+      "zh": "间距零违规"
+     },
+     "at": "@touching25"
+    },
+    {
+     "k": {
+      "en": "Equality",
+      "fr": "Égalité",
+      "zh": "相等"
+     },
+     "text": {
+      "en": "passes",
+      "fr": "passe",
+      "zh": "通过"
+     },
+     "at": "@equality"
+    }
+   ]
+  },
+  {
+   "from": "slide:29",
+   "to": "end",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "What comes **next**",
+    "fr": "La **suite**",
+    "zh": "接下来是**什么**"
+   },
+   "sub": {
+    "en": "{one shape can break a rule alone@single}",
+    "fr": "{une forme seule peut enfreindre une règle@single}",
+    "zh": "{一个图形也能自己违反规则@single}"
+   }
+  },
+  {
+   "from": "slide:29:end+0.3",
+   "to": "end",
+   "type": "question"
+  }
  ],
  "questions": [
-  { "at": "@s3End+0.5",
-   "text": { "en": "The limit drops to **one**. How many pairs break now?", "fr": "La limite descend à **un**. Combien de paires cassent maintenant ?" },
-   "hint": { "en": "The gaps on M1 are one, three and eight. The comparison is strict.", "fr": "Les écarts de M1 sont un, trois et huit. La comparaison est stricte." },
+  {
+   "at": "@s3End+0.5",
+   "text": {
+    "en": "The limit drops to **one**. How many pairs break now?",
+    "fr": "La limite descend à **un**. Combien de paires cassent maintenant ?",
+    "zh": "限制降到**一**。现在有多少对违规？"
+   },
+   "hint": {
+    "en": "The gaps on M1 are one, three and eight. The comparison is strict.",
+    "fr": "Les écarts de M1 sont un, trois et huit. La comparaison est stricte.",
+    "zh": "M1 上的间距是一、三和八。比较是严格的。"
+   },
    "options": [
-    { "label": { "en": "None: a gap of one equals the limit, and equality passes", "fr": "Aucune : un écart de un égale la limite, et l'égalité passe" },
-     "reply": { "en": "Right. One is not under one: no pair breaks.", "fr": "Exact. Un n'est pas sous un : aucune paire ne casse." },
-     "correct": true },
-    { "label": { "en": "One: the A and B pair", "fr": "Une : la paire A et B" },
-     "reply": { "en": "No. Their gap of one equals the limit, and equality passes.", "fr": "Non. Leur écart de un égale la limite, et l'égalité passe." },
-     "correct": false },
-    { "label": { "en": "All three", "fr": "Les trois" },
-     "reply": { "en": "No. Only a gap under one would break, and the smallest gap is one.", "fr": "Non. Seul un écart sous un casserait, et le plus petit écart est un." },
-     "correct": false }
-   ] },
-  { "at": "@rememberEnd+0.5",
-   "text": { "en": "Which pair gets a marker on this chip?", "fr": "Quelle paire reçoit un marqueur sur cette puce ?" },
-   "hint": { "en": "Recall the gaps: one, three and eight against a limit of two.", "fr": "Rappelez les écarts : un, trois et huit face à une limite de deux." },
+    {
+     "label": {
+      "en": "None: a gap of one equals the limit, and equality passes",
+      "fr": "Aucune : un écart de un égale la limite, et l'égalité passe",
+      "zh": "没有：间距一等于限制，相等通过"
+     },
+     "reply": {
+      "en": "Right. One is not under one: no pair breaks.",
+      "fr": "Exact. Un n'est pas sous un : aucune paire ne casse.",
+      "zh": "正确。一不小于一：没有一对违规。"
+     },
+     "correct": true
+    },
+    {
+     "label": {
+      "en": "One: the A and B pair",
+      "fr": "Une : la paire A et B",
+      "zh": "一个：A 和 B 这一对"
+     },
+     "reply": {
+      "en": "No. Their gap of one equals the limit, and equality passes.",
+      "fr": "Non. Leur écart de un égale la limite, et l'égalité passe.",
+      "zh": "不对。它们的间距一等于限制，相等通过。"
+     },
+     "correct": false
+    },
+    {
+     "label": {
+      "en": "All three",
+      "fr": "Les trois",
+      "zh": "三个"
+     },
+     "reply": {
+      "en": "No. Only a gap under one would break, and the smallest gap is one.",
+      "fr": "Non. Seul un écart sous un casserait, et le plus petit écart est un.",
+      "zh": "不对。只有间距小于一才会违规，而最小的间距是一。"
+     },
+     "correct": false
+    }
+   ]
+  },
+  {
+   "at": "@rememberEnd+0.5",
+   "text": {
+    "en": "Which pair gets a marker on this chip?",
+    "fr": "Quelle paire reçoit un marqueur sur cette puce ?",
+    "zh": "这块芯片上哪一对得到标记？"
+   },
+   "hint": {
+    "en": "Recall the gaps: one, three and eight against a limit of two.",
+    "fr": "Rappelez les écarts : un, trois et huit face à une limite de deux.",
+    "zh": "回忆间距：一、三、八面对限制二。"
+   },
    "options": [
-    { "label": { "en": "A and B", "fr": "A et B" },
-     "reply": { "en": "Right. Gap one, under two.", "fr": "Exact. Écart un, sous deux." },
+    {
+     "label": {
+      "en": "A and B",
+      "fr": "A et B",
+      "zh": "A 和 B"
+     },
+     "reply": {
+      "en": "Right. Gap one, under two.",
+      "fr": "Exact. Écart un, sous deux.",
+      "zh": "正确。间距一，小于二。"
+     },
      "correct": true,
-     "reaction": { "anim": { "kind": "pop", "target": "marker:0" } } },
-    { "label": { "en": "B and D", "fr": "B et D" },
-     "reply": { "en": "No. Their gap is three, over two.", "fr": "Non. Leur écart est de trois, au-dessus de deux." },
+     "reaction": {
+      "anim": {
+       "kind": "pop",
+       "target": "marker:0"
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "B and D",
+      "fr": "B et D",
+      "zh": "B 和 D"
+     },
+     "reply": {
+      "en": "No. Their gap is three, over two.",
+      "fr": "Non. Leur écart est de trois, au-dessus de deux.",
+      "zh": "不对。它们的间距是三，大于二。"
+     },
      "correct": false,
-     "reaction": { "anim": { "kind": "shake", "target": "D" } } },
-    { "label": { "en": "A and V", "fr": "A et V" },
-     "reply": { "en": "No. Different layers never pair.", "fr": "Non. Des couches différentes ne font jamais paire." },
+     "reaction": {
+      "anim": {
+       "kind": "shake",
+       "target": "D"
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "A and V",
+      "fr": "A et V",
+      "zh": "A 和 V"
+     },
+     "reply": {
+      "en": "No. Different layers never pair.",
+      "fr": "Non. Des couches différentes ne font jamais paire.",
+      "zh": "不对。不同层永远不配对。"
+     },
      "correct": false,
-     "reaction": { "anim": { "kind": "shake", "target": "V" } } }
-   ] }
+     "reaction": {
+      "anim": {
+       "kind": "shake",
+       "target": "V"
+      }
+     }
+    }
+   ]
+  }
  ],
  "question": {
   "at": "slide:29:end+0.3",
-  "text": { "en": "Space rules compare two shapes. But one shape can break a rule alone. **How thin is too thin?**", "fr": "Les règles d'espace comparent deux formes. Mais une forme peut enfreindre une règle à elle seule. **À partir de quand est-ce trop mince ?**" },
-  "hint": { "en": "Think about a single shape, not a pair.", "fr": "Pensez à une seule forme, pas à une paire." },
+  "text": {
+   "en": "Space rules compare two shapes. But one shape can break a rule alone. **How thin is too thin?**",
+   "fr": "Les règles d'espace comparent deux formes. Mais une forme peut enfreindre une règle à elle seule. **À partir de quand est-ce trop mince ?**",
+   "zh": "间距规则比较两个图形。但一个图形能自己违反规则。**多薄才算太薄？**"
+  },
+  "hint": {
+   "en": "Think about a single shape, not a pair.",
+   "fr": "Pensez à une seule forme, pas à une paire.",
+   "zh": "想想一个图形，而不是一对。"
+  },
   "options": [
-   { "label": { "en": "When its smallest extent is too small", "fr": "Quand sa plus petite étendue est trop petite" },
-    "reply": { "en": "Yes. Lab 04 measures each region's smallest extent.", "fr": "Oui. Le Lab 04 mesure la plus petite étendue de chaque région." },
-    "correct": true },
-   { "label": { "en": "When two shapes sit too close", "fr": "Quand deux formes sont trop proches" },
-    "reply": { "en": "No. That is this lab's space rule, between two shapes. Lab 04 looks at one shape alone.", "fr": "Non. C'est la règle d'espace de ce lab, entre deux formes. Le Lab 04 regarde une forme seule." },
-    "correct": false },
-   { "label": { "en": "When a shape touches another", "fr": "Quand une forme en touche une autre" },
-    "reply": { "en": "No. Touching was a space trap here. Lab 04 measures a single shape.", "fr": "Non. Le contact était un piège d'espace ici. Le Lab 04 mesure une forme seule." },
-    "correct": false }
+   {
+    "label": {
+     "en": "When its smallest extent is too small",
+     "fr": "Quand sa plus petite étendue est trop petite",
+     "zh": "当它最小的跨度太小时"
+    },
+    "reply": {
+     "en": "Yes. Lab 04 measures each region's smallest extent.",
+     "fr": "Oui. Le Lab 04 mesure la plus petite étendue de chaque région.",
+     "zh": "是的。实验 04 测量每个区域的最小跨度。"
+    },
+    "correct": true
+   },
+   {
+    "label": {
+     "en": "When two shapes sit too close",
+     "fr": "Quand deux formes sont trop proches",
+     "zh": "当两个图形太近时"
+    },
+    "reply": {
+     "en": "No. That is this lab's space rule, between two shapes. Lab 04 looks at one shape alone.",
+     "fr": "Non. C'est la règle d'espace de ce lab, entre deux formes. Le Lab 04 regarde une forme seule.",
+     "zh": "不对。这是本实验的间距规则，比较两个图形。实验 04 只看一个图形。"
+    },
+    "correct": false
+   },
+   {
+    "label": {
+     "en": "When a shape touches another",
+     "fr": "Quand une forme en touche une autre",
+     "zh": "当一个图形与另一个相接时"
+    },
+    "reply": {
+     "en": "No. Touching was a space trap here. Lab 04 measures a single shape.",
+     "fr": "Non. Le contact était un piège d'espace ici. Le Lab 04 mesure une forme seule.",
+     "zh": "不对。相接是这里的间距陷阱。实验 04 测量一个图形。"
+    },
+    "correct": false
+   }
   ]
  },
  "chapters": [
-  { "at": "start",    "title": { "en": "The answer", "fr": "La réponse" } },
-  { "at": "slide:25", "title": { "en": "Browser lab", "fr": "Lab navigateur" } },
-  { "at": "slide:27", "title": { "en": "Python track", "fr": "Parcours Python" } },
-  { "at": "slide:28", "title": { "en": "Remember", "fr": "Retenez" } }
+  {
+   "at": "start",
+   "title": {
+    "en": "The answer",
+    "fr": "La réponse",
+    "zh": "答案"
+   }
+  },
+  {
+   "at": "slide:25",
+   "title": {
+    "en": "Browser lab",
+    "fr": "Lab navigateur",
+    "zh": "浏览器实验"
+   }
+  },
+  {
+   "at": "slide:27",
+   "title": {
+    "en": "Python track",
+    "fr": "Parcours Python",
+    "zh": "Python 路径"
+   }
+  },
+  {
+   "at": "slide:28",
+   "title": {
+    "en": "Remember",
+    "fr": "Retenez",
+    "zh": "记住"
+   }
+  }
  ],
  "claims": [
-  { "space": ["A", "B"], "value": 1, "limit": 2 },
-  { "space": ["B", "D"], "value": 3, "limit": 2 },
-  { "space": ["A", "D"], "value": 8, "limit": 2 },
-  { "markers": 1 }
+  {
+   "space": [
+    "A",
+    "B"
+   ],
+   "value": 1,
+   "limit": 2
+  },
+  {
+   "space": [
+    "B",
+    "D"
+   ],
+   "value": 3,
+   "limit": 2
+  },
+  {
+   "space": [
+    "A",
+    "D"
+   ],
+   "value": 8,
+   "limit": 2
+  },
+  {
+   "markers": 1
+  }
  ],
- "pausing": { "between": 0.55, "scene": 0.9, "question": 1.3, "tail": 3.0 },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 3.0
+ },
  "pauses": [
-  { "after": "@gaps", "sec": 1.2 },
-  { "after": "@s3End", "sec": 3.0 },
-  { "after": "@lower", "sec": 1.2 },
-  { "after": "@rememberEnd", "sec": 3.0 }
+  {
+   "after": "@gaps",
+   "sec": 1.2
+  },
+  {
+   "after": "@s3End",
+   "sec": 3.0
+  },
+  {
+   "after": "@lower",
+   "sec": 1.2
+  },
+  {
+   "after": "@rememberEnd",
+   "sec": 3.0
+  }
  ],
  "note": {
   "en": "Data: lessons/part-5/data/tiny-patterns.json, the Lab 03 checker's --json with rules scoped to min_space only (N+1 ban: no min_width/min_enclosure, no width key, no width claim; the engine derives the single space marker {A,B} value 1 limit 2 and its both-ways marker check passes). Claims: the three M1 gaps (A-B 1, B-D 3, A-D 8 vs limit 2) and 1 marker, all recomputed by the engine from the shapes. The hypothetical numbers said in the narration and on the cards (limit nine -> three markers, limit one -> no pair breaks, the touching example's gap zero) are not in this dataset; they are checked by tools/lab03-notes/stage3_facts.py, not by scene claims (LESSON_PLANS.md Wishes 1-2). Checkpoints: q0 at @s3End+0.5 (end of slide 24 sentence 3, inside a designed 3.0 s pause) asks the limit-one prediction BEFORE sentence 4 reveals 'no pair breaks at all'; q1 at @rememberEnd+0.5 (end of the one-word sentence 'Remember.', designed 3.0 s pause) is the plan's recap checkpoint, before the recap sentences 21-25; the closing card at slide:29:end+0.3 answers its own question (the Lab 04 handoff hook, no width numbers, no D thinness). The scene dims to 0.25 under every card. initial markers: 0 (deviation from the plan's 1, see README): the marker badge and counter re-show at @python, synced with 'exactly one marker comes back' (slide 27 sentence 15). Focus: M1 from the start (C and V dimmed, excluded from the checker's collision test) until @remember, then all for the recap and the handoff. q0 carries no reaction anim (the limit-one state is hypothetical, not in the dataset — same rule as Part 4's trap cards); q1 keeps the plan's reactions (pop marker:0, shake D, shake V).",
-  "fr": "Données : lessons/part-5/data/tiny-patterns.json, le --json du vérificateur du Lab 03 avec rules limité à min_space (interdiction N+1 : pas de min_width/min_enclosure, aucune clé width, aucun claim de largeur ; le moteur dérive l'unique marqueur d'espace {A,B} valeur 1 limite 2 et sa vérification des marqueurs dans les deux sens passe). Claims : les trois écarts de M1 (A-B 1, B-D 3, A-D 8 face à limite 2) et 1 marqueur, tous recalculés par le moteur à partir des formes. Les nombres hypothétiques dits dans la narration et sur les cartes (limite neuf -> trois marqueurs, limite un -> aucune paire ne casse, l'écart zéro de l'exemple du contact) sont absents de ce jeu de données ; ils sont vérifiés par tools/lab03-notes/stage3_facts.py, pas par des claims de scène (LESSON_PLANS.md Wishes 1-2). Points de contrôle : q0 à @s3End+0.5 (fin de la phrase 3 de la diapositive 24, dans une pause conçue de 3,0 s) pose la prédiction limite-un AVANT que la phrase 4 ne révèle « aucune paire ne casse » ; q1 à @rememberEnd+0.5 (fin de la phrase d'un mot « Retenez. », pause conçue de 3,0 s) est le point de récapitulation du plan, avant les phrases de rappel 21-25 ; la carte finale à slide:29:end+0.3 répond à sa propre question (le relais vers le Lab 04, sans nombres de largeur, sans finesse de D). La scène descend à 0,25 sous chaque carte. initial markers : 0 (écart au plan qui disait 1, voir README) : le badge marqueur et le compteur réapparaissent à @python, synchronisés avec « exactement un marqueur revient » (phrase 15 de la diapositive 27). Focus : M1 dès le début (C et V assombris, exclus du test de collision du vérificateur) jusqu'à @remember, puis all pour le rappel et le relais. q0 ne porte aucune anim de réaction (l'état limite-un est hypothétique, absent du jeu de données — même règle que les cartes de pièges de la partie 4) ; q1 garde les réactions du plan (pop marker:0, shake D, shake V)."
+  "fr": "Données : lessons/part-5/data/tiny-patterns.json, le --json du vérificateur du Lab 03 avec rules limité à min_space (interdiction N+1 : pas de min_width/min_enclosure, aucune clé width, aucun claim de largeur ; le moteur dérive l'unique marqueur d'espace {A,B} valeur 1 limite 2 et sa vérification des marqueurs dans les deux sens passe). Claims : les trois écarts de M1 (A-B 1, B-D 3, A-D 8 face à limite 2) et 1 marqueur, tous recalculés par le moteur à partir des formes. Les nombres hypothétiques dits dans la narration et sur les cartes (limite neuf -> trois marqueurs, limite un -> aucune paire ne casse, l'écart zéro de l'exemple du contact) sont absents de ce jeu de données ; ils sont vérifiés par tools/lab03-notes/stage3_facts.py, pas par des claims de scène (LESSON_PLANS.md Wishes 1-2). Points de contrôle : q0 à @s3End+0.5 (fin de la phrase 3 de la diapositive 24, dans une pause conçue de 3,0 s) pose la prédiction limite-un AVANT que la phrase 4 ne révèle « aucune paire ne casse » ; q1 à @rememberEnd+0.5 (fin de la phrase d'un mot « Retenez. », pause conçue de 3,0 s) est le point de récapitulation du plan, avant les phrases de rappel 21-25 ; la carte finale à slide:29:end+0.3 répond à sa propre question (le relais vers le Lab 04, sans nombres de largeur, sans finesse de D). La scène descend à 0,25 sous chaque carte. initial markers : 0 (écart au plan qui disait 1, voir README) : le badge marqueur et le compteur réapparaissent à @python, synchronisés avec « exactement un marqueur revient » (phrase 15 de la diapositive 27). Focus : M1 dès le début (C et V assombris, exclus du test de collision du vérificateur) jusqu'à @remember, puis all pour le rappel et le relais. q0 ne porte aucune anim de réaction (l'état limite-un est hypothétique, absent du jeu de données — même règle que les cartes de pièges de la partie 4) ; q1 garde les réactions du plan (pop marker:0, shake D, shake V).",
+  "zh": "数据：lessons/part-5/data/tiny-patterns.json，实验 03 检查器的 --json，rules 限于 min_space（N+1 禁令：没有 min_width/min_enclosure，没有 width 键，没有宽度 claim；引擎派生唯一的间距标记 {A,B} 值 1 限制 2，且双向标记检查通过）。Claims：M1 的三个间距（A–B 1、B–D 3、A–D 8 面对限制 2）以及 1 个标记，全部由引擎根据图形重新计算。旁白和卡片上所说的假设数字（限制九→三个标记、限制一→没有一对违规、相接示例的间距零）不在此数据集中；它们由 tools/lab03-notes/stage3_facts.py 校验，而非场景 claims（LESSON_PLANS.md Wishes 1-2）。检查点：q0 在 @s3End+0.5（第 24 幻灯第 3 句末尾，位于设计好的 3.0 秒暂停内）在 第 4 句揭示「没有一对违规」之前提出限制一的预测；q1 在 @rememberEnd+0.5（单词句「记住。」末尾，设计好的 3.0 秒暂停）是计划的回顾检查点，在回顾句 21-25 之前；结束卡在 slide:29:end+0.3 回答自己的问题（实验 04 的过渡钩子，没有宽度数字，没有 D 的细度）。场景在每张卡片下调暗到 0.25。initial markers: 0（与计划的 1 有偏差，见 README）：标记徽章和计数器在 @python 重新显示，与「恰好返回一个标记」同步（第 27 幻灯第 15 句）。焦点：从开始用 M1（C 和 V 调暗，被排除在检查器的碰撞测试之外）直到 @remember，之后为回顾和过渡用 all。q0 不携带反应 anim（限制一状态是假设的，不在此数据集中——与第 4 部分的陷阱卡片相同的规则）；q1 保留计划的反应（pop marker:0、shake D、shake V）。"
  }
 }

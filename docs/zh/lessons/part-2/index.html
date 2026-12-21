@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab 03 · 第2部分 · 谁是邻居？</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* v5.3: follow the site-wide light/dark theme (localStorage "site-theme", written by the page that frames this
+   lesson). Same-origin pages hear the "storage" event, so a toggle on the site flips this page live too. */
+try { var __t = localStorage.getItem("site-theme"); if (__t === "dark" || __t === "light") document.documentElement.dataset.theme = __t; } catch (e) {}
+window.addEventListener("storage", function (e) { if (e.key === "site-theme") document.documentElement.dataset.theme = (e.newValue === "dark" || e.newValue === "light") ? e.newValue : ""; });
+</script>
+<style>@font-face{font-family:'Fraunces';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/fraunces-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Source Sans 3';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Source Sans 3';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Source Sans 3';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format('woff2')}</style>
+<meta name="lesson:title" content="谁是邻居？">
+<meta name="lesson:duration" content="132.9">
+<meta name="lesson:engine" content="5.9">
+<style>
+/* lesson.css — styles for the animated lesson player (lesson-engine.js).
+   Layout: one reading column. A 16:9 stage carries the lesson; captions and transport sit under it,
+   then chapters and the "your turn" bench. Group colours follow the course labs: the group holding
+   the first node name is blue, the next green, then amber and rose; cut edges are red. */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --ink: #17201c;
+  --muted: #56625c;
+  --line: #d6ddd8;
+  --stage: #fbfcfa;
+  --edge: #7a8780;
+  --g0: #1d4ed8;
+  --g1: #0f6b5c;
+  --g2: #b45309;
+  --g3: #9f1239;
+  --cut: #dc2626;
+  --heavy: #b45309;
+  --copper: #a8662a;
+  --unplaced: #94a3b8;
+  --tint0: rgba(29, 78, 216, 0.07);
+  --tint1: rgba(15, 107, 92, 0.08);
+  --said: #17201c;
+  --unsaid: #9aa49f;
+  --mark: #fde68a;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+    --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+    --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+    --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+    --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1412; --surface: #151d1a; --ink: #e6ece9; --muted: #9ba7a1; --line: #2a3531;
+  --stage: #111916; --edge: #85938c; --g0: #6f8fff; --g1: #36b39b; --g2: #f59e0b; --g3: #fb7185;
+  --cut: #f87171; --heavy: #f59e0b; --copper: #d39a5c; --unplaced: #66758a;
+  --tint0: rgba(111, 143, 255, 0.10); --tint1: rgba(54, 179, 155, 0.10);
+  --said: #e6ece9; --unsaid: #5f6b66; --mark: #78350f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }   /* v5.4: the canvas itself follows the theme — an embedded page never falls back to the default white in dark mode */
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px; margin: 0;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 22px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 62ch; }
+.lede a, .note a { color: inherit; }
+
+/* ---------- player ---------- */
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stage { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--stage); container-type: inline-size; overflow: hidden; }
+.stage svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.ov { position: absolute; opacity: 0; will-change: opacity, transform; }
+.ov [data-a] { display: inline-block; opacity: 0; }
+
+.hl { font-family: var(--display); font-weight: 700; font-size: 4.3cqw; line-height: 1.08; letter-spacing: -0.01em; max-width: 60cqw; }
+.hl b, .tag b, .sub b, .qcard b { color: var(--g0); font-weight: 700; }
+.red { color: var(--cut); }
+.sub { font-family: var(--body); font-size: 2.1cqw; color: var(--muted); font-weight: 600; margin-top: .6cqw; }
+.term { display: grid; gap: .4cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; box-shadow: 0 .6cqw 2cqw rgba(0,0,0,.06); }
+.term .t { font-family: var(--display); font-size: 3.4cqw; font-weight: 700; }
+.term .d { font-size: 1.9cqw; color: var(--muted); }
+.chip { display: inline-block; font-family: var(--mono); font-size: 2.2cqw; font-weight: 500; padding: .5cqw 1.3cqw; border-radius: 99px; border: 2px solid var(--ink); background: var(--surface); }
+.tag { font-family: var(--body); font-weight: 700; font-size: 2.2cqw; background: var(--surface); border: 1px solid var(--line); border-radius: .9cqw; padding: .6cqw 1.2cqw; }
+.tags { display: grid; gap: 1cqw; justify-items: start; }
+.tag .n, .num { font-family: var(--mono); color: var(--heavy); }
+.label { font-family: var(--display); font-weight: 700; font-size: 2.8cqw; }
+.label.c0 { color: var(--g0); } .label.c1 { color: var(--g1); } .label.c2 { color: var(--g2); } .label.c3 { color: var(--g3); }
+.vocab { display: grid; gap: .8cqw; font-size: 2cqw; }
+.vocab div { background: var(--surface); border: 1px solid var(--line); border-radius: .8cqw; padding: .5cqw 1.1cqw; }
+.vocab b { font-family: var(--display); font-size: 2.3cqw; margin-right: .6cqw; }
+.eq { font-family: var(--mono); font-size: 3.4cqw; font-weight: 500; background: var(--surface); border: 1px solid var(--line); border-radius: 1cqw; padding: 1cqw 1.6cqw; white-space: nowrap; }
+.eq .red { font-weight: 700; }
+.stamp { font-family: var(--display); font-weight: 700; font-size: 6cqw; color: var(--cut); border: .45cqw solid var(--cut); border-radius: 1cqw; padding: .2cqw 1.6cqw; rotate: -9deg; letter-spacing: .06em; text-transform: uppercase; background: color-mix(in srgb, var(--stage) 80%, transparent); }
+.bigq { width: 100cqw; }
+.bigq .q { font-family: var(--display); font-size: 16cqw; font-weight: 700; line-height: 1; color: var(--muted); text-align: center; }
+.bigq .hl { max-width: none; text-align: center; font-size: 3.6cqw; }
+.cmp { display: grid; gap: 1cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.4cqw; padding: 2cqw 2.4cqw; width: 62cqw; box-shadow: 0 .8cqw 3cqw rgba(0,0,0,.08); }
+.cmp .row { display: grid; grid-template-columns: 1.4fr .7fr 1.3fr; align-items: baseline; gap: 1.4cqw; font-size: 2.3cqw; }
+.cmp .row .k { font-family: var(--mono); font-size: 3cqw; font-weight: 500; }
+.cmp .bad .k { color: var(--cut); }
+.cmp .good .k { color: var(--g1); }
+/* v5.4 UX: the "Pause & Guess" card is centered in the stage by its overlay — .ov-question spans the whole stage
+   with 12px padding and flex-centers the card, so the storyboard's x/y can no longer push it off the frame. */
+.ov-question { inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+/* while the auto-pause pins the card, ONLY the asked card (.live, set by the engine) paints above the other
+   checkpoint cards and catches the pointer (scroll a too-tall card, select text); every other card stays
+   click-through, exactly as before — before v5.5 the rule matched every .qcard, so the invisible (opacity-0)
+   later-DOM cards stacked on top of the pinned one and ate its clicks */
+.stage.asking .ov-question.live { z-index: 6; }
+.stage.asking .ov-question.live .qcard { pointer-events: auto; }
+/* v5.4 UX: the card can never be taller than the stage minus the overlay's 24px padding — it scrolls internally
+   (overflow-y) instead of clipping off the bottom edge; vertical spacing tightened a touch for 3-option cards */
+.qcard { background: var(--surface); border: 2px solid var(--ink); border-radius: 1.4cqw; padding: 1.3cqw 2cqw; width: 44cqw; display: grid; gap: .5cqw; max-height: calc(100% - 24px); overflow-y: auto; }
+.qcard .e { font-family: var(--mono); font-size: 1.7cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--heavy); }
+.qcard .q { font-family: var(--display); font-size: 3.1cqw; font-weight: 700; line-height: 1.12; }
+.qcard .h { font-size: 1.8cqw; color: var(--muted); }
+.qbtns { display: none; gap: .8cqw; flex-wrap: wrap; }
+.stage.asking .ov-question.live .qbtns { display: flex; }
+.qbtns .btn { font-size: 1.8cqw; padding: .55cqw 1.2cqw; }
+.qans { color: var(--ink); font-size: 1.9cqw; }
+.qans:empty { display: none; }
+/* v5.4: after an answer the options fold away and Continue ▶ stands out — playback auto-resumes in 2.5 s */
+.qcard.answered .qbtns { display: none; }
+/* v5.4 UX: option buttons render in uniform neutral text before the guess — even if a storyboard label still
+   carried markup, nothing inside a .qbtns button may take the accent colour (the engine also escapes labels) */
+.qcard .qbtns .btn :is(b, strong, .red, .num) { color: inherit; font-weight: inherit; }
+.qrow { display: flex; gap: .9cqw; justify-content: flex-end; }
+.qcard.answered .qrow .qcont { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* v5.4 UX: crisp hover/focus on the checkpoint option & action buttons (Skip/Continue too, and the bench copy):
+   an ~11% accent-tinted background + accent border + 1px lift, 120ms — the vars swap, so both themes get it */
+.qbtns .btn, .qrow .btn, .bench-opts .btn { transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease; }
+.qbtns .btn:hover, .qbtns .btn:focus-visible,
+.qrow .btn:hover, .qrow .btn:focus-visible,
+.bench-opts .btn:hover, .bench-opts .btn:focus-visible {
+  background: color-mix(in srgb, var(--g0) 11%, var(--surface));
+  border-color: var(--g0); color: var(--ink); cursor: pointer; transform: translateY(-1px);
+}
+/* v5.5 UX: correct/wrong styling appears only AFTER a click (the picked option, plus the right one when the
+   pick is wrong) — before that all options are neutral; the tinted background makes the highlight unmistakable
+   and these rules sit after the hover rules, so they win the equal-specificity tie */
+.qbtns .btn.good { border-color: var(--g1); color: var(--g1); background: color-mix(in srgb, var(--g1) 14%, var(--surface)); }
+.qbtns .btn.bad { border-color: var(--cut); color: var(--cut); background: color-mix(in srgb, var(--cut) 12%, var(--surface)); }
+.thumbs { display: flex; gap: 2cqw; }
+.thumb { background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1cqw; display: grid; gap: .4cqw; justify-items: center; width: 22cqw; position: relative; }
+.thumb svg { width: 100%; height: auto; display: block; }
+.thumb .c { font-family: var(--mono); font-size: 1.75cqw; font-weight: 500; white-space: nowrap; }
+.thumb.best { border: 2px solid var(--g1); }
+.thumb .ok { position: absolute; top: -1.6cqw; right: -1.2cqw; background: var(--g1); color: #fff; font-weight: 700; font-size: 1.7cqw; border-radius: 99px; padding: .3cqw 1cqw; }
+
+.counter { display: grid; justify-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: .9cqw 1.6cqw; min-width: 15cqw; }
+.counter .l, .balance .l { font-family: var(--mono); font-size: 1.6cqw; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.counter .v { font-family: var(--mono); font-size: 6.2cqw; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter.bad .v { color: var(--cut); }
+.counter.good .v { color: var(--g1); }
+.balance { display: grid; gap: .8cqw; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2cqw; padding: 1.2cqw 1.6cqw; width: 19cqw; }
+.bars { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.6cqw; height: 15cqw; align-items: end; }
+.bar { background: var(--g0); border-radius: .5cqw .5cqw 0 0; height: 0; display: flex; justify-content: center; align-items: flex-start; color: #fff; font-family: var(--mono); font-size: 2cqw; padding-top: .3cqw; }
+.bar.c1 { background: var(--g1); } .bar.c2 { background: var(--g2); } .bar.c3 { background: var(--g3); }
+.cap { position: absolute; left: -.6cqw; right: -.6cqw; height: 0; border-top: .3cqw dashed var(--cut); opacity: 0; }
+.cap span { position: absolute; right: 0; top: -2.6cqw; font-family: var(--mono); font-size: 1.5cqw; color: var(--cut); }
+.verdict { font-weight: 700; font-size: 1.9cqw; min-height: 1.2em; }
+.verdict.no { color: var(--cut); }
+.verdict.yes { color: var(--g1); }
+.banner { position: absolute; left: 2cqw; top: 2cqw; display: none; gap: 1cqw; align-items: center; pointer-events: auto; font-size: 1.9cqw; }
+.stage.free .banner { display: flex; }
+.banner b { font-family: var(--display); font-size: 2.6cqw; }
+
+/* svg pieces */
+.node rect { transition: fill .45s, stroke .45s; }
+.g0 rect { fill: var(--g0); stroke: var(--g0); }
+.g1 rect { fill: var(--g1); stroke: var(--g1); }
+.g2 rect { fill: var(--g2); stroke: var(--g2); }
+.g3 rect { fill: var(--g3); stroke: var(--g3); }
+.nu rect { fill: var(--unplaced); stroke: var(--unplaced); }
+.ncell rect { fill: var(--surface); stroke: var(--copper); stroke-width: 3; }
+.node text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; }
+.ncell text { fill: var(--ink); }
+.node { cursor: pointer; }
+.node:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.main { stroke: var(--edge); stroke-linecap: round; transition: stroke .35s; }
+.wire { stroke: var(--copper); stroke-width: 2.2; stroke-linecap: round; }
+.edge.cut .main { stroke: var(--cut); stroke-dasharray: 10 7; }
+.edge.heavy .main { stroke: var(--heavy); }
+.edge.pulse .main { animation: lesson-pulse 1s ease-in-out 2; }
+@keyframes lesson-pulse { 50% { stroke-width: 12; } }
+.wl rect { fill: var(--stage); stroke: var(--line); transition: fill .3s, stroke .3s; }
+.wl text { fill: var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.edge.cut .wl rect { stroke: var(--cut); }
+.edge.flash .wl rect { fill: var(--mark); stroke: var(--heavy); }
+.chipbody { fill: none; stroke: var(--copper); stroke-width: 3; }
+.pin { fill: var(--copper); }
+.divider { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 8; }
+.tint0 { fill: var(--tint0); }
+.tint1 { fill: var(--tint1); }
+
+/* captions */
+.captions { padding: 14px 18px; border-top: 1px solid var(--line); min-height: 3.6em; font-size: 19px; line-height: 1.45; }
+.captions span { color: var(--unsaid); transition: color .15s; }
+.captions span.said { color: var(--said); }
+.player.nocc .captions { display: none; }
+
+/* transport */
+.transport { display: grid; grid-template-columns: auto 1fr auto; gap: 10px 14px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid var(--line); }
+.play { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); font-size: 18px; cursor: pointer; display: grid; place-items: center; }
+.scrub { display: grid; gap: 4px; min-width: 0; }
+.scrub input { width: 100%; accent-color: var(--g0); }
+.time { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button, .tbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tbtn { border: 1px solid var(--line); border-radius: 8px; }
+.tbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+/* v5.6: questions toggle + volume cluster */
+.qbtn[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+.volbox { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; background: var(--surface); }
+.volbox .vbtn { border: 0; background: none; cursor: pointer; font-size: 14px; padding: 4px 2px; line-height: 1; }
+.volbox .vol { width: 90px; accent-color: var(--g0); }
+.volval { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--g0); outline-offset: 2px; }
+/* v5.8 (2026-12-15), mobile-responsive player (tested at 375–390 px width, 390x844 portrait):
+   the control bar reflows into a clean 2-row layout — the seek/scrub bar spans the FULL width on
+   top (with a 24px thumb so it is grabbable), the play button + grouped option controls sit below
+   with >= 40px tap targets; the volume cluster compacts (64px slider) and wraps cleanly — the
+   mute button and the GainNode boost chain are untouched. */
+@media (max-width: 640px) {
+  body { padding-block: 14px 32px; }
+  .wrap { gap: 14px; }
+  .transport { grid-template-columns: auto 1fr; grid-template-areas: "scrub scrub" "play opts"; row-gap: 10px; padding: 10px 12px 12px; }
+  .transport .play { grid-area: play; width: 44px; height: 44px; }
+  .scrub { grid-area: scrub; }
+  /* larger, easier-to-grab scrub thumb on touch screens */
+  .scrub input { -webkit-appearance: none; appearance: none; height: 30px; background: transparent; cursor: pointer; }
+  .scrub input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--line); }
+  .scrub input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: var(--g0); border: 2px solid var(--surface); }
+  .scrub input::-moz-range-track { height: 8px; border-radius: 4px; background: var(--line); }
+  .scrub input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--g0); border: 2px solid var(--surface); }
+  .opts { grid-area: opts; justify-content: flex-start; gap: 8px; }
+  .opts .seg button, .opts .tbtn, .opts .sbtn, .volbox .vbtn, .subsel select { min-width: 40px; min-height: 40px; padding: 8px 12px; font-size: 14px; }
+  .subsel { font-size: 14px; }
+  /* compact volume cluster: mute + a 64px slider + value wrap cleanly instead of overflowing;
+     the slider still drives the same log curve / GainNode boost (engine untouched) */
+  .volbox { padding: 2px 6px; }
+  .volbox .vol { width: 64px; height: 30px; }
+  .captions { font-size: 16px; padding: 10px 12px; min-height: 3.2em; }
+  /* v5.8: Pause & Predict card on a phone — near full stage width, full-width tappable option
+     buttons (>= 44px tall), readable cqw-scaled text, and an internal scroll fallback so a tall
+     card never clips off the stage (the overlay keeps 8px padding, the card caps at 100% - 16px) */
+  .ov-question { padding: 8px; }
+  .qcard { width: 94cqw; max-height: calc(100% - 16px); padding: 3cqw 4cqw; gap: 1.6cqw; border-radius: 4cqw; }
+  .qcard .e { font-size: 3cqw; }
+  .qcard .q { font-size: 5.4cqw; }
+  .qcard .h, .qcard .qans { font-size: 3.6cqw; }
+  .qbtns { flex-direction: column; gap: 1.6cqw; }
+  .qbtns .btn { width: 100%; min-height: 44px; font-size: 4.2cqw; padding: 2cqw 3cqw; border-radius: 3cqw; }
+  .qrow { gap: 2cqw; }
+  .qrow .btn { flex: 1; min-height: 44px; font-size: 4.2cqw; padding: 2cqw 3cqw; border-radius: 3cqw; }
+}
+
+/* chapters + bench */
+.chapters { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chapters button { width: 100%; display: grid; grid-template-columns: 4.5em 1fr; gap: 10px; text-align: left; background: none; border: 0; border-left: 3px solid var(--line); padding: 6px 12px; font: inherit; color: var(--muted); cursor: pointer; }
+.chapters button .ts { font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.chapters button[aria-current="true"] { border-left-color: var(--g0); color: var(--ink); font-weight: 600; }
+.cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; align-items: start; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+h2 { font-family: var(--display); font-size: 24px; margin: 0 0 8px; }
+.bench { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.bench.pulse { animation: lesson-benchin 1.2s ease 2; }
+@keyframes lesson-benchin { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--g0) 35%, transparent); } }
+.bench p { margin: 0; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn { font: 600 15px var(--body); padding: 8px 14px; border-radius: 9px; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.seedbox { width: 5.5em; font: 500 15px var(--mono); padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.feedback { border-left: 3px solid var(--g1); padding: 4px 0 4px 12px; }
+.feedback:empty { display: none; }
+.readout { font-family: var(--mono); font-size: 14.5px; background: var(--bg); border-radius: 8px; padding: 10px 12px; font-variant-numeric: tabular-nums; }
+.note { font-size: 14px; color: var(--muted); max-width: 70ch; }
+.ok { color: var(--g1); font-weight: 700; } .no { color: var(--cut); font-weight: 700; }
+.norec .node rect, .norec .main, .norec .wl rect { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .node rect, .main, .wl rect, .captions span { transition: none !important; }
+  .edge.pulse .main, .bench.pulse { animation: none; }
+}
+
+/* ---------- floorplan scene (B*-tree + floor of blocks) ----------
+   Block colours come from the lab (one fixed colour per block id, the course's paper palette) and are set inline.
+   Tree links: left child = solid ("next door"), right child = dashed ("upstairs"). The skyline is amber. */
+:root { --sky: #d97706; --waste: rgba(220, 38, 38, 0.10); --over: rgba(220, 38, 38, 0.13); --gridline: #e3e8e4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; } }
+:root[data-theme="dark"] { --sky: #fbbf24; --waste: rgba(248, 113, 113, 0.14); --over: rgba(248, 113, 113, 0.16); --gridline: #1f2a26; }
+.fp-gridlines line { stroke: var(--gridline); stroke-width: 1; }
+.fp-outline { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 9 6; opacity: .55; }
+.fp-outline-lab { font-family: var(--mono); font-size: 14px; fill: var(--muted); text-anchor: end; }
+.fp-floorline { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.fp-axis text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-axis .fp-axis-y { text-anchor: end; }
+.fp-overzone { fill: url(#fp-over); stroke: none; transition: opacity .3s; }
+.fp-over-line { stroke: var(--cut); stroke-width: 2.4; opacity: .55; }
+.fp-hatch-bg { fill: var(--waste); }
+.fp-hatch-line { stroke: var(--cut); stroke-width: 2; opacity: .35; }
+.fp-waste { fill: url(#fp-hatch); }
+.fpb rect { stroke-width: 2; fill-opacity: .92; }
+.fpb .fp-bid { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 21px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpb .fp-dim { fill: #fff; font-family: var(--mono); font-size: 12.5px; text-anchor: middle; dominant-baseline: central; opacity: .9; pointer-events: none; }
+.fpb.out rect { stroke: var(--cut); stroke-width: 4; stroke-dasharray: 7 4; }
+.fpb.hl rect, .fpn.hl circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-sky { fill: none; stroke: var(--sky); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.fp-bbox { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; }
+.fp-bboxlab rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.fp-bboxlab text { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.fp-coords circle { fill: var(--ink); }
+.fp-coords text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.fp-edge { stroke: var(--edge); stroke-width: 3; stroke-linecap: round; }
+.fp-edge.right { stroke-dasharray: 8 6; }
+.fpn circle { stroke-width: 3; }
+.fpn .fp-ring { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.fpn.hl .fp-ring { opacity: 1; }
+.fpn text { font-family: var(--body); font-weight: 700; font-size: 20px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.fpk { cursor: pointer; }
+.fpk:focus-visible { outline: none; }
+.fpk:focus-visible rect, .fpk:focus-visible circle:not(.fp-ring) { stroke: var(--ink); stroke-width: 4; }
+.fp-badges circle { fill: var(--ink); }
+.fp-badges text { fill: var(--bg); font-family: var(--mono); font-size: 12.5px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.fp-link rect { fill: var(--surface); stroke: var(--line); }
+.fp-link text { font-family: var(--body); font-size: 13px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.fp-legal { font-family: var(--body); font-weight: 700; font-size: 1.9cqw; background: var(--surface); border: 2px solid var(--line); border-radius: .9cqw; padding: .4cqw 1.1cqw; white-space: nowrap; }
+.fp-legal.yes { color: var(--g1); border-color: var(--g1); }
+.fp-legal.no { color: var(--cut); border-color: var(--cut); }
+.fp-counter { min-width: 17cqw; }
+.fp-thumb svg { max-height: 16cqw; }
+.fp-ops .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.norec .fp-overzone { transition: none !important; }
+
+/* ---------- placement scene (v5) ---------- */
+.pl-chip { fill: var(--tint0); stroke: none; }
+.pl-gridlines line { stroke: var(--line); stroke-width: 1; opacity: .55; }
+/* v5.1 heat grid: the GCell lattice and one tile per GCell, painted from the deposit replay */
+.pl-glines line { stroke: var(--heavy); stroke-width: 1.4; stroke-dasharray: 6 4; opacity: .6; }
+.pl-tile { stroke: none; }
+.pl-tilering { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0; }
+.pl-tilering.hl { opacity: 1; }
+.pl-wall { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 6; opacity: .5; transition: stroke .15s, opacity .15s; }
+.pl-wall.hit { stroke: var(--cut); opacity: 1; }
+.pl-axis text { font-family: var(--mono); font-size: 12px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.pl-axis .pl-axis-y { text-anchor: end; }
+.pl-net rect { fill: var(--edge); fill-opacity: .05; stroke: var(--edge); stroke-width: 1.6; }
+.pl-net line { stroke: var(--copper); stroke-width: 2.4; stroke-linecap: round; opacity: .8; }
+.pl-net text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-net.hot rect { stroke: var(--heavy); stroke-width: 2.6; fill: var(--heavy); fill-opacity: .08; }
+.pl-trial { fill: none; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 6 5; }
+.plk { cursor: grab; outline: none; touch-action: none; }
+.plk rect { stroke: var(--surface); stroke-width: 1.5; }
+.plk text, .pl-ghost text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 16px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.plk .pl-ring { fill: none; stroke: var(--ink); stroke-width: 2.5; opacity: 0; }
+.plk.hl .pl-ring, .plk:focus-visible .pl-ring { opacity: 1; }
+.plk.pad rect:not(.pl-ring) { stroke: var(--ink); stroke-width: 2.5; }
+.pl-ghost rect { fill: var(--heavy); fill-opacity: .35; stroke: var(--heavy); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-ghost.bad rect { fill: var(--cut); stroke: var(--cut); }
+.pl-ghost text { fill: var(--ink); }
+.pl-bestpos rect { fill: none; stroke-width: 2.2; stroke-dasharray: 4 4; }
+.pl-thermo .tube { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.pl-thermo text { font-family: var(--mono); font-size: 13px; fill: var(--muted); text-anchor: middle; }
+.pl-thermo text.v { font-size: 14px; font-weight: 500; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card text { font-family: var(--body); font-size: 18px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pl-card .delta { font-family: var(--mono); font-size: 21px; font-weight: 500; }
+.pl-card .delta.worse, .pl-card .verdict.no { fill: var(--cut); }
+.pl-card .delta.better, .pl-card .verdict.yes { fill: var(--g1); }
+.pl-card .delta.free, .pl-card .verdict.free { fill: var(--muted); }
+.pl-card .verdict { font-weight: 700; font-size: 22px; text-anchor: end; }
+.pl-dice .track { fill: var(--line); fill-opacity: .55; stroke: var(--edge); stroke-width: 1.2; }
+.pl-dice .pfill { fill: var(--g1); opacity: .75; }
+.pl-dice .pfill.sure { opacity: .3; }
+.pl-dice text { font-family: var(--body); font-size: 15.5px; fill: var(--muted); }
+.pl-dice text.u { font-family: var(--mono); font-size: 13.5px; text-anchor: middle; fill: var(--ink); }
+.pl-dice .marker line { stroke: var(--ink); stroke-width: 2.5; }
+.pl-dice .marker circle { fill: var(--ink); stroke: var(--surface); stroke-width: 2; }
+.pl-dice .marker.yes circle { fill: var(--g1); } .pl-dice .marker.no circle { fill: var(--cut); }
+.pl-tally text { font-family: var(--body); font-size: 17px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; white-space: pre; }
+.pl-tally text.kinds { font-size: 15px; font-weight: 400; fill: var(--muted); }
+.pl-chart .axis, .pl-spread .axis { stroke: var(--edge); stroke-width: 1.5; }
+.pl-chart .cur { fill: none; stroke: var(--g0); stroke-width: 2.4; stroke-linejoin: round; }
+.pl-chart .best { fill: none; stroke: var(--g1); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-chart .dot { fill: var(--g0); stroke: var(--surface); stroke-width: 2; }
+.pl-chart .startline { stroke: var(--edge); stroke-width: 1; stroke-dasharray: 3 5; }
+.pl-chart text, .pl-spread text { font-family: var(--mono); font-size: 12.5px; fill: var(--muted); }
+.pl-chart .tick { text-anchor: end; dominant-baseline: central; }
+.pl-chart .tick.x, .pl-spread .tick.x { text-anchor: start; dominant-baseline: auto; }
+.pl-chart .tick.x.end { text-anchor: end; } .pl-spread .tick.x.mid { text-anchor: middle; }
+.pl-chart .lab.start { text-anchor: end; }
+.pl-chart .lab.bestl { fill: var(--g1); font-weight: 500; }
+.pl-spread .d { fill: var(--edge); }
+.pl-spread .d.hot { fill: var(--heavy); stroke: var(--surface); stroke-width: 1.5; }
+.pl-spread .median { stroke: var(--g0); stroke-width: 2; stroke-dasharray: 5 4; }
+.pl-spread .lab.med { fill: var(--g0); }
+.pl-spread .lab.hot { fill: var(--heavy); font-weight: 500; font-size: 13.5px; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pl-spread .lab.endl { text-anchor: end; }
+.pl-spread .lead { stroke: var(--heavy); stroke-width: 1.2; }
+.pl-spread .scap { font-family: var(--body); font-size: 15px; fill: var(--ink); }
+.pl-counter { min-width: 17cqw; }
+.pl-ops label { display: inline-flex; gap: 6px; align-items: center; font-size: 14.5px; }
+.pl-seed { width: 5.5em; font: inherit; padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.pl-thumb svg { width: 11cqw; }
+.pl-piles rect { fill: none; stroke: var(--cut); stroke-width: 3; }
+.pl-piles circle { fill: var(--cut); stroke: var(--surface); stroke-width: 2; }
+.pl-piles text { fill: #fff; font-family: var(--mono); font-weight: 500; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.pl-land .ground { fill: var(--tint1); stroke: none; }
+.pl-land .line { fill: none; stroke: var(--g1); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-land .ball { fill: var(--heavy); stroke: var(--surface); stroke-width: 2.5; }
+.pl-land .lab { font-family: var(--body); font-size: 15.5px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+
+/* ---------- inside the all-parts player ---------- */
+html.embedded body { background: transparent; padding: 0; margin: 0; }
+html.embedded .wrap { padding: 14px 16px 6px; }   /* v5.4: clean padding when framed by the player (was 0) */
+/* v5.4: the part-title header is a surface card in BOTH themes, so dark mode keeps a readable heading on a
+   dark surface instead of pale text on the transparent (white-default) canvas */
+html.embedded .wrap > header { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+html.embedded .wrap > header .eyebrow { display: none; }
+html.embedded .wrap > header h1 { font-size: clamp(20px, 2.6vw, 28px); margin-top: 0; }
+
+/* ---------- subtitles menu ---------- */
+.subsel { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.subsel select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; }
+.captions:lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; letter-spacing: .02em; }
+
+/* ---------- sounds button ---------- */
+.sbtn { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.sbtn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.sbtn[aria-pressed="false"] { color: var(--muted); }
+.opts { flex-wrap: wrap; }
+
+/* ---------- v5.7 routing scene (detailed-routing labs: track grid, blockages, pins, access points) ---------- */
+.rt-chip { fill: color-mix(in srgb, var(--stage) 82%, transparent); stroke: var(--copper); stroke-width: 3; }
+.rt-line { stroke: var(--line); stroke-width: 1; opacity: .8; }
+.rt-dot { fill: var(--edge); opacity: .55; }
+.rt-block { fill: color-mix(in srgb, var(--cut) 26%, var(--stage)); stroke: var(--cut); stroke-width: 2.4; stroke-dasharray: 8 5; }
+.rt-block.on { fill: color-mix(in srgb, var(--cut) 45%, var(--stage)); stroke-width: 3.4; }
+.rt-block.bad { fill: color-mix(in srgb, var(--cut) 60%, var(--stage)); }
+.rt-pin { cursor: pointer; }
+.rt-pin .rt-pinbody { fill: var(--g0); stroke: var(--ink); stroke-width: 2; }
+.rt-pin.sel .rt-pinbody { fill: var(--g2); stroke-width: 3.4; }
+.rt-pin .rt-pinlabel { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 17px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.rt-accbox { fill: var(--g1); stroke: var(--ink); stroke-width: 1.6; }
+.rt-accbox.blocked { fill: var(--cut); }
+.rt-acclabel { fill: var(--ink); font-family: var(--mono); font-size: 15px; font-weight: 500; }
+.rt-arrowline { stroke: var(--heavy); stroke-width: 3; }
+.rt-arrowhead { fill: var(--heavy); }
+.rt-arrow.hot .rt-arrowline { stroke: var(--cut); stroke-width: 5; }
+.rt-arrow.hot .rt-arrowhead { fill: var(--cut); }
+.rt-ring { stroke: var(--g2); }
+.rt-react.ok { stroke: var(--g1); }
+.rt-react.bad { stroke: var(--cut); }
+.rt-react.okfill { fill: var(--g1); stroke: none; }
+.rt-react.badfill { fill: var(--cut); stroke: none; }
+
+/* ---------- v5.9 pattern scene (DRC-style layout pattern matching: layers, rules, markers) ----------
+   Layer fills come from the lab (the course core's palette: M1 #2a6f97, M2 #bc4749, VIA #6a994e), set as
+   presentation attributes in the engine, so the CSS classes below only add strokes and effects. */
+.pt-chip { fill: color-mix(in srgb, var(--stage) 82%, transparent); stroke: var(--copper); stroke-width: 3; }
+.pt-grid line { stroke: var(--line); stroke-width: 1; opacity: .5; }
+.pt-shape { cursor: pointer; }
+.pt-shape rect { fill-opacity: .85; stroke-width: 2; }
+.pt-shape text { fill: #fff; font-family: var(--body); font-weight: 700; font-size: 17px; text-anchor: middle; dominant-baseline: central; pointer-events: none; paint-order: stroke; stroke: rgba(0, 0, 0, .25); stroke-width: 3px; }
+.pt-shape.hl rect { stroke: var(--ink); stroke-width: 4; fill-opacity: 1; }
+.pt-shape:focus-visible { outline: none; }
+.pt-shape:focus-visible rect { stroke: var(--ink); stroke-width: 4; }
+.pt-shape rect.bad { stroke: var(--cut); stroke-width: 4; }
+.pt-edge { stroke: var(--heavy); stroke-width: 5; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.pt-medge { stroke: var(--heavy); stroke-width: 5; stroke-linecap: round; }
+.pt-marrow { stroke: var(--ink); stroke-width: 2.5; }
+.pt-mhead { fill: var(--ink); }
+.pt-mval { font-family: var(--mono); font-size: 15px; font-weight: 500; fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pt-note { font-family: var(--body); font-size: 14px; font-weight: 600; fill: var(--muted); text-anchor: middle; paint-order: stroke; stroke: var(--stage); stroke-width: 4px; }
+.pt-badge rect { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.pt-badge text { font-family: var(--mono); font-size: 13px; font-weight: 500; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.pt-badge.ok rect { stroke: var(--g1); fill: color-mix(in srgb, var(--g1) 14%, var(--surface)); }
+.pt-badge.ok text { fill: var(--g1); font-weight: 700; }
+.pt-badge.no rect { stroke: var(--cut); fill: color-mix(in srgb, var(--cut) 12%, var(--surface)); }
+.pt-badge.no text { fill: var(--cut); font-weight: 700; }
+.pt-marker .pt-badge rect { fill: var(--cut); stroke: var(--cut); }
+.pt-marker .pt-badge text { fill: #fff; font-weight: 700; }
+.pt-marker.ok .pt-badge rect { fill: var(--g1); stroke: var(--g1); }
+.pt-mpole { stroke: var(--cut); stroke-width: 2.5; }
+.pt-marker.ok .pt-mpole { stroke: var(--g1); }
+.pt-react { fill: none; stroke-width: 5; }
+.pt-react.ok { stroke: var(--g1); }
+.pt-react.bad { stroke: var(--cut); }
+.pt-modes .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+</style>
+</head>
+<body>
+<div id="lesson-root"></div>
+<audio id="lesson-audio" preload="metadata" src="lesson-zh.m4a"></audio>
+<script src="../lesson-engine.js"></script>
+<script>
+LessonEngine.mount({"sb": {"scene": "pattern", "pageTitle": {"en": "Lab 03 · Part 2 · Who is a neighbor?", "fr": "Lab 03 · Partie 2 · Qui est un voisin ?", "zh": "Lab 03 · 第2部分 · 谁是邻居？"}, "eyebrow": {"en": "learn_pattern_matching · Lab 03 · animated lesson", "fr": "learn_pattern_matching · Lab 03 · leçon animée", "zh": "learn_pattern_matching · Lab 03 · 动画课"}, "title": {"en": "Who is a neighbor?", "fr": "Qui est un voisin ?", "zh": "谁是邻居？"}, "lede": {"en": "Part 2 of 5 (slides 6-11). Part 1 asked whether the A-B gap was smaller than two; this part answers it, then teaches the two neighbor conditions — same layer first, then shared height — and measures the gap as a horizontal subtraction. Two mid-part Pause & Predict checkpoints, then the closing guess on the B-D gap (answered in Part 3).", "fr": "Partie 2 sur 5 (diapositives 6-11). La partie 1 demandait si l'écart A-B était plus petit que deux ; cette partie y répond, puis enseigne les deux conditions de voisin — d'abord la même couche, ensuite la hauteur partagée — et mesure l'écart comme une soustraction horizontale. Deux points « Pause et prédis » en milieu de partie, puis le devinement final sur l'écart B-D (répondu en partie 3).", "zh": "第 2 部分共 5 部分（第 6–11 幻灯）。第 1 部分问 A–B 的间距是否小于二；本部分给出答案，然后教授两个邻居条件——先同层，再共享高度——并把间距测量为水平减法。两个中段「暂停猜一猜」检查点，最后是对 B–D 间距的猜测（答案在第 3 部分）。"}, "anchors": {"gap": {"slide": 6, "en": "gap", "fr": "écart", "zh": "间距"}, "first": {"slide": 7, "en": "first", "fr": "première", "zh": "第一个"}, "layerEnd": {"slide": 7, "en": "layer#1", "fr": "couche#1", "edge": "end", "zh": "层#1"}, "m2": {"slide": 7, "en": "M2", "fr": "M2", "zh": "M2"}, "shadow": {"slide": 8, "en": "shadow", "fr": "ombre", "zh": "影子"}, "shapeEnd": {"slide": 8, "en": "shape", "fr": "forme", "edge": "end", "zh": "图形"}, "coversA": {"slide": 8, "en": "covers#0", "fr": "couvre#0", "zh": "覆盖#0"}, "coversB": {"slide": 8, "en": "covers#1", "fr": "couvre#1", "zh": "覆盖#1"}, "band": {"slide": 8, "en": "band", "fr": "bande", "zh": "这一段"}, "projection": {"slide": 8, "en": "projection", "fr": "projection", "zh": "投影"}, "touching": {"slide": 9, "en": "Touching", "fr": "toucher#0", "zh": "相接#0"}, "horizontal": {"slide": 10, "en": "horizontal", "fr": "horizontale", "zh": "水平"}, "eleven": {"slide": 10, "en": "Eleven", "fr": "Onze", "zh": "十一"}, "ten": {"slide": 10, "en": "ten", "fr": "dix", "zh": "十#1"}, "one": {"slide": 10, "en": "one", "fr": "un#1", "zh": "一#1"}, "look": {"slide": 11, "en": "look", "fr": "Regardez", "zh": "看看"}, "overlap": {"slide": 11, "en": "overlap", "fr": "chevauchent", "zh": "重叠"}}, "initial": {"camera": "A,B", "focus": "M1", "markers": 0, "gap": ["A", "B"]}, "timeline": [{"at": "@gap", "camera": "A,B", "gap": ["A", "B"]}, {"at": "@first", "camera": "chip", "focus": "M1", "gap": "none"}, {"at": "@layerEnd-0.2", "dim": 0.25}, {"at": "@m2", "dim": 1}, {"at": "@shadow", "edges": ["A:left", "A:right", "B:left", "B:right"]}, {"at": "@shapeEnd-0.2", "dim": 0.25}, {"at": "@coversA", "dim": 1}, {"at": "@touching", "edges": []}, {"at": "@horizontal", "camera": "A,B", "gap": ["A", "B"]}, {"at": "@look", "camera": "B,D", "hl": ["B", "D"], "gap": "none"}, {"at": "slide:11:end-0.4", "dim": 0.25}], "show": [{"show": "highlight", "from": "@look", "to": "end", "ids": ["B", "D"]}], "widgets": {"counter": {"x": 3, "y": 78}}, "overlays": [{"from": "start", "to": "slide:7", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "Smaller: the gap is **one**", "fr": "Plus petit : l'écart est de **un**", "zh": "更小：间距是**一**"}}, {"from": "slide:7", "to": "slide:8", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "Same **layer** first", "fr": "La **couche** d'abord", "zh": "先**同层**"}}, {"from": "@m2", "to": "slide:8", "x": 62, "y": 10, "type": "tag", "text": {"en": "C sits on M2: never pairs", "fr": "C est sur M2 : jamais avec A ou B", "zh": "C 在 M2 层：永不配对"}}, {"from": "@layerEnd+0.5", "to": "@m2", "type": "question", "q": 0}, {"from": "slide:8", "to": "@projection", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "Shared **height**", "fr": "La hauteur **partagée**", "zh": "共享**高度**"}}, {"from": "@shapeEnd+0.5", "to": "@coversA", "type": "question", "q": 1}, {"from": "@coversA", "to": "slide:9", "x": 62, "y": 10, "type": "tags", "items": [{"text": {"en": "A: heights two to six", "fr": "A : hauteurs deux à six", "zh": "A：高度二到六"}, "at": "@coversA"}, {"text": {"en": "B: heights two to five", "fr": "B : hauteurs deux à cinq", "zh": "B：高度二到五"}, "at": "@coversB"}, {"text": {"en": "shared band: two to five", "fr": "bande partagée : deux à cinq", "zh": "共享段：二到五"}, "at": "@band"}]}, {"from": "@projection", "to": "slide:9", "x": 3, "y": 4, "type": "term", "text": {"en": "Projection overlap", "fr": "Chevauchement de projection", "zh": "投影重叠"}, "sub": {"en": "the shared band of height", "fr": "la bande de hauteur partagée", "zh": "共享的高度段"}}, {"from": "slide:9", "to": "slide:10", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "Touching does **not** count", "fr": "Se toucher ne compte **pas**", "zh": "相接**不算**数"}}, {"from": "@touching", "to": "slide:10", "x": 3, "y": 22, "type": "stamp", "text": {"en": "not neighbors", "fr": "pas voisins", "zh": "不是邻居"}}, {"from": "slide:10", "to": "slide:11", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "Measuring the **gap**", "fr": "Mesurer l'**écart**", "zh": "测量**间距**"}}, {"from": "@eleven", "to": "slide:11", "x": 50, "y": 10, "type": "eq", "text": {"en": "{Eleven@eleven} {− ten@ten} {= one@one}", "fr": "{Onze@eleven} {− dix@ten} {= un@one}", "zh": "{十一@eleven} {− 十@ten} {= 一@one}"}}, {"from": "slide:11", "to": "end", "x": 3, "y": 4, "type": "headline", "size": 3.6, "text": {"en": "B and **D**", "fr": "B et **D**", "zh": "B 和 **D**"}, "sub": {"en": "{heights overlap too@overlap}", "fr": "{leurs hauteurs se chevauchent aussi@overlap}", "zh": "{高度也重叠@overlap}"}}, {"from": "slide:11:end+0.3", "to": "end", "type": "question"}], "questions": [{"at": "@layerEnd+0.5", "text": {"en": "Condition one: the layer. Can C and A form a pair?", "fr": "Condition une : la couche. C et A peuvent-ils former une paire ?", "zh": "条件一：层。C 和 A 能组成一对吗？"}, "hint": {"en": "Look at the chip: which layer is C on?", "fr": "Regardez la puce : sur quelle couche est C ?", "zh": "看看这块芯片：C 在哪一层？"}, "options": [{"label": {"en": "No: C is on M2, A is on M1", "fr": "Non : C est sur M2, A sur M1", "zh": "不能：C 在 M2，A 在 M1"}, "reply": {"en": "Right. Different layers never pair.", "fr": "Exact. Des couches différentes ne s'apparient jamais.", "zh": "正确。不同层永远不配对。"}, "correct": true, "reaction": {"anim": {"kind": "pulse", "target": "C"}}}, {"label": {"en": "Yes: they sit close on the chip", "fr": "Oui : elles sont proches sur la puce", "zh": "能：它们在芯片上很近"}, "reply": {"en": "No. Close is not enough: the layers differ.", "fr": "Non. Proche ne suffit pas : les couches diffèrent.", "zh": "不对。接近不够：层不同。"}, "correct": false, "reaction": {"anim": {"kind": "flash", "target": "C"}}}, {"label": {"en": "Yes: their heights overlap", "fr": "Oui : leurs hauteurs se chevauchent", "zh": "能：它们的高度重叠"}, "reply": {"en": "No. C is not on A's layer.", "fr": "Non. C n'est pas sur la couche de A.", "zh": "不对。C 不在 A 所在的层。"}, "correct": false, "reaction": {"anim": {"kind": "flash", "target": "A"}}}]}, {"at": "@shapeEnd+0.5", "text": {"en": "Do the shadows of A and B share any height?", "fr": "Les ombres de A et B partagent-elles une hauteur ?", "zh": "A 和 B 的影子有共享的高度吗？"}, "hint": {"en": "Look at where A and B sit, top to bottom.", "fr": "Regardez où se situent A et B, de haut en bas.", "zh": "看看 A 和 B 的位置，从上到下。"}, "options": [{"label": {"en": "Yes, a band from two to five", "fr": "Oui, une bande de deux à cinq", "zh": "有，二到五这一段"}, "reply": {"en": "Right. That shared band is the projection overlap.", "fr": "Exact. Cette bande partagée est le chevauchement de projection.", "zh": "正确。这段共享区间就是投影重叠。"}, "correct": true, "reaction": {"anim": {"kind": "pulse", "target": "A"}}}, {"label": {"en": "No, they miss each other", "fr": "Non, elles se manquent", "zh": "没有，它们错开了"}, "reply": {"en": "No. Look at their heights again.", "fr": "Non. Regardez leurs hauteurs à nouveau.", "zh": "不对。再看看它们的高度。"}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "B"}}}, {"label": {"en": "They only touch", "fr": "Elles ne font que se toucher", "zh": "它们只是相接"}, "reply": {"en": "No. They share a real band, not just a touch.", "fr": "Non. Elles partagent une vraie bande, pas un simple contact.", "zh": "不对。它们共享一段真实区间，不只是相接。"}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "A"}}}]}], "question": {"at": "slide:11:end+0.3", "text": {"en": "Is the gap between B and D **smaller than two**?", "fr": "L'écart entre B et D est-il **plus petit que deux** ?", "zh": "B 和 D 之间的间距**小于二**吗？"}, "hint": {"en": "B ends at fifteen. D starts at eighteen.", "fr": "B finit à quinze. D commence à dix-huit.", "zh": "B 结束于十五。D 开始于十八。"}, "options": [{"label": {"en": "Smaller", "fr": "Plus petit", "zh": "更小"}, "reply": {"en": "No. The gap is three. Part 3 compares it.", "fr": "Non. L'écart est de trois. La partie 3 le compare.", "zh": "不对。间距是三。第 3 部分比较它。"}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "D"}}}, {"label": {"en": "Larger", "fr": "Plus grand", "zh": "更大"}, "reply": {"en": "Right. Three is more than two. Part 3 shows the comparison.", "fr": "Exact. Trois est plus que deux. La partie 3 montre la comparaison.", "zh": "正确。三大于二。第 3 部分展示比较。"}, "correct": true, "reaction": {"anim": {"kind": "pulse", "target": "D"}}}, {"label": {"en": "Exactly two", "fr": "Exactement deux", "zh": "恰好二"}, "reply": {"en": "No. It is three. Part 3 shows it.", "fr": "Non. Il est de trois. La partie 3 le montre.", "zh": "不对。是三。第 3 部分展示。"}, "correct": false, "reaction": {"anim": {"kind": "shake", "target": "B"}}}]}, "chapters": [{"at": "start", "title": {"en": "The answer", "fr": "La réponse", "zh": "答案"}}, {"at": "slide:7", "title": {"en": "Same layer", "fr": "La même couche", "zh": "同层"}}, {"at": "slide:8", "title": {"en": "Shared height", "fr": "La hauteur partagée", "zh": "共享高度"}}, {"at": "slide:10", "title": {"en": "Measuring", "fr": "La mesure", "zh": "测量"}}], "claims": [{"space": ["A", "B"], "value": 1, "limit": 2}, {"space": ["B", "D"], "value": 3, "limit": 2}], "pausing": {"between": 0.55, "scene": 0.9, "question": 1.3, "tail": 3.0}, "pauses": [{"after": "@gap", "sec": 1.2}, {"after": "@layerEnd", "sec": 3.0}, {"after": "@shapeEnd", "sec": 3.0}], "note": {"en": "Data: lessons/part-2/data/tiny-patterns.json, the Lab 03 checker's --json with rules scoped to min_space only (N+1 ban: no min_width/min_enclosure, no width key, no width claim, markers stay 0 all part). Claims: A-B gap 1 < limit 2 and B-D gap 3 vs limit 2, recomputed by the engine from the shapes. Two mid-part checkpoints sit in designed 3 s pauses: q0 after slide 7 sentence 2 ('Both shapes must sit on the same layer.'), BEFORE sentence 3 reveals C's layer; q1 after slide 8 sentence 2 ('Drop a shadow straight down from each shape.'), BEFORE sentences 3-6 reveal the shared band. The scene dims to 0.25 under every card so no card covers a shape.", "fr": "Données : lessons/part-2/data/tiny-patterns.json, le --json du vérificateur du Lab 03 avec rules limité à min_space (interdiction N+1 : pas de min_width/min_enclosure, aucune clé width, aucun claim de largeur, marqueurs à 0 toute la partie). Claims : écart A-B 1 < limite 2 et écart B-D 3 face à limite 2, recalculés par le moteur à partir des formes. Deux points de mi-parcours dans des pauses conçues de 3 s : q0 après la phrase 2 de la diapositive 7 (« Les deux formes doivent être sur la même couche. »), AVANT que la phrase 3 ne révèle la couche de C ; q1 après la phrase 2 de la diapositive 8 (« Laissez tomber une ombre bien droite depuis chaque forme. »), AVANT que les phrases 3-6 ne révèlent la bande partagée. La scène descend à 0,25 sous chaque carte pour qu'aucune carte ne couvre une forme.", "zh": "数据：lessons/part-2/data/tiny-patterns.json，实验 03 检查器的 --json，rules 限于 min_space（N+1 禁令：没有 min_width/min_enclosure，没有 width 键，没有宽度 claim，标记全程为 0）。Claims：A–B 间距 1 < 限制 2，B–D 间距 3 面对限制 2，由引擎根据图形重新计算。两个中段检查点位于设计好的 3 秒暂停中：q0 在第 7 幻灯第 2 句之后（「两个图形必须在同一层上。」），在 第 3 句揭示 C 的层之前；q1 在第 8 幻灯第 2 句之后（「从每个图形正下方投下影子。」），在 第 3–6 句揭示共享段之前。场景在每张卡片下调暗到 0.25，因此没有卡片覆盖图形。"}, "pattern": {"chip": {"x0": 0, "y0": 0, "x1": 24, "y1": 16}, "layers": ["M1", "M2", "VIA"], "colors": {"M1": "#2a6f97", "M2": "#bc4749", "VIA": "#6a994e"}, "shapes": [{"id": "A", "layer": "M1", "x0": 2, "y0": 2, "x1": 10, "y1": 6}, {"id": "B", "layer": "M1", "x0": 11, "y0": 2, "x1": 15, "y1": 5}, {"id": "D", "layer": "M1", "x0": 18, "y0": 2, "x1": 19, "y1": 8}, {"id": "C", "layer": "M2", "x0": 4, "y0": 8, "x1": 14, "y1": 12}, {"id": "V", "layer": "VIA", "x0": 5, "y0": 3, "x1": 7, "y1": 5}], "rules": {"min_space": {"M1": 2, "M2": 2}}, "markers": [{"type": "space", "layer": "M1", "shapes": ["A", "B"], "value": 1, "limit": 2}], "measurements": [{"type": "space", "shapes": ["A", "B"], "value": 1, "limit": 2}, {"type": "space", "shapes": ["A", "D"], "value": 8, "limit": 2}, {"type": "space", "shapes": ["B", "D"], "value": 3, "limit": 2}]}}, "timing": {"lang": "zh", "slides": [6, 11], "source": "edge-tts", "voice": "zh-CN-YunxiNeural", "rate": "-4%", "words": "exact", "duration": 132.92, "sentences": [{"slide": 6, "text": "更小。", "start": 0.102, "end": 0.818, "pause_after": 0.55, "words": [{"w": "更", "t": 0.102}, {"w": "小", "t": 0.349}]}, {"slide": 6, "text": "A 和 B 之间的间距是一。", "start": 2.524, "end": 4.568, "pause_after": 1.2, "words": [{"w": "A", "t": 2.524}, {"w": "和", "t": 2.863}, {"w": "B", "t": 3.071}, {"w": "之间", "t": 3.266}, {"w": "的", "t": 3.501}, {"w": "间距", "t": 3.605}, {"w": "是", "t": 4.061}, {"w": "一", "t": 4.295}]}, {"slide": 6, "text": "不过在评判任何一对之前，我们得先问谁算邻居。", "start": 6.772, "end": 10.561, "pause_after": 0.55, "words": [{"w": "不过", "t": 6.772}, {"w": "在", "t": 7.019}, {"w": "评判", "t": 7.15}, {"w": "任何", "t": 7.501}, {"w": "一对", "t": 7.775}, {"w": "之前", "t": 7.983}, {"w": "我们", "t": 9.012}, {"w": "得", "t": 9.324}, {"w": "先", "t": 9.415}, {"w": "问", "t": 9.598}, {"w": "谁", "t": 9.741}, {"w": "算", "t": 9.975}, {"w": "邻居", "t": 10.157}]}, {"slide": 6, "text": "两个条件决定一对图形是否存在。", "start": 12.122, "end": 15.195, "pause_after": 0.55, "words": [{"w": "两", "t": 12.122}, {"w": "个", "t": 12.343}, {"w": "条件", "t": 12.435}, {"w": "决定", "t": 13.125}, {"w": "一对", "t": 13.463}, {"w": "图形", "t": 13.698}, {"w": "是否", "t": 14.31}, {"w": "存在", "t": 14.726}]}, {"slide": 6, "text": "我们一次看一个条件。", "start": 16.776, "end": 18.182, "pause_after": 1.4500000000000002, "words": [{"w": "我们", "t": 16.776}, {"w": "一次", "t": 17.102}, {"w": "看", "t": 17.375}, {"w": "一个", "t": 17.492}, {"w": "条件", "t": 17.648}]}, {"slide": 7, "text": "第一个条件是层。", "start": 20.65, "end": 21.991, "pause_after": 0.55, "words": [{"w": "第一个", "t": 20.65}, {"w": "条件", "t": 21.041}, {"w": "是", "t": 21.405}, {"w": "层", "t": 21.522}]}, {"slide": 7, "text": "两个图形必须在同一层上。", "start": 23.552, "end": 25.779, "pause_after": 3.0, "words": [{"w": "两个", "t": 23.552}, {"w": "图形", "t": 23.904}, {"w": "必须", "t": 24.633}, {"w": "在", "t": 24.893}, {"w": "同", "t": 25.036}, {"w": "一", "t": 25.245}, {"w": "层", "t": 25.336}, {"w": "上", "t": 25.505}]}, {"slide": 7, "text": "C 在 M2 层，所以 C 永远不与 A 或 B 配对。", "start": 29.792, "end": 34.232, "pause_after": 0.55, "words": [{"w": "C", "t": 29.792}, {"w": "在", "t": 30.183}, {"w": "M", "t": 30.391}, {"w": "2", "t": 30.612}, {"w": "层", "t": 30.795}, {"w": "所以", "t": 31.42}, {"w": "C", "t": 32.071}, {"w": "永远", "t": 32.474}, {"w": "不", "t": 32.839}, {"w": "与", "t": 33.021}, {"w": "A", "t": 33.243}, {"w": "或", "t": 33.451}, {"w": "B", "t": 33.698}, {"w": "配对", "t": 33.868}]}, {"slide": 7, "text": "配对只在一层之内形成。", "start": 35.814, "end": 37.884, "pause_after": 0.55, "words": [{"w": "配对", "t": 35.814}, {"w": "只", "t": 36.413}, {"w": "在", "t": 36.569}, {"w": "一", "t": 36.699}, {"w": "层", "t": 36.804}, {"w": "之内", "t": 36.999}, {"w": "形成", "t": 37.324}]}, {"slide": 7, "text": "层过滤最先执行，在任何测量之前。", "start": 39.46, "end": 42.819, "pause_after": 1.4500000000000002, "words": [{"w": "层", "t": 39.46}, {"w": "过滤", "t": 39.72}, {"w": "最先", "t": 40.124}, {"w": "执行", "t": 40.554}, {"w": "在", "t": 41.387}, {"w": "任何", "t": 41.609}, {"w": "测量", "t": 41.986}, {"w": "之前", "t": 42.325}]}, {"slide": 8, "text": "第二个条件是高度。", "start": 45.302, "end": 46.812, "pause_after": 0.55, "words": [{"w": "第二个", "t": 45.302}, {"w": "条件", "t": 45.81}, {"w": "是", "t": 46.148}, {"w": "高度", "t": 46.266}]}, {"slide": 8, "text": "从每个图形正下方投下影子。", "start": 48.372, "end": 51.133, "pause_after": 3.0, "words": [{"w": "从", "t": 48.372}, {"w": "每个", "t": 48.659}, {"w": "图形", "t": 48.932}, {"w": "正", "t": 49.466}, {"w": "下方", "t": 49.661}, {"w": "投下", "t": 50.286}, {"w": "影子", "t": 50.677}]}, {"slide": 8, "text": "两个影子必须共有一段高度。", "start": 55.164, "end": 57.43, "pause_after": 0.55, "words": [{"w": "两", "t": 55.164}, {"w": "个", "t": 55.438}, {"w": "影子", "t": 55.516}, {"w": "必须", "t": 56.206}, {"w": "共有", "t": 56.531}, {"w": "一段", "t": 56.818}, {"w": "高度", "t": 57.039}]}, {"slide": 8, "text": "A 覆盖的高度是二到六。", "start": 59.002, "end": 60.799, "pause_after": 0.55, "words": [{"w": "A", "t": 59.002}, {"w": "覆盖", "t": 59.262}, {"w": "的", "t": 59.549}, {"w": "高度", "t": 59.653}, {"w": "是", "t": 59.966}, {"w": "二到六", "t": 60.2}]}, {"slide": 8, "text": "B 覆盖的高度是二到五。", "start": 62.384, "end": 64.22, "pause_after": 0.55, "words": [{"w": "B", "t": 62.384}, {"w": "覆盖", "t": 62.723}, {"w": "的", "t": 62.996}, {"w": "高度", "t": 63.113}, {"w": "是", "t": 63.439}, {"w": "二到五", "t": 63.647}]}, {"slide": 8, "text": "它们的影子共有二到五这一段，叫作投影重叠。", "start": 65.79, "end": 69.84, "pause_after": 1.4500000000000002, "words": [{"w": "它们", "t": 65.79}, {"w": "的", "t": 66.064}, {"w": "影子", "t": 66.155}, {"w": "共有", "t": 66.819}, {"w": "二", "t": 67.131}, {"w": "到", "t": 67.274}, {"w": "五", "t": 67.418}, {"w": "这", "t": 67.626}, {"w": "一段", "t": 67.743}, {"w": "叫", "t": 68.433}, {"w": "作", "t": 68.681}, {"w": "投影", "t": 68.837}, {"w": "重叠", "t": 69.267}]}, {"slide": 9, "text": "相接不等于共有。", "start": 72.304, "end": 73.658, "pause_after": 0.55, "words": [{"w": "相接", "t": 72.304}, {"w": "不", "t": 72.851}, {"w": "等于", "t": 72.994}, {"w": "共有", "t": 73.229}]}, {"slide": 9, "text": "如果一个图形恰好结束在另一个开始的地方，影子只会相接。", "start": 75.23, "end": 80.035, "pause_after": 0.55, "words": [{"w": "如果", "t": 75.23}, {"w": "一个", "t": 75.53}, {"w": "图形", "t": 75.725}, {"w": "恰好", "t": 76.454}, {"w": "结束", "t": 76.871}, {"w": "在", "t": 77.157}, {"w": "另", "t": 77.313}, {"w": "一个", "t": 77.405}, {"w": "开始", "t": 77.574}, {"w": "的", "t": 77.899}, {"w": "地方", "t": 77.99}, {"w": "影子", "t": 78.746}, {"w": "只", "t": 79.267}, {"w": "会", "t": 79.436}, {"w": "相接", "t": 79.579}]}, {"slide": 9, "text": "这样一对不算邻居对。", "start": 81.612, "end": 83.175, "pause_after": 0.55, "words": [{"w": "这样", "t": 81.612}, {"w": "一对不算", "t": 81.925}, {"w": "邻居", "t": 82.576}, {"w": "对", "t": 82.875}]}, {"slide": 9, "text": "没有共有高度，就没有间距可测量。", "start": 84.73, "end": 87.478, "pause_after": 1.4500000000000002, "words": [{"w": "没有", "t": 84.73}, {"w": "共有", "t": 85.056}, {"w": "高度", "t": 85.342}, {"w": "就", "t": 86.045}, {"w": "没有", "t": 86.228}, {"w": "间距", "t": 86.475}, {"w": "可", "t": 86.865}, {"w": "测量", "t": 87.009}]}, {"slide": 10, "text": "间距是水平距离。", "start": 89.948, "end": 91.393, "pause_after": 0.55, "words": [{"w": "间距", "t": 89.948}, {"w": "是", "t": 90.495}, {"w": "水平", "t": 90.612}, {"w": "距离", "t": 90.964}]}, {"slide": 10, "text": "取 B 的左边，减去 A 的右边。", "start": 92.97, "end": 95.457, "pause_after": 0.55, "words": [{"w": "取", "t": 92.97}, {"w": "B", "t": 93.283}, {"w": "的", "t": 93.413}, {"w": "左边", "t": 93.53}, {"w": "减去", "t": 94.272}, {"w": "A", "t": 94.728}, {"w": "的", "t": 94.897}, {"w": "右边", "t": 95.001}]}, {"slide": 10, "text": "十一减十得一。", "start": 97.024, "end": 98.469, "pause_after": 0.55, "words": [{"w": "十一", "t": 97.024}, {"w": "减", "t": 97.61}, {"w": "十", "t": 97.857}, {"w": "得", "t": 98.04}, {"w": "一", "t": 98.157}]}, {"slide": 10, "text": "这个差值就是 A 和 B 之间的间距。", "start": 100.022, "end": 103.473, "pause_after": 0.55, "words": [{"w": "这个", "t": 100.022}, {"w": "差值", "t": 100.335}, {"w": "就", "t": 101.233}, {"w": "是", "t": 101.428}, {"w": "A", "t": 101.871}, {"w": "和", "t": 102.236}, {"w": "B", "t": 102.509}, {"w": "之间", "t": 102.704}, {"w": "的", "t": 102.939}, {"w": "间距", "t": 103.03}]}, {"slide": 10, "text": "同样的减法适用于任何相对的一对。", "start": 105.036, "end": 108.044, "pause_after": 0.55, "words": [{"w": "同样", "t": 105.036}, {"w": "的", "t": 105.401}, {"w": "减法", "t": 105.492}, {"w": "适用", "t": 106.195}, {"w": "于", "t": 106.625}, {"w": "任何", "t": 106.859}, {"w": "相对", "t": 107.224}, {"w": "的", "t": 107.588}, {"w": "一对", "t": 107.679}]}, {"slide": 10, "text": "如果 B 在 A 的左边，我们就反向相减。", "start": 109.618, "end": 112.613, "pause_after": 1.4500000000000002, "words": [{"w": "如果", "t": 109.618}, {"w": "B", "t": 109.996}, {"w": "在", "t": 110.152}, {"w": "A", "t": 110.295}, {"w": "的", "t": 110.491}, {"w": "左边", "t": 110.595}, {"w": "我们", "t": 111.337}, {"w": "就", "t": 111.558}, {"w": "反向", "t": 111.767}, {"w": "相减", "t": 112.183}]}, {"slide": 11, "text": "现在看看 M1 层上的 B 和 D。", "start": 115.076, "end": 117.615, "pause_after": 0.55, "words": [{"w": "现在", "t": 115.076}, {"w": "看看", "t": 115.428}, {"w": "M", "t": 116.092}, {"w": "1", "t": 116.365}, {"w": "层", "t": 116.521}, {"w": "上", "t": 116.691}, {"w": "的", "t": 116.86}, {"w": "B", "t": 116.977}, {"w": "和", "t": 117.185}, {"w": "D", "t": 117.381}]}, {"slide": 11, "text": "它们也是并排的。", "start": 119.178, "end": 120.493, "pause_after": 0.55, "words": [{"w": "它们", "t": 119.178}, {"w": "也", "t": 119.608}, {"w": "是", "t": 119.712}, {"w": "并排", "t": 119.816}, {"w": "的", "t": 120.194}]}, {"slide": 11, "text": "它们的高度也重叠。", "start": 122.056, "end": 123.684, "pause_after": 0.55, "words": [{"w": "它们", "t": 122.056}, {"w": "的", "t": 122.421}, {"w": "高度", "t": 122.512}, {"w": "也", "t": 122.929}, {"w": "重叠", "t": 123.059}]}, {"slide": 11, "text": "暂停猜一猜：B 和 D 之间的间距小于二吗？", "start": 125.246, "end": 129.022, "pause_after": 3.0, "words": [{"w": "暂停", "t": 125.246}, {"w": "猜一", "t": 125.637}, {"w": "猜", "t": 125.884}, {"w": "B", "t": 126.757}, {"w": "和", "t": 126.978}, {"w": "D", "t": 127.134}, {"w": "之间", "t": 127.303}, {"w": "的", "t": 127.564}, {"w": "间距", "t": 127.681}, {"w": "小于", "t": 128.163}, {"w": "二", "t": 128.514}, {"w": "吗", "t": 128.723}]}]}, "lang": "zh", "subs": {"en": ["Smaller.", "The gap between A and B is one.", "But before we judge any pair, we must ask who counts as a neighbor.", "Two conditions decide whether a pair exists at all.", "We will take the two conditions one at a time.", "The first condition is the layer.", "Both shapes must sit on the same layer.", "C sits on M2, so C never pairs with A or B.", "Pairs only form inside one layer.", "The layer filter comes first, before any measuring.", "The second condition is height.", "Drop a shadow straight down from each shape.", "The two shadows must share some height.", "A covers heights two to six.", "B covers heights two to five.", "Their shadows share the band from two to five, called the projection overlap.", "Touching is not sharing.", "If one shape ended exactly where the other began, the shadows would only touch.", "Such a pair is not a neighbor pair.", "There is no shared height, so there is no gap to measure.", "The gap is a horizontal distance.", "Take the left edge of B and subtract the right edge of A.", "Eleven minus ten gives one.", "That difference is the gap between A and B.", "The same subtraction works for any facing pair.", "If B sat left of A, we would subtract the other way.", "Now look at B and D on M1.", "They also sit side by side.", "Their heights overlap too.", "Pause and guess: is the gap between B and D smaller than two?"], "fr": ["Plus petit.", "L'écart entre A et B est de un.", "Mais avant de juger une paire, nous devons nous demander qui compte comme voisin.", "Deux conditions décident si une paire existe ou non.", "Nous prendrons les deux conditions une par une.", "La première condition est la couche.", "Les deux formes doivent être sur la même couche.", "C est sur M2, donc C ne s'apparie jamais avec A ou B.", "Les paires ne se forment qu'à l'intérieur d'une seule couche.", "Le filtre de couche vient d'abord, avant toute mesure.", "La deuxième condition est la hauteur.", "Laissez tomber une ombre bien droite depuis chaque forme.", "Les deux ombres doivent partager une hauteur.", "A couvre les hauteurs de deux à six.", "B couvre les hauteurs de deux à cinq.", "Leurs ombres partagent la bande de deux à cinq, appelée le chevauchement de projection.", "Se toucher n'est pas partager.", "Si une forme finissait exactement là où l'autre commençait, les ombres ne feraient que se toucher.", "Une telle paire n'est pas une paire voisine.", "Il n'y a pas de hauteur partagée, donc pas d'écart à mesurer.", "L'écart est une distance horizontale.", "Prenez le bord gauche de B et soustrayez le bord droit de A.", "Onze moins dix donne un.", "Cette différence est l'écart entre A et B.", "La même soustraction marche pour toute paire face à face.", "Si B était à gauche de A, nous soustrairions dans l'autre sens.", "Regardez maintenant B et D sur M1.", "Elles sont aussi côte à côte.", "Leurs hauteurs se chevauchent aussi.", "Pause et devinez : l'écart entre B et D est-il plus petit que deux ?"]}, "storageKey": "lab03-pattern-lesson-speed"});
+</script>
+</body>
+</html>

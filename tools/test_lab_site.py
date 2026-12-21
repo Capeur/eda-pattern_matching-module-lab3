@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browser test of the BUILT site's lab (single-layer edge-pair, space — Lab 03), in English and French.
+"""Browser test of the BUILT site's lab (single-layer edge-pair, space — Lab 03), in English, French and Chinese.
 
 It is the course's own platform/tools/single-layer-edge-pair/tests/test_lab_playwright.py (same learner actions,
 same cases: every challenge passes when solved with the real controls, and never on page load, from the Reset to
@@ -7,18 +7,18 @@ starter preset, from the study reveal, after an edit made on the reveal, from a 
 measurement, from missing or reversed records; the five pedagogy widgets — min_space slider + live flip badge, pair
 trace table, match replay stepper, live rule checklist, keep-out/excluded forbidden zones — plus the purity
 invariant: operating every widget leaves the challenge state byte-identical and does NOT count as a learner action)
-run against docs/ and docs/fr/. The actions use element ids and shape names, so they are identical in both
-languages; the per-language strings (button labels, widget texts, verdict words) are read from each built lab's own
-strings module via node, so the test clicks exactly what the page declares. Pass/fail is read from the status
-class, never from the status word, so it works in both languages.
+run against docs/, docs/fr/ and docs/zh/. The actions use element ids and shape names, so they are identical in all
+three languages; the per-language strings (button labels, widget texts, verdict words) are read from each built
+lab's own strings module via node, so the test clicks exactly what the page declares. Pass/fail is read from the
+status class, never from the status word, so it works in every language.
 
     python3 /home/capeur/.vibe/skills/lesson-animator/scripts/serve.py docs 8090      # from this repo's root, in another shell
-    python3 tools/test_lab_site.py [--base http://127.0.0.1:8090] [--lang en|fr|both] [--headed]
+    python3 tools/test_lab_site.py [--base http://127.0.0.1:8090] [--lang en|fr|zh|both] [--headed]
 
 Also per language: html lang, no console error, failed request, HTTP error or request outside the site; the French
-lab shows no English snippet (page, chrome, messages, widget texts); the lab page reads localStorage["site-theme"]
-on load (the same key the site page and the lesson player use). Needs: pip install playwright pillow &&
-python3 -m playwright install chromium
+and Chinese labs show no English snippet (page, chrome, messages, widget texts); the lab page reads
+localStorage["site-theme"] on load (the same key the site page and the lesson player use). Needs: pip install
+playwright pillow && python3 -m playwright install chromium
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
 ap = argparse.ArgumentParser()
 ap.add_argument("--base", default="http://127.0.0.1:8090")
-ap.add_argument("--lang", choices=["en", "fr", "both"], default="both")
+ap.add_argument("--lang", choices=["en", "fr", "zh", "both"], default="both")
 ap.add_argument("--headed", action="store_true")
 args = ap.parse_args()
 BASE = args.base.rstrip("/")
@@ -43,17 +43,21 @@ DOCS = (HERE / "docs").resolve()
 TOOL = "single-layer-edge-pair"
 
 # what the page says in each language (word-boundary matched, so FR "PASSE" does not trip "PASS")
+LEFTOVER_EN = ["Skip to content", "Interactive tool", "Pick a challenge", "Reset workspace", "Show hint",
+               "Hide hint", "Next challenge", "Stop checking", "Restart", "Challenges", "Pick one",
+               "Load starter example", "Challenge armed", "Starter loaded", "Load a challenge with Start",
+               "Not yet", "Graph", "Reference / metrics", "cleared", "Intro", "Practice", "Stretch",
+               "Record marker", "Clear recorded markers", "Reset to starter", "Reveal golden",
+               "Start", "Check", "Idle", "PASS", "measurer:", "recorded markers:", "picked:"]
 LANGS = {
     "en": {"prefix": "", "html_lang": "en",
            "leftover": [], "present": ["Challenges", "Record marker"]},
     "fr": {"prefix": "fr/", "html_lang": "fr",
            "present": ["Défis", "Enregistrer le marqueur"],
-           "leftover": ["Skip to content", "Interactive tool", "Pick a challenge", "Reset workspace", "Show hint",
-                        "Hide hint", "Next challenge", "Stop checking", "Restart", "Challenges", "Pick one",
-                        "Load starter example", "Challenge armed", "Starter loaded", "Load a challenge with Start",
-                        "Not yet", "Graph", "Reference / metrics", "cleared", "Intro", "Practice", "Stretch",
-                        "Record marker", "Clear recorded markers", "Reset to starter", "Reveal golden",
-                        "Start", "Check", "Idle", "PASS", "measurer:", "recorded markers:", "picked:"]},
+           "leftover": LEFTOVER_EN},
+    "zh": {"prefix": "zh/", "html_lang": "zh",
+           "present": ["挑战", "记录标记"],
+           "leftover": LEFTOVER_EN},
 }
 
 
@@ -488,8 +492,8 @@ def run_lang(b, lang: str, T: dict) -> None:
     check()
     page_text = pg.inner_text("body")
     left = leftover_found(T["leftover"], page_text)
-    record(lang, "page", "no English left in the French lab" if lang == "fr" else "the English lab shows its English text",
-           (not left) if lang == "fr" else all(w in page_text for w in T["present"]),
+    record(lang, "page", "no English left in the non-English lab" if lang != "en" else "the English lab shows its English text",
+           (not left) if lang != "en" else all(w in page_text for w in T["present"]),
            f"left={left}" if left else "")
     record(lang, "page", "no console error, no failed request, no HTTP error, 0 external requests", not errors,
            "; ".join(errors[:5]))
@@ -508,7 +512,7 @@ def run_lang(b, lang: str, T: dict) -> None:
 
 with sync_playwright() as p:
     b = p.chromium.launch(headless=not args.headed)
-    for lang in (["en", "fr"] if args.lang == "both" else [args.lang]):
+    for lang in (["en", "fr", "zh"] if args.lang == "both" else [args.lang]):
         run_lang(b, lang, LANGS[lang])
     b.close()
 

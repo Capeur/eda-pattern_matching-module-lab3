@@ -2,166 +2,725 @@
  "scene": "pattern",
  "pageTitle": {
   "en": "Lab 03 · Part 3 · The verdict and the marker",
-  "fr": "Lab 03 · Partie 3 · Le verdict et le marqueur"
+  "fr": "Lab 03 · Partie 3 · Le verdict et le marqueur",
+  "zh": "Lab 03 · 第3部分 · 判定与标记"
  },
  "eyebrow": {
   "en": "learn_pattern_matching · Lab 03 · animated lesson",
-  "fr": "learn_pattern_matching · Lab 03 · leçon animée"
+  "fr": "learn_pattern_matching · Lab 03 · leçon animée",
+  "zh": "learn_pattern_matching · Lab 03 · 动画课"
  },
  "title": {
   "en": "The verdict and the marker",
-  "fr": "Le verdict et le marqueur"
+  "fr": "Le verdict et le marqueur",
+  "zh": "判定与标记"
  },
  "lede": {
   "en": "Part 3 of 5 (slides 12-17). Part 2 asked whether the B-D gap was smaller than two; this part answers it, then teaches the comparison that decides every pair, what passing pairs leave behind, and the marker a breaking pair produces. Two mid-part Pause & Predict checkpoints, then the closing guess on the A-V pair (answered in Part 4).",
-  "fr": "Partie 3 sur 5 (diapositives 12-17). La partie 2 demandait si l'écart B-D était plus petit que deux ; cette partie y répond, puis enseigne la comparaison qui décide de chaque paire, ce que les paires qui passent laissent derrière elles et le marqueur qu'une paire en infraction produit. Deux points « Pause et prédis » en milieu de partie, puis le devinement final sur la paire A-V (répondu en partie 4)."
+  "fr": "Partie 3 sur 5 (diapositives 12-17). La partie 2 demandait si l'écart B-D était plus petit que deux ; cette partie y répond, puis enseigne la comparaison qui décide de chaque paire, ce que les paires qui passent laissent derrière elles et le marqueur qu'une paire en infraction produit. Deux points « Pause et prédis » en milieu de partie, puis le devinement final sur la paire A-V (répondu en partie 4).",
+  "zh": "第 3 部分共 5 部分（第 12–17 幻灯）。第 2 部分问 B–D 的间距是否小于二；本部分给出答案，然后教授决定每一对的比较、通过的对留下什么，以及违规的一对产生的标记。两个中段「暂停猜一猜」检查点，最后是对 A–V 这一对的猜测（答案在第 4 部分）。"
  },
  "anchors": {
-  "gap":        { "slide": 12, "en": "gap",        "fr": "écart" },
-  "passes":     { "slide": 12, "en": "passes#0",   "fr": "passe#0" },
-  "eight":      { "slide": 12, "en": "eight#1",    "fr": "huit#1" },
-  "comparison": { "slide": 13, "en": "comparison", "fr": "comparaison" },
-  "everything": { "slide": 13, "en": "everything", "fr": "tout", "edge": "end" },
-  "smaller":    { "slide": 13, "en": "smaller",    "fr": "petit" },
-  "nothing":    { "slide": 14, "en": "nothing",    "fr": "rien" },
-  "matcher":    { "slide": 15, "en": "matcher",    "fr": "matcher" },
-  "markerEnd":  { "slide": 15, "en": "marker#0",   "fr": "marqueur#0", "edge": "end" },
-  "layer":      { "slide": 15, "en": "layer",      "fr": "couche" },
-  "left":       { "slide": 15, "en": "left",       "fr": "gauche" },
-  "gapRec":     { "slide": 15, "en": "gap",        "fr": "écart" },
-  "limitRec":   { "slide": 15, "en": "limit",      "fr": "limite" },
-  "marker":     { "slide": 16, "en": "marker#0",   "fr": "marqueur#0" },
-  "names":      { "slide": 16, "en": "names",      "fr": "nomme" },
-  "via":        { "slide": 17, "en": "via",        "fr": "via" }
+  "gap": {
+   "slide": 12,
+   "en": "gap",
+   "fr": "écart",
+   "zh": "间距"
+  },
+  "passes": {
+   "slide": 12,
+   "en": "passes#0",
+   "fr": "passe#0",
+   "zh": "通过#0"
+  },
+  "eight": {
+   "slide": 12,
+   "en": "eight#1",
+   "fr": "huit#1",
+   "zh": "八#1"
+  },
+  "comparison": {
+   "slide": 13,
+   "en": "comparison",
+   "fr": "comparaison",
+   "zh": "比较"
+  },
+  "everything": {
+   "slide": 13,
+   "en": "everything",
+   "fr": "tout",
+   "edge": "end",
+   "zh": "一切"
+  },
+  "smaller": {
+   "slide": 13,
+   "en": "smaller",
+   "fr": "petit",
+   "zh": "小于"
+  },
+  "nothing": {
+   "slide": 14,
+   "en": "nothing",
+   "fr": "rien",
+   "zh": "任何东西"
+  },
+  "matcher": {
+   "slide": 15,
+   "en": "matcher",
+   "fr": "matcher",
+   "zh": "匹配器"
+  },
+  "markerEnd": {
+   "slide": 15,
+   "en": "marker#0",
+   "fr": "marqueur#0",
+   "edge": "end",
+   "zh": "标记#0"
+  },
+  "layer": {
+   "slide": 15,
+   "en": "layer",
+   "fr": "couche",
+   "zh": "层"
+  },
+  "left": {
+   "slide": 15,
+   "en": "left",
+   "fr": "gauche",
+   "zh": "左边"
+  },
+  "gapRec": {
+   "slide": 15,
+   "en": "gap",
+   "fr": "écart",
+   "zh": "间距"
+  },
+  "limitRec": {
+   "slide": 15,
+   "en": "limit",
+   "fr": "limite",
+   "zh": "限制"
+  },
+  "marker": {
+   "slide": 16,
+   "en": "marker#0",
+   "fr": "marqueur#0",
+   "zh": "标记#0"
+  },
+  "names": {
+   "slide": 16,
+   "en": "names",
+   "fr": "nomme",
+   "zh": "写明"
+  },
+  "via": {
+   "slide": 17,
+   "en": "via",
+   "fr": "via",
+   "zh": "过孔"
+  }
  },
- "initial": { "camera": "B,D", "focus": "M1", "markers": 0, "gap": ["B", "D"] },
+ "initial": {
+  "camera": "B,D",
+  "focus": "M1",
+  "markers": 0,
+  "gap": [
+   "B",
+   "D"
+  ]
+ },
  "timeline": [
-  { "at": "@eight",         "camera": "A,D", "gap": ["A", "D"] },
-  { "at": "@comparison",    "camera": "chip", "gap": "none" },
-  { "at": "@everything-0.2", "dim": 0.25 },
-  { "at": "@smaller",       "dim": 1 },
-  { "at": "@matcher",       "camera": "A,B", "gap": ["A", "B"] },
-  { "at": "@markerEnd-0.2", "dim": 0.25 },
-  { "at": "@layer",         "dim": 1 },
-  { "at": "@marker",        "markers": 1 },
-  { "at": "slide:17",       "dim": 0.25 },
-  { "at": "@via",           "camera": "chip", "focus": "all", "hl": ["V", "A"], "gap": "none", "markers": 0 }
+  {
+   "at": "@eight",
+   "camera": "A,D",
+   "gap": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "at": "@comparison",
+   "camera": "chip",
+   "gap": "none"
+  },
+  {
+   "at": "@everything-0.2",
+   "dim": 0.25
+  },
+  {
+   "at": "@smaller",
+   "dim": 1
+  },
+  {
+   "at": "@matcher",
+   "camera": "A,B",
+   "gap": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "at": "@markerEnd-0.2",
+   "dim": 0.25
+  },
+  {
+   "at": "@layer",
+   "dim": 1
+  },
+  {
+   "at": "@marker",
+   "markers": 1
+  },
+  {
+   "at": "slide:17",
+   "dim": 0.25
+  },
+  {
+   "at": "@via",
+   "camera": "chip",
+   "focus": "all",
+   "hl": [
+    "V",
+    "A"
+   ],
+   "gap": "none",
+   "markers": 0
+  }
  ],
  "show": [
-  { "show": "counter", "from": "@marker", "to": "@via" },
-  { "show": "highlight", "from": "@via", "to": "end", "ids": ["V", "A"] }
+  {
+   "show": "counter",
+   "from": "@marker",
+   "to": "@via"
+  },
+  {
+   "show": "highlight",
+   "from": "@via",
+   "to": "end",
+   "ids": [
+    "V",
+    "A"
+   ]
+  }
  ],
- "widgets": { "counter": { "x": 3, "y": 78 } },
+ "widgets": {
+  "counter": {
+   "x": 3,
+   "y": 78
+  }
+ },
  "overlays": [
-  { "from": "start", "to": "slide:13", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "No: the gap is **three**", "fr": "Non : l'écart est de **trois**" },
-   "sub": { "en": "{three is more than two, so it passes@passes}", "fr": "{trois est plus que deux, donc la paire passe@passes}" } },
-  { "from": "@eight", "to": "slide:13", "x": 62, "y": 10, "type": "tag",
-   "text": { "en": "A and D: gap eight", "fr": "A et D : écart de huit" } },
-  { "from": "slide:13", "to": "slide:14", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "The **comparison**", "fr": "La **comparaison**" } },
-  { "from": "@everything+0.5", "to": "@smaller", "type": "question", "q": 0 },
-  { "from": "@smaller", "to": "slide:14", "x": 50, "y": 10, "type": "eq",
-   "text": { "en": "gap < limit", "fr": "écart < limite" } },
-  { "from": "slide:14", "to": "slide:15", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "Passing pairs leave **nothing**", "fr": "Une paire qui passe ne laisse **rien**" } },
-  { "from": "@nothing", "to": "slide:15", "x": 3, "y": 22, "type": "stamp",
-   "text": { "en": "no marker", "fr": "pas de marqueur" } },
-  { "from": "slide:15", "to": "slide:16", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "The **marker**", "fr": "Le **marqueur**" } },
-  { "from": "@markerEnd+0.5", "to": "@layer", "type": "question", "q": 1 },
-  { "from": "@layer", "to": "slide:16", "x": 30, "y": 5, "type": "vocab",
+  {
+   "from": "start",
+   "to": "slide:13",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "No: the gap is **three**",
+    "fr": "Non : l'écart est de **trois**",
+    "zh": "不对：间距是**三**"
+   },
+   "sub": {
+    "en": "{three is more than two, so it passes@passes}",
+    "fr": "{trois est plus que deux, donc la paire passe@passes}",
+    "zh": "{三大于二，所以这一对通过@passes}"
+   }
+  },
+  {
+   "from": "@eight",
+   "to": "slide:13",
+   "x": 62,
+   "y": 10,
+   "type": "tag",
+   "text": {
+    "en": "A and D: gap eight",
+    "fr": "A et D : écart de huit",
+    "zh": "A 和 D：间距八"
+   }
+  },
+  {
+   "from": "slide:13",
+   "to": "slide:14",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "The **comparison**",
+    "fr": "La **comparaison**",
+    "zh": "**比较**"
+   }
+  },
+  {
+   "from": "@everything+0.5",
+   "to": "@smaller",
+   "type": "question",
+   "q": 0
+  },
+  {
+   "from": "@smaller",
+   "to": "slide:14",
+   "x": 50,
+   "y": 10,
+   "type": "eq",
+   "text": {
+    "en": "gap < limit",
+    "fr": "écart < limite",
+    "zh": "间距 < 限制"
+   }
+  },
+  {
+   "from": "slide:14",
+   "to": "slide:15",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "Passing pairs leave **nothing**",
+    "fr": "Une paire qui passe ne laisse **rien**",
+    "zh": "通过的对**不留下**任何东西"
+   }
+  },
+  {
+   "from": "@nothing",
+   "to": "slide:15",
+   "x": 3,
+   "y": 22,
+   "type": "stamp",
+   "text": {
+    "en": "no marker",
+    "fr": "pas de marqueur",
+    "zh": "没有标记"
+   }
+  },
+  {
+   "from": "slide:15",
+   "to": "slide:16",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "The **marker**",
+    "fr": "Le **marqueur**",
+    "zh": "**标记**"
+   }
+  },
+  {
+   "from": "@markerEnd+0.5",
+   "to": "@layer",
+   "type": "question",
+   "q": 1
+  },
+  {
+   "from": "@layer",
+   "to": "slide:16",
+   "x": 30,
+   "y": 5,
+   "type": "vocab",
    "items": [
-    { "k": { "en": "Layer", "fr": "Couche" }, "text": { "en": "M1", "fr": "M1" }, "at": "@layer" },
-    { "k": { "en": "Shapes", "fr": "Formes" }, "text": { "en": "left first", "fr": "la gauche d'abord" }, "at": "@left" }
-   ] },
-  { "from": "@gapRec", "to": "slide:16", "x": 62, "y": 5, "type": "vocab",
+    {
+     "k": {
+      "en": "Layer",
+      "fr": "Couche",
+      "zh": "层"
+     },
+     "text": {
+      "en": "M1",
+      "fr": "M1",
+      "zh": "M1"
+     },
+     "at": "@layer"
+    },
+    {
+     "k": {
+      "en": "Shapes",
+      "fr": "Formes",
+      "zh": "图形"
+     },
+     "text": {
+      "en": "left first",
+      "fr": "la gauche d'abord",
+      "zh": "左边在前"
+     },
+     "at": "@left"
+    }
+   ]
+  },
+  {
+   "from": "@gapRec",
+   "to": "slide:16",
+   "x": 62,
+   "y": 5,
+   "type": "vocab",
    "items": [
-    { "k": { "en": "Value", "fr": "Valeur" }, "text": { "en": "the gap", "fr": "l'écart" }, "at": "@gapRec" },
-    { "k": { "en": "Limit", "fr": "Limite" }, "text": { "en": "the rule", "fr": "la règle" }, "at": "@limitRec" }
-   ] },
-  { "from": "slide:16", "to": "slide:17", "x": 3, "y": 4, "type": "headline", "size": 3.6,
-   "text": { "en": "**One** marker on this chip", "fr": "**Un** marqueur sur cette puce" },
-   "sub": { "en": "{A and B, gap one, limit two@names}", "fr": "{A et B, écart de un, limite de deux@names}" } },
-  { "from": "@via", "to": "slide:17:end", "x": 0, "y": 30, "type": "bigq",
-   "text": { "en": "A and V: checked?", "fr": "A et V : vérifiée ?" } },
-  { "from": "slide:17:end+0.3", "to": "end", "type": "question" }
+    {
+     "k": {
+      "en": "Value",
+      "fr": "Valeur",
+      "zh": "数值"
+     },
+     "text": {
+      "en": "the gap",
+      "fr": "l'écart",
+      "zh": "间距"
+     },
+     "at": "@gapRec"
+    },
+    {
+     "k": {
+      "en": "Limit",
+      "fr": "Limite",
+      "zh": "限制"
+     },
+     "text": {
+      "en": "the rule",
+      "fr": "la règle",
+      "zh": "规则"
+     },
+     "at": "@limitRec"
+    }
+   ]
+  },
+  {
+   "from": "slide:16",
+   "to": "slide:17",
+   "x": 3,
+   "y": 4,
+   "type": "headline",
+   "size": 3.6,
+   "text": {
+    "en": "**One** marker on this chip",
+    "fr": "**Un** marqueur sur cette puce",
+    "zh": "这块芯片上**一个**标记"
+   },
+   "sub": {
+    "en": "{A and B, gap one, limit two@names}",
+    "fr": "{A et B, écart de un, limite de deux@names}",
+    "zh": "{A 和 B，间距一，限制二@names}"
+   }
+  },
+  {
+   "from": "@via",
+   "to": "slide:17:end",
+   "x": 0,
+   "y": 30,
+   "type": "bigq",
+   "text": {
+    "en": "A and V: checked?",
+    "fr": "A et V : vérifiée ?",
+    "zh": "A 和 V：会被检查吗？"
+   }
+  },
+  {
+   "from": "slide:17:end+0.3",
+   "to": "end",
+   "type": "question"
+  }
  ],
  "questions": [
-  { "at": "@everything+0.5",
-   "text": { "en": "When does a pair break the rule?", "fr": "Quand une paire enfreint-elle la règle ?" },
-   "hint": { "en": "Think about the gap and the limit.", "fr": "Pensez à l'écart et à la limite." },
+  {
+   "at": "@everything+0.5",
+   "text": {
+    "en": "When does a pair break the rule?",
+    "fr": "Quand une paire enfreint-elle la règle ?",
+    "zh": "一对什么情况下违反规则？"
+   },
+   "hint": {
+    "en": "Think about the gap and the limit.",
+    "fr": "Pensez à l'écart et à la limite.",
+    "zh": "想想间距和限制。"
+   },
    "options": [
-    { "label": { "en": "When its gap is smaller than the limit", "fr": "Quand son écart est plus petit que la limite" },
-     "reply": { "en": "Right. Gap under the limit breaks the rule.", "fr": "Exact. Un écart sous la limite enfreint la règle." },
+    {
+     "label": {
+      "en": "When its gap is smaller than the limit",
+      "fr": "Quand son écart est plus petit que la limite",
+      "zh": "当它的间距小于限制时"
+     },
+     "reply": {
+      "en": "Right. Gap under the limit breaks the rule.",
+      "fr": "Exact. Un écart sous la limite enfreint la règle.",
+      "zh": "正确。间距在限制之下就违反规则。"
+     },
      "correct": true,
-     "reaction": { "anim": { "kind": "pulse", "target": "B" } } },
-    { "label": { "en": "When its gap is larger than the limit", "fr": "Quand son écart est plus grand que la limite" },
-     "reply": { "en": "No. A larger gap passes.", "fr": "Non. Un écart plus grand passe." },
+     "reaction": {
+      "anim": {
+       "kind": "pulse",
+       "target": "B"
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "When its gap is larger than the limit",
+      "fr": "Quand son écart est plus grand que la limite",
+      "zh": "当它的间距大于限制时"
+     },
+     "reply": {
+      "en": "No. A larger gap passes.",
+      "fr": "Non. Un écart plus grand passe.",
+      "zh": "不对。更大的间距通过。"
+     },
      "correct": false,
-     "reaction": { "anim": { "kind": "shake", "target": "D" } } },
-    { "label": { "en": "When the two shapes are on different layers", "fr": "Quand les deux formes sont sur des couches différentes" },
-     "reply": { "en": "No. Different layers never form a pair.", "fr": "Non. Des couches différentes ne forment jamais une paire." },
+     "reaction": {
+      "anim": {
+       "kind": "shake",
+       "target": "D"
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "When the two shapes are on different layers",
+      "fr": "Quand les deux formes sont sur des couches différentes",
+      "zh": "当两个图形在不同层时"
+     },
+     "reply": {
+      "en": "No. Different layers never form a pair.",
+      "fr": "Non. Des couches différentes ne forment jamais une paire.",
+      "zh": "不对。不同层永远不组成一对。"
+     },
      "correct": false,
-     "reaction": { "anim": { "kind": "shake", "target": "A" } } }
-   ] },
-  { "at": "@markerEnd+0.5",
-   "text": { "en": "A and B break the rule. What does the marker record?", "fr": "A et B enfreignent la règle. Qu'enregistre le marqueur ?" },
-   "hint": { "en": "Think about what the matcher just measured.", "fr": "Pensez à ce que le matcher vient de mesurer." },
+     "reaction": {
+      "anim": {
+       "kind": "shake",
+       "target": "A"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "at": "@markerEnd+0.5",
+   "text": {
+    "en": "A and B break the rule. What does the marker record?",
+    "fr": "A et B enfreignent la règle. Qu'enregistre le marqueur ?",
+    "zh": "A 和 B 违反了规则。标记记录什么？"
+   },
+   "hint": {
+    "en": "Think about what the matcher just measured.",
+    "fr": "Pensez à ce que le matcher vient de mesurer.",
+    "zh": "想想匹配器刚测量了什么。"
+   },
    "options": [
-    { "label": { "en": "The layer, the two shapes, the gap and the limit", "fr": "La couche, les deux formes, l'écart et la limite" },
-     "reply": { "en": "Right. The next sentences list each field.", "fr": "Exact. Les phrases suivantes listent chaque champ." },
+    {
+     "label": {
+      "en": "The layer, the two shapes, the gap and the limit",
+      "fr": "La couche, les deux formes, l'écart et la limite",
+      "zh": "层、两个图形、间距和限制"
+     },
+     "reply": {
+      "en": "Right. The next sentences list each field.",
+      "fr": "Exact. Les phrases suivantes listent chaque champ.",
+      "zh": "正确。接下来的句子逐一列出每个字段。"
+     },
      "correct": true,
-     "reaction": { "anim": { "kind": "pulse", "target": "A" } } },
-    { "label": { "en": "Only the two shapes", "fr": "Seulement les deux formes" },
-     "reply": { "en": "No. It also records the gap and the limit.", "fr": "Non. Il enregistre aussi l'écart et la limite." },
+     "reaction": {
+      "anim": {
+       "kind": "pulse",
+       "target": "A"
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "Only the two shapes",
+      "fr": "Seulement les deux formes",
+      "zh": "只有两个图形"
+     },
+     "reply": {
+      "en": "No. It also records the gap and the limit.",
+      "fr": "Non. Il enregistre aussi l'écart et la limite.",
+      "zh": "不对。它还记录间距和限制。"
+     },
      "correct": false,
-     "reaction": { "anim": { "kind": "shake", "target": "B" } } },
-    { "label": { "en": "Only the gap", "fr": "Seulement l'écart" },
-     "reply": { "en": "No. Four fields: layer, shapes, gap, limit.", "fr": "Non. Quatre champs : couche, formes, écart, limite." },
+     "reaction": {
+      "anim": {
+       "kind": "shake",
+       "target": "B"
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "Only the gap",
+      "fr": "Seulement l'écart",
+      "zh": "只有间距"
+     },
+     "reply": {
+      "en": "No. Four fields: layer, shapes, gap, limit.",
+      "fr": "Non. Quatre champs : couche, formes, écart, limite.",
+      "zh": "不对。四个字段：层、图形、间距、限制。"
+     },
      "correct": false,
-     "reaction": { "anim": { "kind": "shake", "target": "A" } } }
-   ] }
+     "reaction": {
+      "anim": {
+       "kind": "shake",
+       "target": "A"
+      }
+     }
+    }
+   ]
+  }
  ],
  "question": {
   "at": "slide:17:end+0.3",
-  "text": { "en": "Does the pair A and V get **checked**?", "fr": "La paire A et V est-elle **vérifiée** ?" },
-  "hint": { "en": "Think about the layer of each shape.", "fr": "Pensez à la couche de chaque forme." },
+  "text": {
+   "en": "Does the pair A and V get **checked**?",
+   "fr": "La paire A et V est-elle **vérifiée** ?",
+   "zh": "A 和 V 这一对会被**检查**吗？"
+  },
+  "hint": {
+   "en": "Think about the layer of each shape.",
+   "fr": "Pensez à la couche de chaque forme.",
+   "zh": "想想每个图形所在的层。"
+  },
   "options": [
-   { "label": { "en": "Yes", "fr": "Oui" },
-    "reply": { "en": "No. Different layers never pair. Part 4 explains.", "fr": "Non. Des couches différentes ne s'apparient jamais. La partie 4 explique." },
+   {
+    "label": {
+     "en": "Yes",
+     "fr": "Oui",
+     "zh": "会"
+    },
+    "reply": {
+     "en": "No. Different layers never pair. Part 4 explains.",
+     "fr": "Non. Des couches différentes ne s'apparient jamais. La partie 4 explique.",
+     "zh": "不对。不同层永远不配对。第 4 部分解释。"
+    },
     "correct": false,
-    "reaction": { "anim": { "kind": "shake", "target": "V" } } },
-   { "label": { "en": "No", "fr": "Non" },
-    "reply": { "en": "Right. V is on the via layer, A on M1. Part 4 explains the skip.", "fr": "Exact. V est sur la couche via, A sur M1. La partie 4 explique ce saut." },
+    "reaction": {
+     "anim": {
+      "kind": "shake",
+      "target": "V"
+     }
+    }
+   },
+   {
+    "label": {
+     "en": "No",
+     "fr": "Non",
+     "zh": "不会"
+    },
+    "reply": {
+     "en": "Right. V is on the via layer, A on M1. Part 4 explains the skip.",
+     "fr": "Exact. V est sur la couche via, A sur M1. La partie 4 explique ce saut.",
+     "zh": "正确。V 在过孔层，A 在 M1。第 4 部分解释跳过。"
+    },
     "correct": true,
-    "reaction": { "anim": { "kind": "pulse", "target": "V" } } },
-   { "label": { "en": "Only if they touch", "fr": "Seulement si elles se touchent" },
-    "reply": { "en": "No. Layers decide first, not distance.", "fr": "Non. Les couches décident d'abord, pas la distance." },
+    "reaction": {
+     "anim": {
+      "kind": "pulse",
+      "target": "V"
+     }
+    }
+   },
+   {
+    "label": {
+     "en": "Only if they touch",
+     "fr": "Seulement si elles se touchent",
+     "zh": "只有它们相接时"
+    },
+    "reply": {
+     "en": "No. Layers decide first, not distance.",
+     "fr": "Non. Les couches décident d'abord, pas la distance.",
+     "zh": "不对。先看层，不是距离。"
+    },
     "correct": false,
-    "reaction": { "anim": { "kind": "shake", "target": "A" } } }
+    "reaction": {
+     "anim": {
+      "kind": "shake",
+      "target": "A"
+     }
+    }
+   }
   ]
  },
  "chapters": [
-  { "at": "start",    "title": { "en": "The answer", "fr": "La réponse" } },
-  { "at": "slide:13", "title": { "en": "The comparison", "fr": "La comparaison" } },
-  { "at": "slide:15", "title": { "en": "The marker", "fr": "Le marqueur" } }
+  {
+   "at": "start",
+   "title": {
+    "en": "The answer",
+    "fr": "La réponse",
+    "zh": "答案"
+   }
+  },
+  {
+   "at": "slide:13",
+   "title": {
+    "en": "The comparison",
+    "fr": "La comparaison",
+    "zh": "比较"
+   }
+  },
+  {
+   "at": "slide:15",
+   "title": {
+    "en": "The marker",
+    "fr": "Le marqueur",
+    "zh": "标记"
+   }
+  }
  ],
  "claims": [
-  { "space": ["B", "D"], "value": 3, "limit": 2 },
-  { "space": ["A", "D"], "value": 8, "limit": 2 },
-  { "space": ["A", "B"], "value": 1, "limit": 2 },
-  { "markers": 1 }
+  {
+   "space": [
+    "B",
+    "D"
+   ],
+   "value": 3,
+   "limit": 2
+  },
+  {
+   "space": [
+    "A",
+    "D"
+   ],
+   "value": 8,
+   "limit": 2
+  },
+  {
+   "space": [
+    "A",
+    "B"
+   ],
+   "value": 1,
+   "limit": 2
+  },
+  {
+   "markers": 1
+  }
  ],
- "pausing": { "between": 0.55, "scene": 0.9, "question": 1.3, "tail": 3.0 },
+ "pausing": {
+  "between": 0.55,
+  "scene": 0.9,
+  "question": 1.3,
+  "tail": 3.0
+ },
  "pauses": [
-  { "after": "@gap", "sec": 1.2 },
-  { "after": "@everything", "sec": 3.0 },
-  { "after": "@markerEnd", "sec": 3.0 },
-  { "after": "@marker", "sec": 1.2 }
+  {
+   "after": "@gap",
+   "sec": 1.2
+  },
+  {
+   "after": "@everything",
+   "sec": 3.0
+  },
+  {
+   "after": "@markerEnd",
+   "sec": 3.0
+  },
+  {
+   "after": "@marker",
+   "sec": 1.2
+  }
  ],
  "note": {
   "en": "Data: lessons/part-3/data/tiny-patterns.json, the Lab 03 checker's --json with rules scoped to min_space only (N+1 ban: no min_width/min_enclosure, no width key, no width claim; the engine derives the single space marker {A,B} value 1 limit 2 and its both-ways marker check passes). Claims: B-D gap 3 vs limit 2, A-D gap 8 vs limit 2, A-B gap 1 < limit 2, and 1 marker, all recomputed by the engine from the shapes. Two mid-part checkpoints sit in designed 3 s pauses: q0 after slide 13 sentence 1 ('Here is the comparison that decides everything.'), BEFORE sentence 2 states the breaking condition; q1 after slide 15 sentence 1 ('When a pair breaks the rule, the matcher records a marker.'), BEFORE sentences 2-5 list the marker fields. The scene dims to 0.25 under every card so no card covers a shape.",
-  "fr": "Données : lessons/part-3/data/tiny-patterns.json, le --json du vérificateur du Lab 03 avec rules limité à min_space (interdiction N+1 : pas de min_width/min_enclosure, aucune clé width, aucun claim de largeur ; le moteur dérive l'unique marqueur d'espace {A,B} valeur 1 limite 2 et sa vérification des marqueurs dans les deux sens passe). Claims : écart B-D 3 face à limite 2, écart A-D 8 face à limite 2, écart A-B 1 < limite 2, et 1 marqueur, tous recalculés par le moteur à partir des formes. Deux points de mi-parcours dans des pauses conçues de 3 s : q0 après la phrase 1 de la diapositive 13 (« Voici la comparaison qui décide de tout. »), AVANT que la phrase 2 n'énonce la condition d'infraction ; q1 après la phrase 1 de la diapositive 15 (« Quand une paire enfreint la règle, le matcher enregistre un marqueur. »), AVANT que les phrases 2-5 ne listent les champs du marqueur. La scène descend à 0,25 sous chaque carte pour qu'aucune carte ne couvre une forme."
+  "fr": "Données : lessons/part-3/data/tiny-patterns.json, le --json du vérificateur du Lab 03 avec rules limité à min_space (interdiction N+1 : pas de min_width/min_enclosure, aucune clé width, aucun claim de largeur ; le moteur dérive l'unique marqueur d'espace {A,B} valeur 1 limite 2 et sa vérification des marqueurs dans les deux sens passe). Claims : écart B-D 3 face à limite 2, écart A-D 8 face à limite 2, écart A-B 1 < limite 2, et 1 marqueur, tous recalculés par le moteur à partir des formes. Deux points de mi-parcours dans des pauses conçues de 3 s : q0 après la phrase 1 de la diapositive 13 (« Voici la comparaison qui décide de tout. »), AVANT que la phrase 2 n'énonce la condition d'infraction ; q1 après la phrase 1 de la diapositive 15 (« Quand une paire enfreint la règle, le matcher enregistre un marqueur. »), AVANT que les phrases 2-5 ne listent les champs du marqueur. La scène descend à 0,25 sous chaque carte pour qu'aucune carte ne couvre une forme.",
+  "zh": "数据：lessons/part-3/data/tiny-patterns.json，实验 03 检查器的 --json，rules 限于 min_space（N+1 禁令：没有 min_width/min_enclosure，没有 width 键，没有宽度 claim；引擎派生唯一的间距标记 {A,B} 值 1 限制 2，且双向标记检查通过）。Claims：B–D 间距 3 面对限制 2，A–D 间距 8 面对限制 2，A–B 间距 1 < 限制 2，以及 1 个标记，全部由引擎根据图形重新计算。两个中段检查点位于设计好的 3 秒暂停中：q0 在第 13 幻灯第 1 句之后（「这就是决定一切的比较。」），在 第 2 句陈述违规条件之前；q1 在第 15 幻灯第 1 句之后（「当一对违反规则时，匹配器记录一个标记。」），在 第 2–5 句列出标记字段之前。场景在每张卡片下调暗到 0.25，因此没有卡片覆盖图形。"
  }
 }
