@@ -1,0 +1,31 @@
+{
+  "tool": "build_player.py",
+  "argv": [
+    "--lessons",
+    "docs/zh/lessons",
+    "--lang",
+    "zh",
+    "--heading",
+    "单层边对（间距）",
+    "--eyebrow",
+    "Lab 03 · 动画课",
+    "--other",
+    "en=../lessons/index.html",
+    "--other",
+    "fr=../fr/lessons/index.html",
+    "--back",
+    "../index.html",
+    "--back-label",
+    "返回实验页面",
+    "--next-url",
+    "../tools/single-layer-edge-pair/index.html",
+    "--next-label",
+    "打开浏览器实验",
+    "--storage-key",
+    "lab03-pattern-lessons",
+    "--titles",
+    "build/lessons/part-5/titles-zh.json"
+  ],
+  "cwd": "/home/capeur/Documents/3A/SJTU/VLSI_Mort/test2/eda-pattern_matching-module-lab3",
+  "timestamp_utc": "2026-12-22T11:59:15+00:00"
+}
